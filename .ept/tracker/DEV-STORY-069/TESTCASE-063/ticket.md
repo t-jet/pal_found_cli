@@ -2,13 +2,14 @@
 id: TESTCASE-063
 type: testcase
 title: DEV-STORY-069 testcase full REST catalog and common patterns
-status: Open
+status: Closed
 created: 2026-10-06
-updated: 2026-10-06
+updated: 2026-11-30
 priority: High
 assignee: qa-engineer
 reporter: tech-lead
 estimated_hours: 4
+time_spent_hours: 2.0
 ---
 
 # TESTCASE-063: DEV-STORY-069 testcase full REST catalog and common patterns

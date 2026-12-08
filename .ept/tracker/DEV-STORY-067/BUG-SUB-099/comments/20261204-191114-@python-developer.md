@@ -1,0 +1,10 @@
+Subject: Developer asset restoration frozen for independent review
+Created: 2026-12-04T19:11:14
+Updated: 2026-12-04T19:11:14
+---
+### 2026-12-04 developer evidence
+- Candidate fc76ce79e794fc738300a4e9df6f29d5baee18bc has exact parent 00042818c81bcba951fbcaa4457a29ac91d1ec0f. Scope: add assess.py, scenarios.json, verify_fixture.py under .agents/skills/pal-found-dev/examples/branching and tests/test_branch_security_examples.py only. Isolated worktree .ept/tmp/bug097_branch_current_main clean; no remote or tenant mutation.
+- The three asset bytes match historical 55926d6 exactly. SHA-256: assess.py 425fe73ad33daa442acc177a88d0156ee5b40235bcb6c7acd78afbd3a547dfc6; scenarios.json 8870740d3fd2a5b0cc5bee4e54d2811eb14341777ee3f871681ba73b19ab8cc7; verify_fixture.py 5a08c97d7ec32078d080fb6b53b4da9fd6b4d8955b3ca1ab3f905e86c81d7599. New regression test SHA-256 b2562c12c410a7c3830d0fba481c972398ff463bbbc2d8ecc592ab4de0f71bae.
+- Root cause: historical branching example branch was absent from current main, so QA tracked-only stage could not find verify_fixture.py. Existing accepted guide and audit rows remain byte-identical to 0004281; T30 guide SHA-256 4b2e4f5c6ee5a4cfe25eaeef0b555c3fade1808617b1cf32dbf756818969d1bd unchanged.
+- Direct python -B verify_fixture.py runs four scenario decisions, exit 0. Focused pytest includes new regression, four development modules and current URL audit check: 57 passed, exit 0. In-process socket denial passed, covering fixture no-network path. Ruff check passed; git diff --cached --check passed. Existing requests and pytest-asyncio environment warnings unsuppressed.
+- OWASP Top-10 self-review: synthetic local records only, no Foundry client/network import, credentials, tenant write, access-control bypass, logging or persistence path. Code returns requested checks and does not execute them. Time reported 0.10 hours. Independent Tech Lead exact-byte review requested; QA must rebuild tracked-only packet and rerun preflight before full reader.

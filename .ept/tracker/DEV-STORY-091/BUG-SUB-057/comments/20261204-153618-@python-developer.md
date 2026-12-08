@@ -1,0 +1,7 @@
+Subject: Developer resolution evidence
+Created: 2026-12-04T15:36:18
+Updated: 2026-12-04T15:36:18
+---
+## Developer resolution
+Root cause: Core renderer sent dev-mode manifest source link to published widget lifecycle. BUG-SUB-059 corrected renderer and generated contract; it is Closed. At si10 `55926d6c752c3b69b7481946ca518991347f6028`, corrected contract SHA-256 `28f96f36a666bdd380f0d6313bfc6b6dd64782ff97698a7e52c2a7ed6e740428` links to local DevModeSettingsV2 guide SHA-256 `aea38b9e4dcdefbd4245cc907579e99c4da246370645d25fe8de397f4a9d3c46`. Example SHA-256 `20b5711b15b115eb9f1e8609760bf113bbe648f03ca55122e1b0cc32738018d4` covers dev-mode request and fake transport. No Domain091 edit needed. Developer focused regression passed 1 test; see comment `20261204-152008-@python-developer`.
+QA comment `20261204-153133-@qa-engineer` records fresh blind reader R1-R5 5/5, six dimensions PASS, exact source and answer hashes. Independent Tech Lead comment `20261204-153423-@tech-lead` confirms score and source binding. Reviewed SA-DES-014 section 2.2 and ticket links: BUG-SUB-059 dependency Closed; Contains, TESTCASE-065, TESTEXEC-084 and story Blocks links registered. No open Question child found. Time spent on this closure review: 0.03 h, recorded in ticket field. QA owns Closed verification and story blocker removal. This resolves one widget operation only; no 29-operation acceptance or tenant claim.

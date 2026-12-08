@@ -1,0 +1,11 @@
+Subject: Versioned citation scorer and frozen-answer retest for Tech Lead review
+Created: 2026-12-04T16:29:53
+Updated: 2026-12-04T16:29:53
+---
+## 2026-12-04 isolated correction
+
+- Tech Lead root cause: BUG-SUB-087 comment 20261204-162430-@tech-lead. Versioned only private citation parsing and output path in .ept/tmp/testexec067_private_score_v10_fresh_v3_citations.py (SHA-256 7663f4fe23eeb0451a65a2bf40fc2e236857cf3393c8814373b013793ec1fe1f). Original v10b scorer remains SHA-256 312c679345b7ba4ca58ae58bc4a6b1fce812ec1c47d905c31ee203db76489798.
+- Parser checks each path-qualified page and subsequent H2 section against exact staged bytes. Hash map .ept/tmp/testexec067_citation_page_hashes_v10.json covers 48 cited pages (SHA-256 17bc7ae43d2a37db4a8159f92ad6b4dfec8ddf77d0e728e6a5a10a318bde363e). It rejects missing or changed pages, absent headings, traversal, fabricated paths, and malformed or ambiguous citation lists. Other scorer checks stay byte-identical.
+- Pinned Python run exited 0. Frozen answer SHA-256 df758d781b6af2b28eff0c39f2b03eafd6071723d4b168239bbedd04e6d295bd unchanged. New candidate report .ept/tmp/testexec067_semantic_reader_v10_fresh_20261204/private_score_candidate_v10c_citations.json SHA-256 4f86279cd0f3add87ae5c03ed92c28c6b66a6432a4fa80b1414a1803574c4fbd: 445/445 annex PASS, 0/48 operation PASS. All 48 operation rows still fail response_client_closed under BUG-SUB-086; semantic verdicts remain pending and semantic_approval=false. Original v10b report SHA-256 91c65ee90648fdcf90a6f9e88d3c448a442e19ef84777243d68eccea3f977e23 unchanged.
+- Controls .ept/tmp/testexec067_citation_parser_v3_controls.py SHA-256 879a0b88f13d5350a623553aa588ad2eb22ff87b58759151faa7661e1f84b1f6 passed: 2,958 cited dimensions, 48 multi-page values, nine negative controls. Deep report comparison found only eight annex rows and their 48 citation dimensions changed; all operation rows, trace bindings, inputs, checks, decisions, semantic status, and other report fields remain equal.
+- Security review: path grammar, traversal rejection, exact page membership, page SHA verification, and heading match prevent arbitrary file citations. No credentials, network calls, or tenant effects. Independent Tech Lead exact-byte review required before QA adopts this scorer or closes the bug.

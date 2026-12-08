@@ -2,9 +2,9 @@
 id: TESTEXEC-064
 type: testexec
 title: Execute independent complete REST offline acceptance
-status: Blocked
+status: Open
 created: 2026-10-06
-updated: 2026-11-30
+updated: 2026-12-01
 priority: High
 assignee: qa-engineer
 reporter: qa-engineer

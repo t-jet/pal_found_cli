@@ -2,13 +2,14 @@
 id: QUESTION-203
 type: question
 title: Approve and provision Windows offline reader isolation boundary
-status: Blocked
+status: Closed
 addressed_to: architect
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-01
 priority: High
 assignee: architect
 reporter: tech-lead
+time_spent_hours: 0.25
 ---
 
 # QUESTION-203: Approve and provision Windows offline reader isolation boundary

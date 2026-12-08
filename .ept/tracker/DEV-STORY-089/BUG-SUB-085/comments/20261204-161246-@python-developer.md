@@ -1,0 +1,12 @@
+Subject: 2026-12-04 isolated A06 guard correction
+Created: 2026-12-04T16:12:46
+Updated: 2026-12-04T16:12:46
+---
+## Fix and verification, 2026-12-04 14:12 UTC
+
+- Root cause: Windows Python 3.11.9 ProactorEventLoop calls stdlib socket.socketpair while asyncio.run builds its self-pipe. The audit hook rejected its local socket events before A06 could return observations.
+- Isolated candidate: .ept/tmp/rest089_host_a06_v1/flow_manifest.json, SHA-256 76e9a1ff71b0454a1ad31dd8129075216470e43eff405aa6247f0e36a662cfe0. Only reader_guard.py differs among the 10 bound files; new guard SHA-256 9ed70c9638bbe5b3e620786e565026800f6119effa81b281b657735a8c6d7609. It admits the stdlib Proactor _make_self_pipe -> socket.socketpair chain with AF_INET/SOCK_STREAM, exact 127.0.0.1:0 listener bind, and matching client connect to that listener. Other socket events fail closed.
+- Candidate flow preflight PASS with 32 bound source files. A06 replay .ept/tmp/rest089_host_a06_v1/A06_replay_v1c.json SHA-256 165e513c50f947369bcceb0ced84b6f7c41dd674fa61ee90c6305a435d9bcd66: return outcome; 40 operations, 222 supported and 18 unsupported forms, sync and async contexts closed, no remaining chunks consumed, raw async close awaited, zero guard denials. Reviewed A06 semantic control PASS.
+- A07 replay .ept/tmp/rest089_host_a06_v1/A07_replay_v1.json is byte-identical to prior passing trace, SHA-256 b99ac96ad09e9de98adae83178ade874a821797fda6d1d08a2be1749db284db2: nine required denials. Candidate guard_controls.py SHA-256 f0192e017cb791fca233e41fcf7fda2d5f487d518a0650736a7e28727fd010ce passed private file/directory, DNS, external socket, HTTP and child rejection; also rejected direct socketpair and ordinary socket creation, while asyncio.run(asyncio.sleep(0)) completed with no denial. A07 comparator: 2 positive, 8 adverse controls PASS.
+- OWASP review: no network permission beyond exact local self-pipe; no new file access, subprocess path, secrets, or logging of private paths. Guard still denies arbitrary loopback and external socket creation. This remains a cooperative Python audit boundary, as in the reviewed host.
+- Original flow SHA-256 07df011a7db04c53ff7286cc390b1ac7402b25462f2d2289d118a0be8fb10570, frozen A06 submission 2c8faf3d3c46c627a6dcca65cad039c181ab5b818e547f4cd63e4dc61cb70c5c, and QA observation manifest 5eeca8fc785717726a1e2f69d446b5ff2f336e55d53027fdec93f6fe0d7b7d5a remain unchanged. Independent Tech Lead exact-byte review requested via project manager; QA targeted retest and formal judgment remain pending.

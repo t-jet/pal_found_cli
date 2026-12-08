@@ -1,0 +1,9 @@
+Subject: 2026-12-04 developer Resolved DoD
+Created: 2026-12-04T16:46:23
+Updated: 2026-12-04T16:46:23
+---
+## 2026-12-04 developer resolution evidence
+- Reviewed indexed BA-DES-015 BD-015-07 and J10, SA-DES-014 verification and delivery J10, BUG-SUB-036, TESTCASE-073, TESTEXEC-073, and closed QUESTION-210. All required questions are terminal; BUG-SUB-036 has Contains and RelatesTo links and no active Blocks link.
+- Root cause: the old guide expected a 10:00 threshold failure despite a 09:58 empty commit resetting the 60-minute update timer. Reviewed fix 36a65a5 is present in exact merged skills main 0377ced59e1155724a79771cecb1c4e17a73b22c. Git tree blob e1aea10ccab91b7a115ac5e416fc7d2fe9779609 for monitoring.md states 2 minutes at 10:00, next threshold 10:58, separate 60-minute-old 09:00 business rows, and 11:02 repair followed by a new passing evaluation and row verification. Architect approval is BUG-SUB-036 comment 20261128-135123; prior focused tests were 3 passed, exit 0, in developer comment 20261128-135439.
+- Regression: exact-main frozen P04 positive and no-empty-commit control both passed QA guarded replay and independent Tech Lead review. TESTEXEC-073 comments 20261204-164018 and 20261204-164345, plus BUG-SUB-036 comments 20261204-164031 and 20261204-164404, bind the page hash, reader identity, answer hashes and outcomes. Each copied replay exited 0 with one fake HTTP 200 request, DNS/socket/HTTP rejection once each, and zero outbound HTTP. QA scored 2/2; Tech Lead accepted this P04 scope. Synthetic offline evidence only; no live tenant check or full TESTEXEC-073 sign-off claimed.
+- Measured bug-specific review: 2026-12-04 14:45:20 to 14:45:56 UTC, 36 seconds. Recorded conservative partial minimum 0.009 hours in this subtask frontmatter. Earlier implementation and review time is unknown and excluded. No code change in this review. Developer Resolved DoD met; QA retains closure.

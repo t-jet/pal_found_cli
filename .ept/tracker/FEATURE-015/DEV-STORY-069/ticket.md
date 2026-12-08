@@ -2,11 +2,11 @@
 id: DEV-STORY-069
 type: dev_story
 title: Author bounded local REST and SDK recipe contracts
-status: Development
+status: QA
 feature_request: FEATURE-015
 epic: EPIC-015
 created: 2026-10-06
-updated: 2026-10-06
+updated: 2026-12-01
 priority: High
 assignee: python-developer
 reporter: ba

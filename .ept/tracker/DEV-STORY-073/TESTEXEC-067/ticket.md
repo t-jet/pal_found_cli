@@ -2,13 +2,14 @@
 id: TESTEXEC-067
 type: testexec
 title: DEV-STORY-073 testexec J13 governance REST contracts
-status: Blocked
+status: Closed
 created: 2026-10-06
-updated: 2026-11-30
+updated: 2026-12-04
 priority: High
 assignee: qa-engineer
 reporter: tech-lead
 estimated_hours: 10
+time_spent_hours: 0.026
 ---
 
 # DEV-STORY-073 testexec

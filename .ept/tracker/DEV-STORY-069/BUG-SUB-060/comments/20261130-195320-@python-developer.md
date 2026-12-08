@@ -1,0 +1,10 @@
+Subject: S3 layer wording corrected at a5bd66b
+Created: 2026-11-30T19:53:20
+Updated: 2026-11-30T19:53:20
+---
+## Implementation
+Commit `a5bd66b803d1d84feed3037ac9172fd2efe988e2`, parent exact si5 `06a1303d013015a9c714f144bb76870a0577c24f`, in isolated `.ept/tmp/bug060_s3_layers`. Modified only `scripts/offline_rest_catalog.py` S3 `_MODEL_OFFLINE_NOTES` and generated `references/rest/models/v2/connectivity/models/S3ConnectionConfiguration.md`. New page SHA-256 `1651d8645580c368dea49ec9e82996f7857261a968f4220751a424654790ebf8`; field table, embedded SDK definition, license and other pages unchanged. No files created or deleted in commit.
+## Verification
+Pinned SDK source SHA-256 `b587c5d464af6aaf30cbc52be2bc2a6dacca06105f2ad414a5415e3b43faf59b`. Offline `S3ConnectionConfiguration(bucket_url="s3://example/").to_dict()` returned only `bucketUrl` and `type`; unset optional fields stayed absent. Focused note/page regression probe confirmed renderer note equals distributed paragraph, states Python omission and downstream defaults, and excludes prior false field-table claim. `tests/test_offline_rest_catalog.py`: 14 passed, 1 formal current-page hash test deselected pending independent QA rebind. Ruff, compilation, Git diff check passed; worktree clean. Two seeded renderer runs from SDK commit `168d519` each produced 425 operations/3,251 symbols and identical S3 page/register/matrix hashes. Only S3 page and two review-status register files changed in seeded outputs; status resets were not committed. Generated S3 page and committed page match after CRLF normalization; committed edited line uses LF to satisfy the repository diff check.
+## Security and review boundary
+OWASP Top 10 self-review: no runtime/auth/network behavior, secret, input parsing or access-control change. Prose asks for authorized environment verification, without tenant claim. Independent Tech Lead review and QA semantic/hash retest still required; historical formal evidence cannot transfer to changed page automatically. Measured time `0.2h` recorded on ticket.

@@ -2,12 +2,13 @@
 id: BUG-SUB-037
 type: bug_subtask
 title: Refresh production audit records after PR 6
-status: Blocked
+status: Closed
 created: 2026-11-29
-updated: 2026-11-30
+updated: 2026-12-04
 priority: High
 assignee: python-developer
 reporter: project-manager
+time_spent_hours: 0.01
 ---
 
 # BUG-SUB-037: Refresh production audit records after PR 6

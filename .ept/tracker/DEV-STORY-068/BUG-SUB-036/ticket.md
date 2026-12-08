@@ -2,12 +2,13 @@
 id: BUG-SUB-036
 type: bug_subtask
 title: Correct production freshness deadline after an empty commit
-status: Blocked
+status: Closed
 created: 2026-11-28
-updated: 2026-11-30
+updated: 2026-12-04
 priority: High
 assignee: python-developer
 reporter: project-manager
+time_spent_hours: 0.009
 ---
 
 # BUG-SUB-036: Correct production freshness deadline after an empty commit

@@ -2,13 +2,14 @@
 id: QUESTION-216
 type: question
 title: Recover distinct blinded reader provenance for 76 REST operations
-status: Blocked
+status: Closed
 addressed_to: project-manager
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 priority: High
 assignee: project-manager
 reporter: qa-engineer
+time_spent_hours: 0.05
 ---
 
 # QUESTION-216: Recover distinct blinded reader provenance for 76 REST operations

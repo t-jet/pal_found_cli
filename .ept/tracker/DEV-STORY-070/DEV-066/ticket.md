@@ -2,13 +2,14 @@
 id: DEV-066
 type: development
 title: Implement topic navigation and standalone integration checks
-status: Blocked
+status: In Progress
 created: 2026-10-06
-updated: 2026-11-29
+updated: 2026-12-04
 priority: High
 assignee: python-developer
 reporter: qa-engineer
 estimated_hours: 12
+time_spent_hours: 0.25
 ---
 
 # Implement topic navigation and standalone integration checks

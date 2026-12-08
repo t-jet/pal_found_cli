@@ -1,0 +1,10 @@
+Subject: Correct buffered-versus-streamed LogFile guidance at a20351b
+Created: 2026-11-30T16:17:36
+Updated: 2026-11-30T16:17:36
+---
+## Tech Lead correction at `a20351b432f3023cccfe692141ad2b41cb5b8ec4`
+- Parent `13e5638a5908291878353c416d7c77e49a38ed65`; exact diff is LogFile.content primary contract, renderer note and one regression/docstring update. No other contract, formal report, guide or model bytes changed.
+- Addressed review comment `20261130-161301-@tech-lead`: ordinary `content()` returns buffered `bytes`. For an unknown-size file, guidance now selects `with_streaming_response.content`, counts `iter_bytes()` within a `with` block against a chosen byte limit, and closes the context. This matches pinned `api_client.py` streaming behavior and existing client-behavior guidance. Test docstring now says every primary operation requires purpose text; focused test guards buffered/streamed distinction.
+- LogFile.content contract SHA-256 `7ea69caaff9a8e46bf58e9ca83370d1381ce5f2e1811314a4c01836b41e3fe26` -> `805019332d5bd40d0844e327e6fb9d0ffdc9dd6118c3b44acfdc04df8be3b106`. Other ten BUG-SUB-048 corrected contract hashes remain as recorded in comment `20261130-160421-@python-developer`. Full renderer returned 425 operations/3,251 symbols, zero blank primary purposes.
+- Combined affected run: 2,227 PASS, one unrelated `test_offline_rest_073.py::test_declared_named_errors_keep_typed_parameters[v2.third_party_applications.Version.upload_snapshot-stream-True-UploadSnapshotVersionPermissionDenied]` ZIP byte mismatch at offset 10, exit 1. Exact failing case rerun: 1 PASS, exit 0. Focused catalog/LogFile subset: 87 PASS, 1,792 deselected, exit 0. No ZIP or third-party application code changed. Ruff PASS and `git -c core.whitespace=cr-at-eol diff --check HEAD^ HEAD` PASS. Do not call combined run green; QA may triage if nondeterminism repeats.
+- OWASP recheck: static prose/test change only. No runtime request, credential, permission, network or input-execution behavior changed. Historical F075/F087 old-hash reports remain immutable; request Tech Lead rereview and independent QA new-hash supplement before acceptance transfer.

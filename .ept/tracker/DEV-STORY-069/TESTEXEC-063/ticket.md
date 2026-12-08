@@ -2,9 +2,9 @@
 id: TESTEXEC-063
 type: testexec
 title: DEV-STORY-069 testexec full REST catalog and common patterns
-status: Open
+status: In Progress
 created: 2026-10-06
-updated: 2026-10-06
+updated: 2026-12-01
 priority: High
 assignee: qa-engineer
 reporter: tech-lead

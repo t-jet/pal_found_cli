@@ -1,0 +1,11 @@
+Subject: Frozen archive commit and developer verification
+Created: 2026-12-05T15:31:56
+Updated: 2026-12-05T15:31:56
+---
+## Archive phase, 2026-12-05
+Local skills commit cc1d2cb83a148164cd4c9de749ccab7e9b9c47c3, parent bb6bbf5d546d7fe6093e5c3e7f48573f931b94cc. Branch codex/bug109-rest073-evidence-archive-dec5; no push. Only maintainer/evidence/rest073 changed. Archive index maintainer/evidence/rest073/archive-index.json SHA-256 46ed0cfa4f7ebc66b0b6072e358798f3bf288666e82065288c120c87677d253a. It lists 890 byte-identical frozen inputs/results and original/archived SHA-256 per file: 868 reader-v6 raw traces totaling 4,826,361 bytes, all 16 v12 packet artifacts, v12 independent result, guarded batch, and original v10/v11 FAIL reports and answer. Private oracle and score stay under maintainer evidence, outside distributed skill.
+## Verification
+Temporary .ept/tmp/bug109_verify_archive.py exit 0: exact 890-file inventory and source/archive hash equality; 868 trace hashes and count; 48 case IDs match 48 partition operation IDs; 105 distinct behavior/example/contract/cited local blobs match frozen 55926d6 Git bytes. Frozen candidate register carries old 60ff700 anchor; 12 behavior row hashes differ from frozen stage and remain explicitly recorded in index. Ruff on archived Python files PASS. Scoped git diff has no other paths; core.whitespace=cr-at-eol diff check PASS. Default diff check flags original CRLF bytes, which were preserved as required.
+## Security and scope review
+No network calls, credentials, access-control changes or executable production paths added. Archived private oracle/score are outside .agents/skills; staged public and private identities remain distinct. Independent reviewer is bound to Tech Lead comment TESTEXEC-067:20261204-171924-@tech-lead, with no invented agent path. Source candidate 55926d6, SDK 1.101.0 and synthetic MockTransport scope remain explicit. OWASP Top-10 self-review found no new runtime attack surface; private evidence disclosure remains a review concern, so no distributed-skill copy.
+Tech Lead and Architect exact-byte review requested through project manager; QA must independently read back archive. Formal 48-row PASS manifest and register update remain pending Q234 design approval, ten-path/32-ID delta review and final candidate-bound TESTEXEC-064. BUG-SUB-109 remains In Progress.

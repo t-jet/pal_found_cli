@@ -9,7 +9,7 @@ priority: High
 assignee: python-developer
 reporter: qa-engineer
 estimated_hours: 18
-time_spent_hours: 0.07
+time_spent_hours: 0.30
 ---
 
 # Implement independent REST acceptance harness

@@ -2,12 +2,13 @@
 id: TESTCASE-086
 type: testcase
 title: Independently review REST model field ledger
-status: Open
+status: Closed
 created: 2026-11-30
 updated: 2026-11-30
 priority: High
 assignee: qa-engineer
 reporter: qa-engineer
+time_spent_hours: 0.6
 ---
 
 # TESTCASE-086: Independently review REST model field ledger

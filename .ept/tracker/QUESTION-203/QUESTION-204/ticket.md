@@ -2,13 +2,14 @@
 id: QUESTION-204
 type: question
 title: Confirm Windows offline reader isolation resources and enforcement
-status: Blocked
+status: Closed
 addressed_to: devops-engineer
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-01
 priority: High
 assignee: devops-engineer
 reporter: architect
+time_spent_hours: 0.2
 ---
 
 ## Question

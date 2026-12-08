@@ -2,7 +2,7 @@
 id: BUG-SUB-045
 type: bug_subtask
 title: Branch integration guide adds SDK installation directions despite approved prose boundary
-status: Resolved
+status: Closed
 created: 2026-11-30
 updated: 2026-11-30
 priority: Medium

@@ -4,11 +4,12 @@ type: unittest
 title: Verify topic integration checks detect actual omissions
 status: In Progress
 created: 2026-10-06
-updated: 2026-10-06
+updated: 2026-12-04
 priority: High
 assignee: python-developer
 reporter: qa-engineer
 estimated_hours: 6
+time_spent_hours: 0.25
 ---
 
 # Verify topic integration checks detect actual omissions

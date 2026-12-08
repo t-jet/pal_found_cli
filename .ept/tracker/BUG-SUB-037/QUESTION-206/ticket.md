@@ -2,13 +2,14 @@
 id: QUESTION-206
 type: question
 title: Authorize CI publication route for BUG-SUB-037?
-status: In Progress
+status: Closed
 addressed_to: project-owner
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 priority: High
 assignee: project-owner
 reporter: python-developer
+time_spent_hours: 0.05
 ---
 
 # QUESTION-206: Authorize CI publication route for BUG-SUB-037?

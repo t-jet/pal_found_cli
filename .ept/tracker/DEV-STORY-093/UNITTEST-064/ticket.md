@@ -4,12 +4,12 @@ type: unittest
 title: Prove REST acceptance rejects incomplete or unsafe coverage
 status: In Progress
 created: 2026-10-06
-updated: 2026-11-30
+updated: 2026-12-04
 priority: High
 assignee: python-developer
 reporter: qa-engineer
 estimated_hours: 10
-time_spent_hours: 0.04
+time_spent_hours: 0.35
 ---
 
 # Prove REST acceptance rejects incomplete or unsafe coverage

@@ -1,0 +1,12 @@
+Subject: Implementation, regression, and review handoff
+Created: 2026-12-04T16:56:37
+Updated: 2026-12-04T16:56:37
+---
+## Fix evidence
+
+- Isolated version: .ept/tmp/rest089_bug088_citation_v2/heading_scorer_v2.py SHA-256 c35f0efe1fe898125b8c18cddf3d78b8fcb0a676db25afaf2a3d8c89d165f5cd; aggregate_v2.py SHA-256 2dbb59b100d31936b6bee740959e2976a6f19850f3ce05b41ba5d5d6c8177435; controls_v2.py SHA-256 fd2cc03f51b033437134f716749dff8ba16fc8b2f0f0f808fc9953eee630e5b7. Historical v1 scorer SHA-256 f0dbeca3b69612be349400185324cda4cb9b4a9b78009ca468fee92c214e6d36 remains unchanged.
+- Parser recognizes colon page tokens and comma plus exact H2 tokens. It rejects malformed, ambiguous, traversal, fabricated, and wrong-page citations. Every parsed page is checked against case path and staged manifest SHA. Free text with no Markdown page remains PENDING under the public schema; 80 of 240 native dimensions use that form. Independent source quote and semantic basis remain necessary for any PASS.
+- V7 binding pins targeted QA gate SHA-256 859001ae61eb9efc4422a12d59895da5588424800e086a2fc1ec230bbb98b851, metadata SHA-256 89b5d35dd03fae689cea408b5744e8f8d75c7ea33a167ec4a37df7018484aa1e, exact 90-file inventory, predecessor v6 SHA, changed OP23 file and single changed dimension. Historical 49-case technical observations remain v6 bound; aggregate output names v7 metadata and gate and sets formal_acceptance false.
+- Windows PowerShell, Python 3.11.9, 2026-12-04 16:50-16:56 Europe/Sofia. Measured contributor time rounded to 0.1 h. python -m py_compile on three candidate files exit 0. python controls_v2.py exit 0: 240 PENDING, 160 bound page citations, 80 free-text, colon/comma and wrong/fabricated/malformed/traversal controls, v7 extra/missing/changed/hash negatives, aggregate 49 cases and unsupported OP23 PASS rejection. Original v1 run exit 0: 239 PENDING and original OP23 heading FAIL.
+- OWASP Top 10 self-review: no credentials or network calls; canonical relative paths, manifest SHA and symlink/root checks constrain file reads; metadata and identity pins prevent substitution; reviewer quote and semantic basis gate prevent automatic semantic PASS. No unresolved implementation-level security finding.
+- Request Tech Lead exact-byte review of all three hashes and policy for citation-free public evidence. QA retains formal scoring and 40-op acceptance; this developer control is not that acceptance.

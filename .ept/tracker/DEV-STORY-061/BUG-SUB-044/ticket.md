@@ -2,13 +2,13 @@
 id: BUG-SUB-044
 type: bug_subtask
 title: Branch context audit hash and URL lines stale after fixture addition
-status: In Progress
+status: Closed
 created: 2026-11-30
 updated: 2026-11-30
 priority: Medium
 assignee: python-developer
 reporter: qa-engineer
-time_spent_hours: 0.5
+time_spent_hours: 0.65
 ---
 
 # Branch context audit metadata drift

@@ -2,14 +2,14 @@
 id: BUG-SUB-043
 type: bug_subtask
 title: Pipelines overview links to obsolete official pipeline-types URL
-status: In Progress
+status: Closed
 created: 2026-11-30
 updated: 2026-11-30
 priority: Low
 assignee: python-developer
 reporter: qa-engineer
 component: skills
-time_spent_hours: 0.1
+time_spent_hours: 0.4
 ---
 
 # BUG-SUB-043: Pipelines overview links to obsolete official pipeline-types URL

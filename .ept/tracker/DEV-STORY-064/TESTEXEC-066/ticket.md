@@ -2,13 +2,14 @@
 id: TESTEXEC-066
 type: testexec
 title: 'DEV-STORY-064: Execute independent offline Ontology acceptance'
-status: Open
+status: Closed
 created: 2026-10-06
-updated: 2026-10-06
+updated: 2026-12-01
 priority: High
 assignee: qa-engineer
 reporter: tech-lead
 estimated_hours: 10
+time_spent_hours: 0.7
 ---
 
 # Execute independent offline Ontology acceptance

@@ -109,3 +109,36 @@ Condition:
 Action:
 
 - Do create a task ticket, record plan as comment, advance Open/In Progress/Resolved/Closed, and record results with exact SHAs. Don't execute repo mutations without a ticket.
+
+## Improvement: Rehash mutable candidate at verdict
+
+Condition:
+- When isolated candidate changes during review or handoff
+
+Action:
+- Do treat prior manifest as historical; rehash manifest, contained files, controls, and frozen inputs at review end. Cite exact current hashes in scoped verdict.
+
+## Improvement: Check next-status role before defect handoff
+
+Condition:
+- When defect assignee owns QA expectations but next status assigns Developer
+
+Action:
+- Do compare ticket-specific ownership with next-status responsible role before transition. Split QA-authored expectation from Developer-owned fix through explicit tracker route; block on ambiguity.
+
+## Improvement: Keep review controls off canonical evidence
+
+Condition:
+- When reviewer runs negative or synthetic controls against frozen candidate
+
+Action:
+- Do run controls in isolated copy, then recheck canonical inventory and hashes before QA execution. Never let control output contaminate approved flow manifest.
+
+## Improvement: Trace audit derivatives before assigning correction
+
+Condition:
+- When candidate pages change but audit still records accepted old bytes
+
+Action:
+- Do ask QA to check every changed page row, URL context, derived count, and whole-tree digest before scoping bug. Keep partial inventory labeled pending; assign separate sequential defect for broader scanner drift.
+

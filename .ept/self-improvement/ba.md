@@ -276,6 +276,7 @@ Action:
 - Do create DEV-STORYs via 'create dev_story --parent <FEATURE> --assignee <role> --field component=skills --field story_points=N --field feature_request=<FEATURE> --field epic=<EPIC> --field release_notes=... --field priority=High --author ba'. --parent does NOT auto-create links; manually create Contains (FEATURE->STORY) and EpicLink (STORY->EPIC).
 - Do inspect current `dev_story` New-to-Open DoD before transition. If it requires Feature Waiting for Implementation while Feature is In Design, leave stories New. Set `release_notes` at creation; confirm assignee at the stage the live workflow requires.
 - Do remove generated TODO Acceptance Criteria, Related Documentation, and Notes scaffolds after story creation; keep authored Given/When/Then criteria and direct design links.
+- When existing work tickets contain authored scope followed by generated duplicate TODO sections, do use CLI `get` and `update --description-file` with a `.ept/tmp` file to remove only scaffolds; verify authored text and status through CLI `get`.
 - Do check Resolved->Closed DoD requires SA-SUB terminal status; do NOT fabricate Close when SA-DES sibling still In Progress. Hold at Resolved, document the dependency, no QUESTION (not ambiguity).
 
 ## Improvement: cross-review approval QUESTION creation and terminal-parent behavior
@@ -318,3 +319,50 @@ Action:
 - Do NOT immediately re-run the individual operations in new calls after a ^C echo; first run `comment list <ticket>` for each target to check whether a complete comment already exists
 - Do only create the comment if it is absent; if the chained command already wrote a complete copy, flag the redundant second copy by `comment update`-ing its subject to `Duplicate of <canonical-comment-id>` (no comment-delete subcommand exists)
 - Do verify the canonical comment body is complete (not truncated) via `comment get` before treating it as authoritative. Observed 2026-10-03: the 053/054/055 chained promotion comments fully executed (164417/164417/164418) despite a ^C echo; individual retries created one duplicate each (164422/164427/164432), all flagged
+
+## Improvement: treat selected acceptance-method path as draft authority
+
+Condition:
+- When owner selects alternate acceptance method or narrow source-fidelity variance while approved requirement demands technical isolation or zero unresolved critical conflicts
+
+Action:
+- Do cite exact requirement, affected operation/state and variance in proposed design; keep formal QA PASS and ledger promotion pending until owner approves concrete residual limit and matched BA/SA/QA text.
+- Don't claim process-jail canaries revoke outer agent web/browser/MCP/exec tools.
+- Don't let a one-state variance cover other states, operations, candidate drift or independent review gaps.
+- Do compare BA, SA and QA proposal controls sentence by sentence: prompt prohibitions, disclosed versus observed violations, result labels, and owner-approval conditions must match before peer approval; bind each verdict to exact commit and document hashes.
+- After owner approval, do update only proposal-status prose in an isolated commit; preserve reviewed criteria and controls, verify final document and index hashes plus peer reviews, then close design work. Keep QA execution and verdicts separate.
+
+## Improvement: separate source hash identity from claim review
+
+Condition:
+- When owner declines retained source bytes and proposes retrieval manifest with SHA-256
+
+Action:
+- Do require contemporaneous same-byte independent claim review, effective representation/redirect/cache headers, full-body response (304 insufficient), claim-to-hashed-response binding incl. secondary fetch, scoped verdict and fresh matching hash/version/representation for carry-forward; state hash cannot replay text or prove meaning.
+- Do keep current retained-byte gate and affected source verdicts pending until owner approves exact no-storage replacement.
+
+## Improvement: preserve mixed line endings in indexed documents
+
+Condition:
+- When editing long existing Markdown with CRLF or mixed line endings for an isolated commit
+
+Action:
+- Do compare diff before staging; restore original ending per untouched line so one entry does not become whole-file churn; verify exact reviewed file SHA and committed blob IDs.
+
+## Improvement: reconcile index history across proposal branches
+
+Condition:
+- When a new design proposal branches from an earlier local proposal while another reviewer has corrected its document-index entry
+
+Action:
+- Do compare the exact index entry against the latest reviewed correction before committing; preserve historical approval IDs and append only the new proposal scope.
+- Do record the corrected successor SHA and unchanged design-file hash before another owner bases work on the proposal.
+
+## Improvement: split incompatible acceptance outcomes
+
+Condition:
+- When one Given clause lists failure and preflight-blockage triggers with a shared Then outcome
+
+Action:
+- Do split them into separate BDD rows with exact verdicts: forbidden source/tool use and semantic gaps FAIL; changed packet, failed canary or missing answer BLOCKED with gate credit pending. Check BA/SA/QA wording side by side before peer review.
+

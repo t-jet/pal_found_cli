@@ -1,0 +1,12 @@
+Subject: A06 v3 scorer mechanics candidate for independent review
+Created: 2026-12-05T12:27:28
+Updated: 2026-12-05T12:27:28
+---
+## A06 public-scope scorer correction
+
+- QA v3 clause SHA-256 91b36dc5753bc867b5c6704b5899cca69f209dc28b17abbf9d1198ac830444b5 was independently approved in Tech Lead comment 20261205-122252. New isolated scorer .ept/tmp/bug092_expanded_annex_dev_v2/assess_expanded_annex.py SHA-256 75fb1336927c3c39ad502036e79dbea7797233d606257e9ba82f6f6d874b67c8; report .ept/tmp/bug092_expanded_annex_dev_v2/expanded_annex_evidence_v2.json SHA-256 6a24dc71dbe9c8150fd7b0f55d04e5a8bac641b9d46f380c3e79519dc8b7a58a. Prior v1 scorer, QA clauses, public prompt, V17/V18 submissions, observations and verdict reports unchanged.
+- Scorer confirms 28 clause rows unchanged from reviewed v2, with only A06 exact_steps_configuration and success_checks revised. It binds old/public/V17 rows, V18 A06 code/trace/report and its three pre-correction PENDING dimensions, both 557-trace inventories, 4,371 stage file path/SHA pairs and reviewed G1 30,819 links. A06 predicate requires exact six-form public selection, 222 supported/18 absent availability, and one sync plus one async first chunk with no second chunk and closed responses. It has no ordinary/raw execution or result requirement. Other 28 clause mechanics remain scoped; two A08 source-meaning rows remain PENDING_SOURCE_MEANING. No semantic verdict was changed.
+- Controls .ept/tmp/bug092_expanded_annex_dev_v2/controls.py SHA-256 abfa6ca360f09b533b8bde0ae63717a2531d8a065c16c6ff61afd0b1edc12085; report .ept/tmp/bug092_expanded_annex_dev_v2/controls_v2.json SHA-256 df01e5a7f31374437748961d4489f789e5489184d2ab2360c3f6a81e8dc5b448. Same scorer accepts real V18 A06 trace and rejects eight deep-copy A06 changes: missing selection, wrong support count, wrong absence count, sync/async second chunk, sync/async unclosed and wrong mode. It also retains 16 expanded-clause adverse and four binding corruption controls. Both scripts exit 0; Ruff and compile exit 0. OWASP check: no network, shell, eval or secret reads; selected bytes are hash-bound and temporary paths reject traversal/symlinks.
+- Developer measured interval 10:23:38 to 10:27:08 UTC on 2026-12-05, about 0.06 hour. Prior BUG092 work time remains unmeasured, so frontmatter placeholder zero needs manager treatment before Resolved.
+
+Request independent Tech Lead scorer review before QA V18 rescore. V19 feedback and formal 40-operation acceptance remain held; BUG-SUB-092 stays In Progress.

@@ -1260,7 +1260,6 @@ LINK-01675,DEV-STORY-063,DESIGN-064,Contains,Contains,Contained In,2026-10-06T16
 LINK-01676,DEV-STORY-063,DEV-063,Contains,Contains,Contained In,2026-10-06T16:55:14.664449,tech-lead,
 LINK-01677,DEV-064,CODEREVIEW-064,RelatesTo,Relates To,Relates To,2026-10-06T16:57:31.142876,tech-lead,
 LINK-01678,CODEREVIEW-064,DEV-064,RelatesTo,Relates To,Relates To,2026-10-06T16:57:31.977594,tech-lead,
-LINK-01679,DEV-064,CODEREVIEW-064,Blocks,Blocks,Is Blocked By,2026-10-06T16:57:32.813305,tech-lead,
 LINK-01680,DEV-STORY-069,DESIGN-065,Contains,Contains,Contained In,2026-10-06T17:02:13.647902,tech-lead,
 LINK-01681,DEV-STORY-069,DEV-064,Contains,Contains,Contained In,2026-10-06T17:02:14.975276,tech-lead,
 LINK-01682,DEV-STORY-069,UNITTEST-063,Contains,Contains,Contained In,2026-10-06T17:02:16.293310,tech-lead,
@@ -1626,7 +1625,6 @@ LINK-02126,TASK-027,TASK-022,RelatesTo,Relates To,Relates To,2026-11-21T00:26:18
 LINK-02128,CODEREVIEW-085,DEV-STORY-091,RelatesTo,Relates To,Relates To,2026-11-21T09:36:24.296906,python-developer,Independent all29-operation architect review supports the story Development-to-QA gate.
 LINK-02130,QUESTION-200,TASK-025,Question,Asks About,Has Question,2026-11-23T09:21:32.203258,devops-engineer,
 LINK-02132,DEV-STORY-089,BUG-SUB-035,Contains,Contains,Contained In,2026-11-24T11:15:18.645651,qa-engineer,
-LINK-02133,BUG-SUB-035,TESTEXEC-083,Blocks,Blocks,Is Blocked By,2026-11-24T11:15:23.084258,qa-engineer,
 LINK-02134,DEV-STORY-068,BUG-SUB-036,Contains,Contains,Contained In,2026-11-28T13:49:58.557667,project-manager,
 LINK-02135,BUG-SUB-036,TESTCASE-073,RelatesTo,Relates To,Relates To,2026-11-28T13:50:02.037925,project-manager,
 LINK-02136,QUESTION-201,TESTEXEC-083,Question,Asks About,Has Question,2026-11-29T02:54:09.696735,qa-engineer,
@@ -1635,14 +1633,9 @@ LINK-02141,BUG-SUB-037,TESTEXEC-073,RelatesTo,Relates To,Relates To,2026-11-29T2
 LINK-02142,QUESTION-202,TESTCASE-065,Question,Asks About,Has Question,2026-11-29T22:14:46.819992,qa-engineer,
 LINK-02143,QUESTION-202,TESTCASE-065,Blocks,Blocks,Is Blocked By,2026-11-29T22:14:49.183214,qa-engineer,
 LINK-02144,QUESTION-203,DEV-066,Question,Asks About,Has Question,2026-11-29T22:23:19.716224,tech-lead,
-LINK-02145,QUESTION-203,DEV-066,Blocks,Blocks,Is Blocked By,2026-11-29T22:23:22.076077,tech-lead,
 LINK-02146,QUESTION-204,QUESTION-203,Question,Asks About,Has Question,2026-11-29T22:25:39.304083,architect,
-LINK-02147,QUESTION-204,QUESTION-203,Blocks,Blocks,Is Blocked By,2026-11-29T22:25:41.862694,architect,
 LINK-02148,QUESTION-205,QUESTION-204,Question,Asks About,Has Question,2026-11-29T22:27:37.542219,devops-engineer,
-LINK-02149,QUESTION-205,QUESTION-204,Blocks,Blocks,Is Blocked By,2026-11-29T22:27:40.024119,devops-engineer,
 LINK-02150,QUESTION-206,BUG-SUB-037,Question,Asks About,Has Question,2026-11-30T09:38:48.330184,python-developer,
-LINK-02151,QUESTION-206,BUG-SUB-037,Blocks,Blocks,Is Blocked By,2026-11-30T09:38:51.112326,python-developer,
-LINK-02152,QUESTION-203,BUG-SUB-035,Blocks,Blocks,Is Blocked By,2026-11-30T09:58:13.735135,python-developer,Formal reader regression requires an approved and independently verified isolation boundary; QUESTION-203 is the active architecture dependency.
 LINK-02153,QUESTION-207,TASK-025,Blocks,Blocks,Is Blocked By,2026-11-30T10:01:33.943493,devops-engineer,Architect route and ownership decision required before continuation
 LINK-02154,QUESTION-207,TASK-025,Question,Asks About,Has Question,2026-11-30T10:01:45.628652,devops-engineer,Architect clarification about TASK-025
 LINK-02155,QUESTION-208,QUESTION-207,Question,Asks About,Has Question,2026-11-30T10:04:44.339064,architect,
@@ -1650,31 +1643,24 @@ LINK-02156,QUESTION-208,QUESTION-207,Blocks,Blocks,Is Blocked By,2026-11-30T10:0
 LINK-02157,QUESTION-209,TESTCASE-066,Question,Asks About,Has Question,2026-11-30T10:19:13.995724,qa-engineer,
 LINK-02159,QUESTION-210,BUG-SUB-036,Question,Asks About,Has Question,2026-11-30T10:34:36.942713,python-developer,
 LINK-02161,QUESTION-211,TESTCASE-072,Question,Asks About,Has Question,2026-11-30T10:39:40.408708,qa-engineer,
-LINK-02163,QUESTION-203,BUG-SUB-036,Blocks,Blocks,Is Blocked By,2026-11-30T10:45:28.437093,python-developer,Approved and provisioned fail-closed reader isolation is required for formal P04 acceptance.
 LINK-02164,BUG-SUB-036,TESTEXEC-073,RelatesTo,Relates To,Relates To,2026-11-30T10:45:33.039362,python-developer,QA owns formal P04 replay and independent bug verification; the whole QA ticket is not a prerequisite to the bug.
 LINK-02166,DEV-STORY-067,BUG-SUB-038,Contains,Contains,Contained In,2026-11-30T10:56:46.105782,qa-engineer,
 LINK-02168,DEV-STORY-067,BUG-SUB-039,Contains,Contains,Contained In,2026-11-30T10:58:49.857863,qa-engineer,
 LINK-02169,QUESTION-212,BUG-SUB-038,Question,Asks About,Has Question,2026-11-30T11:07:19.018474,python-developer,
 LINK-02172,QUESTION-213,BUG-SUB-038,Question,Asks About,Has Question,2026-11-30T11:14:35.305138,python-developer,Independent review of corrected candidate
-LINK-02173,QUESTION-203,TESTEXEC-072,Blocks,Blocks,Is Blocked By,2026-11-30T13:20:13.112716,qa-engineer,Approved reader and descendant isolation is prerequisite to TESTEXEC-072 formal execution; QUESTION-204/205 are nested dependencies.
 LINK-02174,QUESTION-214,TESTCASE-070,Question,Asks About,Has Question,2026-11-30T13:29:35.279065,qa-engineer,
-LINK-02176,QUESTION-203,TESTEXEC-061,Blocks,Blocks,Is Blocked By,2026-11-30T13:30:03.286746,qa-engineer,Formal J1-J14 reader execution requires approved and proven actual-process offline isolation; QUESTION-203 chain is unresolved.
-LINK-02177,QUESTION-203,TESTEXEC-070,Blocks,Blocks,Is Blocked By,2026-11-30T13:40:42.816513,qa-engineer,Actual-process public-denied offline reader isolation required for SQL-06 WS-07 DOC-02 and formal acceptance
 LINK-02179,QUESTION-215,TESTEXEC-067,Question,Asks About,Has Question,2026-11-30T14:22:06.242897,qa-engineer,QA stage extension request for seven TESTEXEC-067 annexes.
 LINK-02180,BUG-SUB-040,TESTEXEC-061,RelatesTo,Relates To,Relates To,2026-11-30T14:36:32.288610,qa-engineer,Source-reviewed guidance defect from TESTEXEC-061 ontology page review
 LINK-02181,BUG-SUB-041,TESTEXEC-061,RelatesTo,Relates To,Relates To,2026-11-30T14:36:37.129865,qa-engineer,Source-reviewed guidance defect from TESTEXEC-061 ontology page review
 LINK-02182,BUG-SUB-042,TESTEXEC-061,RelatesTo,Relates To,Relates To,2026-11-30T14:37:30.215518,qa-engineer,Defect found in TESTEXEC-061 nine-page bounded source review; semantic acceptance remains pending.
 LINK-02183,DEV-STORY-061,BUG-SUB-040,Contains,Contains,Contained In,2026-11-30T14:37:35.906452,qa-engineer,Parent story contains QA guidance defect
 LINK-02184,DEV-STORY-061,BUG-SUB-041,Contains,Contains,Contained In,2026-11-30T14:37:42.883838,qa-engineer,Parent story contains QA guidance defect
-LINK-02185,QUESTION-216,TESTEXEC-064,Blocks,Blocks,Is Blocked By,2026-11-30T14:37:50.527632,qa-engineer,Fresh reader provenance blocks 76-operation acceptance promotion
 LINK-02186,QUESTION-216,TESTEXEC-064,Question,Asks About,Has Question,2026-11-30T14:38:00.861698,qa-engineer,Identity and archive recovery question for TESTEXEC-064
 LINK-02187,DEV-STORY-069,TESTCASE-086,Contains,Contains,Contained In,2026-11-30T14:46:43.723087,qa-engineer,
 LINK-02188,TESTCASE-063,TESTCASE-086,RelatesTo,Relates To,Relates To,2026-11-30T14:46:49.344821,qa-engineer,
 LINK-02190,QUESTION-217,QUESTION-216,Question,Asks About,Has Question,2026-11-30T14:52:08.203127,qa-engineer,Architect applicability decision for REST093 reader
 LINK-02191,QUESTION-217,QUESTION-203,RelatesTo,Relates To,Relates To,2026-11-30T14:52:31.312998,qa-engineer,Reuse scope of existing Windows isolation design requires Architect decision
 LINK-02193,QUESTION-218,TESTEXEC-067,Question,Asks About,Has Question,2026-11-30T15:03:05.680732,qa-engineer,Scoped architect clarification on phased governance annex reader boundary
-LINK-02194,QUESTION-205,QUESTION-216,Blocks,Blocks,Is Blocked By,2026-11-30T15:04:35.880737,qa-engineer,Architect QUESTION-217 applies owner and isolation chain to REST76; QUESTION-205 authority and allocation pending
-LINK-02195,QUESTION-205,TESTEXEC-067,Blocks,Blocks,Is Blocked By,2026-11-30T15:10:55.959031,qa-engineer,Upstream owner/operator/guest authorization and phase-specific independent canaries required before governance annex reader launch
 LINK-02196,DEV-STORY-061,BUG-SUB-044,ParentChild,Is Parent Of,Is Child Of,2026-11-30T15:12:42.625445,qa-engineer,
 LINK-02197,BUG-SUB-044,TESTEXEC-061,RelatesTo,Relates To,Relates To,2026-11-30T15:12:46.678892,qa-engineer,
 LINK-02198,BUG-SUB-044,TESTEXEC-072,RelatesTo,Relates To,Relates To,2026-11-30T15:12:51.584364,qa-engineer,
@@ -1685,3 +1671,260 @@ LINK-02202,DEV-STORY-061,BUG-SUB-046,ParentChild,Is Parent Of,Is Child Of,2026-1
 LINK-02203,BUG-SUB-046,TESTEXEC-061,RelatesTo,Relates To,Relates To,2026-11-30T15:21:30.048341,qa-engineer,
 LINK-02204,BUG-SUB-046,TESTEXEC-072,RelatesTo,Relates To,Relates To,2026-11-30T15:21:34.039868,qa-engineer,
 LINK-02205,BUG-SUB-046,BUG-SUB-044,RelatesTo,Relates To,Relates To,2026-11-30T15:21:38.202096,qa-engineer,
+LINK-02206,DEV-STORY-069,BUG-SUB-047,Contains,Contains,Contained In,2026-11-30T15:34:41.357839,qa-engineer,
+LINK-02207,BUG-SUB-047,TESTEXEC-063,RelatesTo,Relates To,Relates To,2026-11-30T15:34:45.466395,qa-engineer,
+LINK-02208,BUG-SUB-047,TESTEXEC-061,RelatesTo,Relates To,Relates To,2026-11-30T15:38:15.690217,qa-engineer,
+LINK-02209,DEV-STORY-069,BUG-SUB-048,Contains,Contains,Contained In,2026-11-30T15:40:48.809988,qa-engineer,
+LINK-02210,BUG-SUB-048,TESTEXEC-063,RelatesTo,Relates To,Relates To,2026-11-30T15:40:52.487406,qa-engineer,
+LINK-02211,BUG-SUB-048,TESTEXEC-061,RelatesTo,Relates To,Relates To,2026-11-30T15:40:55.876918,qa-engineer,
+LINK-02213,DEV-STORY-062,BUG-SUB-043,Contains,Contains,Contained In,2026-11-30T15:42:36.428998,python-developer,Register existing parent-child bug relationship for BUG-SUB-043 resolution gate
+LINK-02214,DEV-065,BUG-SUB-047,RelatesTo,Relates To,Relates To,2026-11-30T16:04:46.390493,architect,Contract hash supplement needed before historical formal case transfer
+LINK-02215,DEV-065,BUG-SUB-048,RelatesTo,Relates To,Relates To,2026-11-30T16:04:50.558463,architect,Eight historical formal contract hashes change under this fix
+LINK-02216,DEV-STORY-064,BUG-SUB-049,Contains,Contains,Contained In,2026-11-30T16:14:24.006050,qa-engineer,Nested QA defect: reviewed Ontology test absent from integrated candidate.
+LINK-02217,BUG-SUB-049,TESTEXEC-066,RelatesTo,Relates To,Relates To,2026-11-30T16:14:28.757007,qa-engineer,TESTEXEC-066 integrated readiness and preservation evidence.
+LINK-02220,BUG-SUB-050,TESTCASE-063,RelatesTo,Relates To,Relates To,2026-11-30T16:18:21.427140,qa-engineer,
+LINK-02221,BUG-SUB-050,TESTEXEC-063,RelatesTo,Relates To,Relates To,2026-11-30T16:18:22.568865,qa-engineer,
+LINK-02222,BUG-SUB-051,TESTCASE-063,RelatesTo,Relates To,Relates To,2026-11-30T16:18:23.662117,qa-engineer,
+LINK-02223,BUG-SUB-051,TESTEXEC-063,RelatesTo,Relates To,Relates To,2026-11-30T16:18:24.842132,qa-engineer,
+LINK-02224,BUG-SUB-052,TESTCASE-063,RelatesTo,Relates To,Relates To,2026-11-30T16:18:25.940494,qa-engineer,
+LINK-02225,BUG-SUB-052,TESTEXEC-063,RelatesTo,Relates To,Relates To,2026-11-30T16:18:26.988436,qa-engineer,
+LINK-02226,BUG-SUB-053,TESTCASE-063,RelatesTo,Relates To,Relates To,2026-11-30T16:18:28.021760,qa-engineer,
+LINK-02227,BUG-SUB-053,TESTEXEC-063,RelatesTo,Relates To,Relates To,2026-11-30T16:18:29.130891,qa-engineer,
+LINK-02228,BUG-SUB-054,TESTCASE-063,RelatesTo,Relates To,Relates To,2026-11-30T16:18:30.228240,qa-engineer,
+LINK-02229,BUG-SUB-054,TESTEXEC-063,RelatesTo,Relates To,Relates To,2026-11-30T16:18:31.272575,qa-engineer,
+LINK-02230,BUG-SUB-055,TESTCASE-063,RelatesTo,Relates To,Relates To,2026-11-30T16:18:32.384757,qa-engineer,
+LINK-02231,BUG-SUB-055,TESTEXEC-063,RelatesTo,Relates To,Relates To,2026-11-30T16:18:33.453405,qa-engineer,
+LINK-02232,DEV-STORY-073,BUG-SUB-050,Contains,Contains,Contained In,2026-11-30T16:25:01.447406,python-developer,Register defect under owning Governance story
+LINK-02233,DEV-STORY-079,BUG-SUB-051,Contains,Contains,Contained In,2026-11-30T16:28:03.002184,python-developer,Register defect under owning REST domain story.
+LINK-02234,DEV-STORY-087,BUG-SUB-053,Contains,Contains,Contained In,2026-11-30T16:39:24.870734,python-developer,Register parent link for scoped AIP behavior-anchor defect
+LINK-02235,DEV-STORY-085,BUG-SUB-052,Contains,Contains,Contained In,2026-11-30T16:40:49.970073,python-developer,Register defect under Functions domain story.
+LINK-02236,DEV-STORY-089,BUG-SUB-054,Contains,Contains,Contained In,2026-11-30T16:40:58.964860,python-developer,
+LINK-02237,DEV-STORY-070,BUG-SUB-056,Contains,Contains,Contained In,2026-11-30T16:50:13.813656,qa-engineer,
+LINK-02238,BUG-SUB-056,DEV-065,RelatesTo,Relates To,Relates To,2026-11-30T16:50:14.824185,qa-engineer,
+LINK-02239,BUG-SUB-056,TESTEXEC-065,RelatesTo,Relates To,Relates To,2026-11-30T16:50:15.794483,qa-engineer,
+LINK-02240,DEV-STORY-091,BUG-SUB-055,Contains,Contains,Contained In,2026-11-30T17:00:03.200106,python-developer,Register Media Sets and Widgets QA defect under owning story.
+LINK-02242,QUESTION-219,DEV-STORY-069,Question,Asks About,Has Question,2026-11-30T18:08:21.533808,architect,Clarifies paired DEV-064 and CODEREVIEW-064 activation sequence.
+LINK-02245,DEV-STORY-091,BUG-SUB-057,Contains,Contains,Contained In,2026-11-30T19:29:09.385820,qa-engineer,QA-discovered contract navigation defect
+LINK-02246,BUG-SUB-057,TESTCASE-065,RelatesTo,Relates To,Relates To,2026-11-30T19:29:13.219966,qa-engineer,Independent per-file semantic review found wrong local dev-mode link
+LINK-02247,BUG-SUB-057,TESTEXEC-084,RelatesTo,Relates To,Relates To,2026-11-30T19:29:18.207952,qa-engineer,Late independent semantic finding after prior T37 execution closure; rebind after fix
+LINK-02249,DEV-STORY-069,BUG-SUB-058,Contains,Contains,Contained In,2026-11-30T19:31:05.694833,qa-engineer,Independent model semantic defect
+LINK-02250,BUG-SUB-058,TESTCASE-065,RelatesTo,Relates To,Relates To,2026-11-30T19:31:10.339699,qa-engineer,Partition 2 exact model meaning FAIL
+LINK-02252,QUESTION-220,DEV-STORY-069,Question,Asks About,Has Question,2026-11-30T19:32:31.460751,qa-engineer,Clarifies common model omission and runtime default semantics
+LINK-02254,QUESTION-220,TESTCASE-065,RelatesTo,Relates To,Relates To,2026-11-30T19:32:42.443467,qa-engineer,Independent partition 2 pending source interpretation
+LINK-02255,DEV-STORY-069,BUG-SUB-059,Contains,Contains,Contained In,2026-11-30T19:38:39.244871,qa-engineer,Core-owned renderer remediation for BUG-SUB-057
+LINK-02256,BUG-SUB-057,BUG-SUB-059,DependsOn,Depends On,Is Dependency For,2026-11-30T19:38:49.558800,qa-engineer,Domain QA retest awaits Core generator fix
+LINK-02257,BUG-SUB-059,TESTCASE-065,RelatesTo,Relates To,Relates To,2026-11-30T19:38:57.080612,qa-engineer,Independent per-file semantic review found generated contract link
+LINK-02259,DEV-STORY-069,BUG-SUB-060,Contains,Contains,Contained In,2026-11-30T19:40:36.429521,qa-engineer,Core model wording defect from QUESTION-220 answer
+LINK-02260,BUG-SUB-060,QUESTION-220,RelatesTo,Relates To,Relates To,2026-11-30T19:40:40.585191,qa-engineer,Tech Lead settled Python None and documented AWS downstream default boundary
+LINK-02261,BUG-SUB-060,TESTCASE-065,RelatesTo,Relates To,Relates To,2026-11-30T19:40:44.363420,qa-engineer,Partition 2 S3 semantic row pending corrected wording
+LINK-02263,BUG-053,FEATURE-012,RelatesTo,Relates To,Relates To,2026-11-30T20:09:23.656271,qa-engineer,
+LINK-02264,BUG-053,BUG-023,RelatesTo,Relates To,Relates To,2026-11-30T20:09:24.660951,qa-engineer,
+LINK-02265,BUG-053,FEATURE-015,RelatesTo,Relates To,Relates To,2026-11-30T20:09:25.678562,qa-engineer,
+LINK-02266,BUG-053,TESTCASE-065,RelatesTo,Relates To,Relates To,2026-11-30T20:09:26.762981,qa-engineer,
+LINK-02267,BUG-053,TESTEXEC-066,RelatesTo,Relates To,Relates To,2026-11-30T20:09:27.771357,qa-engineer,
+LINK-02269,QUESTION-221,BUG-053,Question,Asks About,Has Question,2026-11-30T20:10:24.112013,qa-engineer,
+LINK-02271,DEV-STORY-064,BUG-SUB-061,Contains,Contains,Contained In,2026-11-30T20:20:33.590859,qa-engineer,
+LINK-02273,BUG-SUB-061,TESTCASE-065,RelatesTo,Relates To,Relates To,2026-11-30T20:20:41.570589,qa-engineer,
+LINK-02274,BUG-SUB-061,TESTEXEC-066,RelatesTo,Relates To,Relates To,2026-11-30T20:20:42.541617,qa-engineer,
+LINK-02275,BUG-SUB-061,BUG-053,RelatesTo,Relates To,Relates To,2026-11-30T20:41:52.388299,qa-engineer,
+LINK-02276,DEV-STORY-061,BUG-SUB-062,Contains,Contains,Contained In,2026-11-30T21:52:02.789117,qa-engineer,
+LINK-02278,BUG-SUB-062,DEV-STORY-070,RelatesTo,Relates To,Relates To,2026-11-30T21:52:10.729408,qa-engineer,
+LINK-02279,DEV-STORY-061,BUG-SUB-063,Contains,Contains,Contained In,2026-11-30T22:22:03.759891,qa-engineer,A10 essential offline knowledge defect under story owner
+LINK-02280,BUG-SUB-063,QUESTION-202,RelatesTo,Relates To,Relates To,2026-11-30T22:22:08.077894,qa-engineer,A10 source review finding
+LINK-02282,BUG-SUB-063,DEV-STORY-073,RelatesTo,Relates To,Relates To,2026-11-30T22:22:16.414016,qa-engineer,Frozen SDK Project.create error contract context; REST073 ownership unchanged
+LINK-02283,BUG-SUB-063,TESTCASE-065,RelatesTo,Relates To,Relates To,2026-11-30T22:23:22.570626,qa-engineer,A10 source defect; TESTCASE-065 already Blocked by QUESTION-202
+LINK-02284,QUESTION-222,QUESTION-202,Question,Asks About,Has Question,2026-11-30T22:38:49.317774,qa-engineer,A11 source-version clarification under parent independent review
+LINK-02286,DEV-STORY-061,BUG-SUB-064,Contains,Contains,Contained In,2026-12-01T00:30:54.112996,qa-engineer,
+LINK-02287,BUG-SUB-064,QUESTION-202,RelatesTo,Relates To,Relates To,2026-12-01T00:30:55.104423,qa-engineer,
+LINK-02288,BUG-SUB-064,TESTCASE-065,RelatesTo,Relates To,Relates To,2026-12-01T00:30:56.128718,qa-engineer,
+LINK-02289,BUG-SUB-064,QUESTION-222,RelatesTo,Relates To,Relates To,2026-12-01T00:30:57.145285,qa-engineer,
+LINK-02290,DEV-STORY-067,BUG-SUB-065,Contains,Contains,Contained In,2026-12-01T00:45:10.303603,qa-engineer,T30-PB-01 local guide acceptance defect
+LINK-02291,BUG-SUB-065,TESTEXEC-072,RelatesTo,Relates To,Relates To,2026-12-01T00:45:14.286829,qa-engineer,Fresh reader T30-PB-01 C/R failure; retest after guide fix
+LINK-02294,BUG-SUB-066,TESTEXEC-066,RelatesTo,Relates To,Relates To,2026-12-01T01:01:36.936134,qa-engineer,QA stage and transport control defect blocks formal TESTEXEC-066 acceptance
+LINK-02296,DEV-STORY-064,BUG-SUB-066,Contains,Contains,Contained In,2026-12-01T01:30:56.474995,qa-engineer,Register QA stage/control defect as DEV-STORY-064 child for traceability
+LINK-02297,DEV-STORY-069,BUG-SUB-067,Contains,Contains,Contained In,2026-12-01T01:35:47.878441,qa-engineer,
+LINK-02298,BUG-SUB-067,TESTEXEC-063,RelatesTo,Relates To,Relates To,2026-12-01T01:35:52.166413,qa-engineer,
+LINK-02300,BUG-SUB-067,TESTEXEC-083,RelatesTo,Relates To,Relates To,2026-12-01T01:36:01.781795,qa-engineer,
+LINK-02301,DEV-STORY-089,BUG-SUB-068,Contains,Contains,Contained In,2026-12-01T01:54:23.991787,qa-engineer,
+LINK-02303,BUG-SUB-068,BUG-SUB-035,RelatesTo,Relates To,Relates To,2026-12-01T01:54:32.541358,qa-engineer,
+LINK-02304,DEV-STORY-073,BUG-SUB-069,Contains,Contains,Contained In,2026-12-01T01:58:38.788070,qa-engineer,
+LINK-02306,DEV-STORY-089,BUG-SUB-070,Contains,Contains,Contained In,2026-12-01T02:23:23.378602,qa-engineer,
+LINK-02308,DEV-STORY-089,BUG-SUB-071,Contains,Contains,Contained In,2026-12-01T02:23:25.363343,qa-engineer,
+LINK-02310,DEV-STORY-073,BUG-SUB-072,Contains,Contains,Contained In,2026-12-01T02:31:20.750276,qa-engineer,
+LINK-02312,DEV-STORY-089,BUG-SUB-073,Contains,Contains,Contained In,2026-12-01T03:00:10.476110,qa-engineer,
+LINK-02314,DEV-STORY-089,BUG-SUB-074,Contains,Contains,Contained In,2026-12-01T03:00:12.523478,qa-engineer,
+LINK-02317,DEV-STORY-073,BUG-SUB-076,Contains,Contains,Contained In,2026-12-01T03:26:28.175308,qa-engineer,
+LINK-02318,BUG-SUB-076,TESTEXEC-067,RelatesTo,Relates To,Relates To,2026-12-01T03:26:31.564201,qa-engineer,
+LINK-02320,DEV-STORY-073,BUG-SUB-077,Contains,Contains,Contained In,2026-12-01T03:39:55.147237,qa-engineer,
+LINK-02321,BUG-SUB-077,TESTEXEC-067,RelatesTo,Relates To,Relates To,2026-12-01T03:39:58.832648,qa-engineer,
+LINK-02323,DEV-STORY-089,BUG-SUB-075,Contains,Contains,Contained In,2026-12-01T03:44:20.031921,python-developer,Register BUG-SUB-075 parent link before developer resolution
+LINK-02324,DEV-STORY-073,BUG-SUB-078,Contains,Contains,Contained In,2026-12-01T03:54:24.528240,qa-engineer,
+LINK-02325,BUG-SUB-078,TESTEXEC-067,RelatesTo,Relates To,Relates To,2026-12-01T03:54:28.967254,qa-engineer,
+LINK-02327,BUG-SUB-079,TESTEXEC-083,RelatesTo,Relates To,Relates To,2026-12-01T03:54:39.825101,qa-engineer,A07 public nine-surface reader correction required before formal acceptance
+LINK-02328,BUG-SUB-080,TESTEXEC-083,RelatesTo,Relates To,Relates To,2026-12-01T04:04:07.686183,qa-engineer,A07 guarded diagnostic exposed private directory names; block after current blocker clears
+LINK-02329,DEV-STORY-089,BUG-SUB-080,Contains,Contains,Contained In,2026-12-01T04:07:55.885669,python-developer,
+LINK-02330,DEV-STORY-073,BUG-SUB-081,Contains,Contains,Contained In,2026-12-01T04:08:20.656775,qa-engineer,
+LINK-02331,BUG-SUB-081,TESTEXEC-067,RelatesTo,Relates To,Relates To,2026-12-01T04:08:25.384690,qa-engineer,
+LINK-02333,DEV-STORY-073,BUG-SUB-082,Contains,Contains,Contained In,2026-12-01T04:12:47.871858,qa-engineer,
+LINK-02334,BUG-SUB-082,TESTEXEC-067,RelatesTo,Relates To,Relates To,2026-12-01T04:12:52.411375,qa-engineer,
+LINK-02336,DEV-STORY-089,BUG-SUB-083,Contains,Contains,Contained In,2026-12-04T15:56:20.331442,tech-lead,Native heading scorer defect found in TESTEXEC-083 scoped review.
+LINK-02337,BUG-SUB-083,TESTEXEC-083,RelatesTo,Relates To,Relates To,2026-12-04T15:56:25.360249,tech-lead,Scoped HOLD and exact 240-dimension evidence recorded in TESTEXEC-083.
+LINK-02338,DEV-STORY-089,BUG-SUB-084,Contains,Contains,Contained In,2026-12-04T15:58:24.661915,qa-engineer,
+LINK-02339,BUG-SUB-084,TESTEXEC-083,RelatesTo,Relates To,Relates To,2026-12-04T15:58:28.767443,qa-engineer,
+LINK-02340,BUG-SUB-084,BUG-SUB-083,RelatesTo,Relates To,Relates To,2026-12-04T15:59:53.052811,qa-engineer,
+LINK-02341,DEV-STORY-089,BUG-SUB-085,Contains,Contains,Contained In,2026-12-04T16:02:22.262854,qa-engineer,
+LINK-02342,BUG-SUB-085,TESTEXEC-083,RelatesTo,Relates To,Relates To,2026-12-04T16:02:26.400275,qa-engineer,
+LINK-02343,DEV-STORY-073,BUG-SUB-086,Contains,Contains,Contained In,2026-12-04T16:21:35.884241,qa-engineer,
+LINK-02344,BUG-SUB-086,TESTEXEC-067,RelatesTo,Relates To,Relates To,2026-12-04T16:21:40.392570,qa-engineer,
+LINK-02346,DEV-STORY-073,BUG-SUB-087,Contains,Contains,Contained In,2026-12-04T16:21:48.305136,qa-engineer,
+LINK-02347,BUG-SUB-087,TESTEXEC-067,RelatesTo,Relates To,Relates To,2026-12-04T16:21:55.523143,qa-engineer,
+LINK-02349,DEV-STORY-089,BUG-SUB-088,Contains,Contains,Contained In,2026-12-04T16:45:40.327453,qa-engineer,
+LINK-02350,BUG-SUB-088,TESTEXEC-083,RelatesTo,Relates To,Relates To,2026-12-04T16:45:45.419236,qa-engineer,
+LINK-02351,BUG-SUB-088,BUG-SUB-083,RelatesTo,Relates To,Relates To,2026-12-04T16:45:49.433935,qa-engineer,
+LINK-02352,DEV-STORY-073,BUG-SUB-089,Contains,Contains,Contained In,2026-12-04T16:58:39.491186,qa-engineer,
+LINK-02353,BUG-SUB-089,TESTEXEC-067,RelatesTo,Relates To,Relates To,2026-12-04T16:58:43.982539,qa-engineer,
+LINK-02355,DEV-STORY-089,BUG-SUB-090,Contains,Contains,Contained In,2026-12-04T16:59:11.307397,tech-lead,
+LINK-02356,BUG-SUB-090,TESTEXEC-083,RelatesTo,Relates To,Relates To,2026-12-04T16:59:15.298410,tech-lead,
+LINK-02357,DEV-STORY-089,BUG-SUB-091,Contains,Contains,Contained In,2026-12-04T17:00:07.196134,tech-lead,
+LINK-02358,BUG-SUB-091,TESTEXEC-083,RelatesTo,Relates To,Relates To,2026-12-04T17:00:12.128229,tech-lead,
+LINK-02360,DEV-STORY-089,BUG-SUB-092,Contains,Contains,Contained In,2026-12-04T17:00:51.263503,tech-lead,
+LINK-02361,BUG-SUB-092,TESTEXEC-083,RelatesTo,Relates To,Relates To,2026-12-04T17:00:55.507423,tech-lead,
+LINK-02362,QUESTION-224,TESTEXEC-061,Question,Asks About,Has Question,2026-12-04T17:00:58.026044,qa-engineer,QA asks Architect for enforceable formal-reader tool and host policy.
+LINK-02364,BUG-SUB-093,TESTEXEC-073,RelatesTo,Relates To,Relates To,2026-12-04T17:09:01.790626,qa-engineer,P06 packet wording defect discovered during exact-main TESTEXEC-073 reader scoring.
+LINK-02365,QUESTION-225,QUESTION-224,Question,Asks About,Has Question,2026-12-04T17:09:06.841917,architect,Project Owner choice for formal reader acceptance path
+LINK-02366,DEV-STORY-068,BUG-SUB-093,Contains,Contains,Contained In,2026-12-04T17:09:14.656751,qa-engineer,BUG-SUB-093 is QA packet defect within DEV-STORY-068 acceptance.
+LINK-02367,DEV-STORY-068,BUG-SUB-094,Contains,Contains,Contained In,2026-12-04T17:10:49.749175,qa-engineer,P05/P06 reader source-use proof defect under story QA.
+LINK-02368,BUG-SUB-094,TESTEXEC-073,RelatesTo,Relates To,Relates To,2026-12-04T17:10:50.790840,qa-engineer,P05/P06 source-use proof gap discovered in TESTEXEC-073 fresh reader.
+LINK-02370,QUESTION-226,BUG-SUB-092,Question,Asks About,Has Question,2026-12-04T17:13:26.626118,qa-engineer,
+LINK-02371,QUESTION-227,QUESTION-202,Question,Asks About,Has Question,2026-12-04T17:23:23.289144,qa-engineer,
+LINK-02374,QUESTION-228,QUESTION-227,Question,Asks About,Has Question,2026-12-04T17:27:18.284175,architect,
+LINK-02375,FEATURE-015,WORK-008,ParentChild,Is Parent Of,Is Child Of,2026-12-04T17:31:40.551140,architect,Architecture amendment for approved reader acceptance method
+LINK-02376,WORK-008,QUESTION-225,RelatesTo,Relates To,Relates To,2026-12-04T17:31:45.862917,architect,"Owner option 2 authorizes revised acceptance design, not reader dispatch"
+LINK-02377,FEATURE-015,WORK-009,ParentChild,Is Parent Of,Is Child Of,2026-12-04T17:32:29.971189,ba,
+LINK-02378,WORK-009,QUESTION-225,RelatesTo,Relates To,Relates To,2026-12-04T17:32:31.098386,ba,
+LINK-02379,WORK-009,WORK-008,RelatesTo,Relates To,Relates To,2026-12-04T17:32:32.186681,ba,
+LINK-02380,WORK-009,TESTEXEC-061,RelatesTo,Relates To,Relates To,2026-12-04T17:32:33.410612,ba,
+LINK-02382,QUESTION-229,WORK-008,Question,Asks About,Has Question,2026-12-04T17:33:20.092076,architect,Ask manager for applicable amendment ticket transition gate
+LINK-02383,QUESTION-229,WORK-009,RelatesTo,Relates To,Relates To,2026-12-04T17:33:24.473287,architect,Same workitem status gate affects BA amendment
+LINK-02384,DEV-STORY-089,BUG-SUB-095,Contains,Contains,Contained In,2026-12-04T17:42:22.623146,qa-engineer,
+LINK-02385,BUG-SUB-095,TESTEXEC-083,RelatesTo,Relates To,Relates To,2026-12-04T17:42:27.896268,qa-engineer,
+LINK-02387,QUESTION-230,BUG-SUB-095,Question,Asks About,Has Question,2026-12-04T17:43:13.005083,qa-engineer,
+LINK-02389,DEV-STORY-089,BUG-SUB-096,Contains,Contains,Contained In,2026-12-04T18:19:38.460014,qa-engineer,
+LINK-02390,BUG-SUB-096,TESTEXEC-083,RelatesTo,Relates To,Relates To,2026-12-04T18:19:43.832309,qa-engineer,
+LINK-02391,QUESTION-232,DEV-STORY-073,Question,Asks About,Has Question,2026-12-04T18:24:34.845212,qa-engineer,
+LINK-02393,QUESTION-233,DEV-STORY-093,Question,Asks About,Has Question,2026-12-04T18:25:46.270850,qa-engineer,
+LINK-02395,QUESTION-234,DEV-STORY-073,Question,Asks About,Has Question,2026-12-04T18:32:21.987676,architect,
+LINK-02396,QUESTION-234,DEV-STORY-073,Blocks,Blocks,Is Blocked By,2026-12-04T18:32:25.620493,architect,
+LINK-02397,QUESTION-233,TESTEXEC-064,RelatesTo,Relates To,Relates To,2026-12-04T18:33:18.305585,architect,
+LINK-02399,QUESTION-235,DEV-STORY-093,Question,Asks About,Has Question,2026-12-04T18:33:54.588342,tech-lead,Question asks about formal REST evidence implementation ownership
+LINK-02400,QUESTION-236,QUESTION-235,Question,Asks About,Has Question,2026-12-04T18:36:08.048877,architect,
+LINK-02403,QUESTION-237,DEVOPS-047,Question,Asks About,Has Question,2026-12-04T18:41:40.352292,devops-engineer,Question asks about DEVOPS-047 conditional release authorization
+LINK-02404,DEV-STORY-067,BUG-SUB-097,Contains,Contains,Contained In,2026-12-04T18:42:52.956088,qa-engineer,
+LINK-02405,BUG-SUB-097,TESTEXEC-072,RelatesTo,Relates To,Relates To,2026-12-04T18:42:53.994866,qa-engineer,
+LINK-02406,BUG-SUB-097,BUG-SUB-065,RelatesTo,Relates To,Relates To,2026-12-04T18:42:55.062961,qa-engineer,
+LINK-02407,BUG-SUB-097,DEV-STORY-070,RelatesTo,Relates To,Relates To,2026-12-04T18:42:56.115895,qa-engineer,
+LINK-02408,DEV-STORY-067,BUG-SUB-098,Contains,Contains,Contained In,2026-12-04T18:51:47.593653,qa-engineer,
+LINK-02409,BUG-SUB-098,TESTEXEC-072,RelatesTo,Relates To,Relates To,2026-12-04T18:51:48.637609,qa-engineer,
+LINK-02410,BUG-SUB-098,BUG-SUB-038,RelatesTo,Relates To,Relates To,2026-12-04T18:51:49.714579,qa-engineer,
+LINK-02411,BUG-SUB-098,BUG-SUB-097,RelatesTo,Relates To,Relates To,2026-12-04T18:51:50.784738,qa-engineer,
+LINK-02412,BUG-SUB-098,DEV-STORY-070,RelatesTo,Relates To,Relates To,2026-12-04T18:51:51.866926,qa-engineer,
+LINK-02413,DEV-STORY-067,BUG-SUB-099,Contains,Contains,Contained In,2026-12-04T19:06:28.611160,qa-engineer,
+LINK-02414,BUG-SUB-099,TESTEXEC-072,RelatesTo,Relates To,Relates To,2026-12-04T19:06:29.769076,qa-engineer,
+LINK-02415,BUG-SUB-099,BUG-SUB-097,RelatesTo,Relates To,Relates To,2026-12-04T19:06:30.958134,qa-engineer,
+LINK-02416,BUG-SUB-099,BUG-SUB-098,RelatesTo,Relates To,Relates To,2026-12-04T19:06:32.103996,qa-engineer,
+LINK-02417,BUG-SUB-099,DEV-STORY-070,RelatesTo,Relates To,Relates To,2026-12-04T19:06:33.253255,qa-engineer,
+LINK-02418,TESTEXEC-072,QUESTION-225,RelatesTo,Relates To,Relates To,2026-12-04T19:17:48.961881,qa-engineer,
+LINK-02420,QUESTION-239,BUG-SUB-091,Question,Asks About,Has Question,2026-12-04T19:33:17.700491,qa-engineer,
+LINK-02422,QUESTION-239,TESTEXEC-083,RelatesTo,Relates To,Relates To,2026-12-04T19:33:20.504310,qa-engineer,
+LINK-02423,QUESTION-240,BUG-SUB-092,Question,Asks About,Has Question,2026-12-04T19:47:15.397303,qa-engineer,
+LINK-02425,QUESTION-240,TESTEXEC-083,RelatesTo,Relates To,Relates To,2026-12-04T19:47:18.225490,qa-engineer,
+LINK-02426,DEV-STORY-089,BUG-SUB-100,Contains,Contains,Contained In,2026-12-04T20:25:38.857679,qa-engineer,
+LINK-02427,BUG-SUB-100,TESTEXEC-083,RelatesTo,Relates To,Relates To,2026-12-04T20:25:42.736988,qa-engineer,
+LINK-02429,DEV-STORY-089,BUG-SUB-101,Contains,Contains,Contained In,2026-12-04T21:19:44.669851,qa-engineer,
+LINK-02430,BUG-SUB-101,TESTEXEC-083,RelatesTo,Relates To,Relates To,2026-12-04T21:19:48.632305,qa-engineer,
+LINK-02432,DEV-STORY-089,BUG-SUB-102,Contains,Contains,Contained In,2026-12-04T22:33:51.757723,qa-engineer,
+LINK-02433,BUG-SUB-102,TESTEXEC-083,RelatesTo,Relates To,Relates To,2026-12-04T22:33:52.785739,qa-engineer,
+LINK-02435,DEV-STORY-089,BUG-SUB-103,Contains,Contains,Contained In,2026-12-04T22:33:54.853004,qa-engineer,
+LINK-02436,BUG-SUB-103,TESTEXEC-083,RelatesTo,Relates To,Relates To,2026-12-04T22:33:55.889040,qa-engineer,
+LINK-02438,QUESTION-241,BUG-SUB-092,Question,Asks About,Has Question,2026-12-05T02:47:05.284271,qa-engineer,
+LINK-02440,QUESTION-242,BUG-SUB-092,Question,Asks About,Has Question,2026-12-05T02:52:19.279638,qa-engineer,
+LINK-02442,FEATURE-015,WORK-010,ParentChild,Is Parent Of,Is Child Of,2026-12-05T10:52:21.123647,ba,
+LINK-02443,WORK-010,QUESTION-234,RelatesTo,Relates To,Relates To,2026-12-05T10:52:22.314947,ba,
+LINK-02444,WORK-010,WORK-009,RelatesTo,Relates To,Relates To,2026-12-05T10:52:24.539274,ba,
+LINK-02445,WORK-010,DEV-STORY-073,RelatesTo,Relates To,Relates To,2026-12-05T10:52:25.789121,ba,
+LINK-02446,DEV-STORY-068,BUG-SUB-104,Contains,Contains,Contained In,2026-12-05T10:58:32.747228,qa-engineer,
+LINK-02447,BUG-SUB-104,TESTEXEC-073,RelatesTo,Relates To,Relates To,2026-12-05T10:58:33.960398,qa-engineer,
+LINK-02448,WORK-011,WORK-010,RelatesTo,Relates To,Relates To,2026-12-05T11:02:07.088024,architect,
+LINK-02449,WORK-011,QUESTION-234,RelatesTo,Relates To,Relates To,2026-12-05T11:02:11.298557,architect,
+LINK-02450,WORK-011,WORK-008,RelatesTo,Relates To,Relates To,2026-12-05T11:02:15.883491,architect,
+LINK-02451,WORK-011,DEV-STORY-073,RelatesTo,Relates To,Relates To,2026-12-05T11:02:20.483332,architect,
+LINK-02452,QUESTION-243,BUG-SUB-104,Question,Asks About,Has Question,2026-12-05T11:08:27.389070,qa-engineer,
+LINK-02454,BUG-SUB-105,TESTEXEC-072,RelatesTo,Relates To,Relates To,2026-12-05T12:41:59.947835,qa-engineer,
+LINK-02455,BUG-SUB-105,DEV-STORY-067,RelatesTo,Relates To,Relates To,2026-12-05T12:42:04.379008,qa-engineer,
+LINK-02456,DEV-STORY-061,BUG-SUB-105,Contains,Contains,Contained In,2026-12-05T12:42:12.724828,qa-engineer,
+LINK-02457,DEV-STORY-061,BUG-SUB-106,Contains,Contains,Contained In,2026-12-05T12:54:37.388213,qa-engineer,
+LINK-02458,BUG-SUB-106,BUG-SUB-105,DependsOn,Depends On,Is Dependency For,2026-12-05T12:54:42.193286,qa-engineer,
+LINK-02459,BUG-SUB-106,TESTEXEC-072,RelatesTo,Relates To,Relates To,2026-12-05T12:54:46.001817,qa-engineer,
+LINK-02461,DEV-STORY-091,BUG-SUB-107,Contains,Contains,Contained In,2026-12-05T13:13:33.754759,qa-engineer,
+LINK-02462,BUG-SUB-107,BUG-SUB-106,RelatesTo,Relates To,Relates To,2026-12-05T13:13:37.652267,qa-engineer,
+LINK-02463,BUG-SUB-107,TESTEXEC-084,RelatesTo,Relates To,Relates To,2026-12-05T13:13:41.306061,qa-engineer,
+LINK-02464,BUG-SUB-107,TESTEXEC-072,RelatesTo,Relates To,Relates To,2026-12-05T13:13:45.641509,qa-engineer,
+LINK-02465,DEV-STORY-069,BUG-SUB-108,Contains,Contains,Contained In,2026-12-05T13:22:18.190144,qa-engineer,
+LINK-02466,BUG-SUB-108,BUG-SUB-107,RelatesTo,Relates To,Relates To,2026-12-05T13:22:22.939371,qa-engineer,
+LINK-02467,BUG-SUB-108,BUG-SUB-106,RelatesTo,Relates To,Relates To,2026-12-05T13:22:26.714922,qa-engineer,
+LINK-02468,BUG-SUB-108,TESTEXEC-072,RelatesTo,Relates To,Relates To,2026-12-05T13:22:30.523362,qa-engineer,
+LINK-02469,DEV-STORY-073,BUG-SUB-109,Contains,Contains,Contained In,2026-12-05T15:21:13.422960,qa-engineer,
+LINK-02470,BUG-SUB-109,TESTEXEC-067,RelatesTo,Relates To,Relates To,2026-12-05T15:21:14.472276,qa-engineer,
+LINK-02471,BUG-SUB-109,TESTEXEC-064,RelatesTo,Relates To,Relates To,2026-12-05T15:21:15.529732,qa-engineer,
+LINK-02472,BUG-SUB-109,DEV-STORY-093,RelatesTo,Relates To,Relates To,2026-12-05T15:21:16.593842,qa-engineer,
+LINK-02473,BUG-SUB-109,QUESTION-234,RelatesTo,Relates To,Relates To,2026-12-05T15:21:17.679774,qa-engineer,
+LINK-02474,BUG-SUB-109,QUESTION-233,RelatesTo,Relates To,Relates To,2026-12-05T15:21:18.737078,qa-engineer,
+LINK-02475,DEV-STORY-073,BUG-SUB-110,Contains,Contains,Contained In,2026-12-05T15:25:44.151250,qa-engineer,
+LINK-02476,BUG-SUB-110,BUG-SUB-109,RelatesTo,Relates To,Relates To,2026-12-05T15:25:45.202389,qa-engineer,
+LINK-02477,BUG-SUB-110,QUESTION-233,RelatesTo,Relates To,Relates To,2026-12-05T15:25:46.291425,qa-engineer,
+LINK-02478,BUG-SUB-110,TESTEXEC-064,RelatesTo,Relates To,Relates To,2026-12-05T15:25:47.337199,qa-engineer,
+LINK-02479,BUG-SUB-110,TESTEXEC-067,RelatesTo,Relates To,Relates To,2026-12-05T15:25:48.404967,qa-engineer,
+LINK-02480,BUG-SUB-110,QUESTION-234,RelatesTo,Relates To,Relates To,2026-12-05T15:25:49.498370,qa-engineer,
+LINK-02481,DEV-STORY-069,BUG-SUB-111,Contains,Contains,Contained In,2026-12-05T15:29:16.693983,qa-engineer,
+LINK-02482,BUG-SUB-111,BUG-SUB-110,RelatesTo,Relates To,Relates To,2026-12-05T15:29:17.746453,qa-engineer,
+LINK-02483,BUG-SUB-111,BUG-SUB-109,RelatesTo,Relates To,Relates To,2026-12-05T15:29:18.822790,qa-engineer,
+LINK-02484,BUG-SUB-111,QUESTION-233,RelatesTo,Relates To,Relates To,2026-12-05T15:29:19.880856,qa-engineer,
+LINK-02485,BUG-SUB-111,QUESTION-234,RelatesTo,Relates To,Relates To,2026-12-05T15:29:20.985200,qa-engineer,
+LINK-02486,BUG-SUB-111,TESTEXEC-064,RelatesTo,Relates To,Relates To,2026-12-05T15:29:22.084495,qa-engineer,
+LINK-02487,BUG-SUB-111,BUG-SUB-048,RelatesTo,Relates To,Relates To,2026-12-05T15:29:23.162749,qa-engineer,
+LINK-02488,WORK-009,QUESTION-228,RelatesTo,Relates To,Relates To,2026-12-05T15:30:12.040373,ba,Approved no-storage source evidence decision
+LINK-02489,WORK-009,TESTCASE-065,RelatesTo,Relates To,Relates To,2026-12-05T15:30:16.012382,ba,Approved source-fidelity procedure impacts TESTCASE-065
+LINK-02490,WORK-008,QUESTION-228,RelatesTo,Relates To,Relates To,2026-12-05T15:30:53.595414,architect,Approved no-storage source method under Q225
+LINK-02491,WORK-008,TESTEXEC-061,RelatesTo,Relates To,Relates To,2026-12-05T15:30:57.560239,architect,"Approved observed-offline reader method, QA execution pending"
+LINK-02492,WORK-008,TESTCASE-065,RelatesTo,Relates To,Relates To,2026-12-05T15:31:02.950896,architect,"Approved transient source method, QA case execution pending"
+LINK-02494,DEV-STORY-069,BUG-SUB-112,Contains,Contains,Contained In,2026-12-05T15:42:53.459706,qa-engineer,
+LINK-02495,BUG-SUB-112,TESTEXEC-063,RelatesTo,Relates To,Relates To,2026-12-05T15:42:54.503601,qa-engineer,
+LINK-02496,BUG-SUB-112,BUG-SUB-111,RelatesTo,Relates To,Relates To,2026-12-05T15:42:55.564711,qa-engineer,
+LINK-02497,BUG-SUB-112,BUG-SUB-047,RelatesTo,Relates To,Relates To,2026-12-05T15:43:00.847956,qa-engineer,
+LINK-02498,BUG-SUB-112,BUG-SUB-048,RelatesTo,Relates To,Relates To,2026-12-05T15:43:01.953566,qa-engineer,
+LINK-02499,WORK-011,TESTEXEC-067,RelatesTo,Relates To,Relates To,2026-12-05T15:45:46.429322,architect,Approved G7 variance design informs current-candidate REST073 QA.
+LINK-02500,WORK-011,TESTCASE-065,RelatesTo,Relates To,Relates To,2026-12-05T15:45:50.767249,architect,Approved G7 variance design informs source and operation acceptance criteria.
+LINK-02501,WORK-011,QUESTION-233,RelatesTo,Relates To,Relates To,2026-12-05T15:45:55.404090,architect,Current-candidate direct and conditional evidence thresholds remain required for REST073.
+LINK-02502,DEVOPS-048,TESTEXEC-061,Blocks,Blocks,Is Blocked By,2026-12-05T15:48:40.703707,architect,A01 v5 reader dispatch remains held until trusted all-channel launcher inventory and native activity accepted by QA.
+LINK-02503,DEVOPS-048,QUESTION-244,RelatesTo,Relates To,Relates To,2026-12-05T15:48:44.941440,architect,Implements missing trusted inventory and native activity identified by Q244.
+LINK-02504,DEV-STORY-061,DEVOPS-048,Contains,Contains,Contained In,2026-12-05T15:52:37.872284,architect,DEVOPS-048 is the story-owned launcher evidence task for TESTEXEC-061 A01.
+LINK-02505,QUESTION-245,DEVOPS-048,Blocks,Blocks,Is Blocked By,2026-12-05T15:52:52.351110,devops-engineer,Supported all-channel capture route required before DEVOPS-048 execution
+LINK-02506,QUESTION-245,DEVOPS-048,Question,Asks About,Has Question,2026-12-05T15:52:56.709733,devops-engineer,Architecture clarification for all-channel capture provider
+LINK-02507,QUESTION-246,QUESTION-245,Blocks,Blocks,Is Blocked By,2026-12-05T15:56:04.224700,architect,A01 activity route requires owner decision; Q245 prior In Progress
+LINK-02508,QUESTION-246,QUESTION-245,Question,Asks About,Has Question,2026-12-05T15:56:09.272448,architect,Owner scope choice nested under Architect supported-route question
+LINK-02509,FEATURE-015,WORK-012,ParentChild,Is Parent Of,Is Child Of,2026-12-05T20:15:41.337729,ba,
+LINK-02510,WORK-012,QUESTION-246,RelatesTo,Relates To,Relates To,2026-12-05T20:15:45.459696,ba,
+LINK-02511,WORK-012,TESTEXEC-061,RelatesTo,Relates To,Relates To,2026-12-05T20:15:52.308469,ba,
+LINK-02512,WORK-012,WORK-009,RelatesTo,Relates To,Relates To,2026-12-05T20:15:57.206337,ba,
+LINK-02513,FEATURE-015,WORK-013,ParentChild,Is Parent Of,Is Child Of,2026-12-05T20:16:05.192120,architect,
+LINK-02514,WORK-013,QUESTION-246,RelatesTo,Relates To,Relates To,2026-12-05T20:16:06.526363,architect,
+LINK-02515,WORK-013,WORK-012,RelatesTo,Relates To,Relates To,2026-12-05T20:16:07.865478,architect,
+LINK-02516,WORK-013,TESTEXEC-061,RelatesTo,Relates To,Relates To,2026-12-05T20:16:09.196861,architect,
+LINK-02517,WORK-013,TESTCASE-065,RelatesTo,Relates To,Relates To,2026-12-05T20:16:10.576195,architect,
+LINK-02518,FEATURE-015,WORK-014,ParentChild,Is Parent Of,Is Child Of,2026-12-05T20:23:32.562056,qa-engineer,
+LINK-02519,WORK-014,QUESTION-246,RelatesTo,Relates To,Relates To,2026-12-05T20:23:33.926944,qa-engineer,
+LINK-02520,WORK-014,TESTEXEC-061,RelatesTo,Relates To,Relates To,2026-12-05T20:23:35.315087,qa-engineer,
+LINK-02521,WORK-014,TESTCASE-065,RelatesTo,Relates To,Relates To,2026-12-05T20:23:36.675877,qa-engineer,
+LINK-02522,WORK-014,WORK-012,RelatesTo,Relates To,Relates To,2026-12-05T20:23:38.054017,qa-engineer,
+LINK-02523,WORK-014,WORK-013,RelatesTo,Relates To,Relates To,2026-12-05T20:23:39.435272,qa-engineer,
+LINK-02524,DEV-065,BUG-SUB-112,RelatesTo,Relates To,Relates To,2026-12-05T20:39:55.938462,python-developer,Fourteen accepted historical contracts changed at Governance candidate 06c7; formal adapter requires per-operation supplements

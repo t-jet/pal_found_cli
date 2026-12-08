@@ -1,0 +1,8 @@
+Subject: Integrated widget and renderer audit binding
+Created: 2026-12-05T13:40:00
+Updated: 2026-12-05T13:40:00
+---
+## Developer evidence
+- Final local combined candidate `b83da35a4d22b4776101a56f025f765094ffd2ad`, parent `d9cc78cf77c222dbc4eeed25e438119edb375a4f`, parent of that `41fcceab9c6b132601c299e00c03db911aa021ac` reviewed BUG-SUB-108. Corrected BUG-SUB-107 guide diff `270358f` cherry-picked as `d9cc78c`; guide blob matches source commit exactly, SHA-256 `9ac543bc0a6e2f3bd8e6f39b211cae34c4088fd9115bae6178b9cb8a5951b539`, 85 lines. No push.
+- Audit-only reanchor at `b83da35`: audit SHA-256 `84e8bf107edeee996556c8462d1aac5f93a8cdb6977ed838f32d61e6bb8a2399`. Two widget URL rows now lines 81–82 with exact contexts; both remain unreviewed and acceptance blocking pending formal source and reader review. Other 219 URL rows, including 203 prior review objects and 16 scoped URL triage decisions, unchanged. Exact 221 raw tokens match all 4024 tracked Markdown pages. Documented tree digest `0753495e25b3b6706cb0563d8c895cb76669cf39fc2184c3b2212f9c0da269e9`; scanner digest `791d6e90037fa287d033cdef7be33b727d9937058190a3d395cbadbbd44b5657`. Guide SHA and 85-line count now have durable assertions in inventory test SHA-256 `7f779f2c8f81f2fc6d7ece5a9da252f68b55580529c6bc757ec72744fc704377`.
+- Focused inventory, renderer, REST091 and audit tests: 936 PASS. Ruff and diff check PASS. Public URL disposition test fails as expected at widget line 81. OWASP review: no network or dynamic execution added by this audit change; local Git-tracked byte reads only, no secrets. Keep BUG-SUB-106 In Progress until independent integrated QA/Tech Lead review and widget source decision.

@@ -1,12 +1,96 @@
 # Architect Improvement Memory
 
+## Improvement: select formal operation rows by ID
+
+Condition:
+- When a historical QA report mixes operation rows with annex or probe rows
+
+Action:
+- Do filter exact operation case IDs before counting source and citation checks; verify expected ID set against bound archive index. Don't infer operation identity from row position.
+
+## Improvement: keep URL discovery identity separate from meaning
+
+Condition:
+- When old audit URL count differs from new scanner output
+
+Action:
+- Do compare scope, fence rule, raw-token rule, duplicate handling, and tree-hash method before calling drift. Preserve historical token identity for inventory; mark new rows pending until QA reviews context. Don't turn regex count or source hash into semantic or reader PASS.
+- Do replace host `Path` ordering with explicit casefolded relative POSIX path-component ordering when preserving Windows historical row order across Linux; test full path sequence and collision count. Keep URL row order separate from tree-hash order.
+
+## Improvement: separate declared type from builder behavior
+
+Condition:
+- When guide adapts nested payload using both a type declaration and a generated builder
+
+Action:
+- Do verify each field claim against the exact route-specific type and builder. Don't carry an arbitrary-key or optional-field rule from a related published payload into a dev payload without route proof. State nested tuple and CNF shapes needed for offline adaptation.
+
+## Improvement: keep candidate pre-review separate from formal code review
+
+Condition:
+- When a reviewed implementation is rebased onto a later candidate while its DEV ticket remains In Progress and CODEREVIEW stays New
+
+Action:
+- Do compare exact changed Git blobs with prior reviewed blobs, re-run candidate-bound focused controls, and record a scoped verdict on both tickets. Keep CODEREVIEW New until DEV reaches Resolved and final evidence meets its DoD; name any stale tests or remaining source and QA bindings.
+
+## Improvement: review every flow-bound control before execution
+
+Condition:
+- When a frozen QA flow binds helper or control scripts from prior versions
+
+Action:
+- Do inspect every control script for filesystem writes before execution. Run write-capable controls only in an isolated copy outside canonical candidate, then verify canonical file inventory before verdict. Remove stale scripts from a new hash-bound flow only after current controls cover their security and inventory checks; keep prior flow immutable and require independent rereview.
+
+## Improvement: trace rubric values through public guidance
+
+Condition:
+- When private scorer demands exact values absent from public prompt
+
+Action:
+- Do inspect linked reader-local guidance and given inputs before calling values hidden. Keep outcomes derivable from published rules; remove mandatory synthetic branches never prompted. Bind variable expected values to actual fixture inputs, not private literals.
+- Do compare each private rubric template across all affected cases with public task, given inputs, output schema and linked local heading. If one blanket clause demands every declared error or all supported modes, check whether public task asks that cardinality; version all affected dimensions, not only sampled failures. Bind each PASS or FAIL reason to actual guarded request/result, with written answer tracked separately.
+- Do separate technical return-schema checks from semantic lifecycle scoring. If frozen schema names only top-level keys, don't reject equivalent nested observations for private field names, codes, or extra evidence. Version/publish nested schema before demanding those fields from a fresh blind reader.
+- Do test exact-list comparators with explicit omission, duplicate, escape and wrong-category negatives. If public output reports only hash count, verify source code and stage identity for actual hashing; don't invent a per-leaf return field or claim count alone proves hashing.
+
+## Improvement: reconcile closure units and continuation pages
+
+Condition:
+- When reader closure count differs from source inventory in split REST contracts
+
+Action:
+- Do compare qualified ID sets with matching symbol categories. Follow contract continuation links before model-only traversal; verify every linked target exists. Report count gaps only after excluding shared core types consistently. Keep semantic review separate from set equality.
+
+## Improvement: gate raw source snapshots on approved retention
+
+Condition:
+- When source review requires retained official HTML bytes but project policy restricts new files to listed deliverables
+
+Action:
+- Do separate existing immutable Git blobs from new captures. Verify bytes, hash, canonical URL, version, exact claim and independent reviewer before reusing historical blobs. Treat temp extracts, URLs, excerpts and hashes without bytes as discovery only. Do request one precise Project Owner policy decision for new raw evidence files. If owner declines and proposes manifest-only retention, specify exact retrieval and byte-hash convention, require contemporaneous independent semantic review, and state hash cannot replay page or prove claim meaning. Keep source PASS pending until Tech Lead accepts method against current gate or BA/Architect revise contract with owner approval.
+
+## Improvement: review Windows async guard paths separately
+
+Condition:
+- When a Windows asyncio fixture guard patches DNS and socket connect but async reader code needs a ProactorEventLoop
+
+Action:
+- Do inspect local event-loop and socketpair source before treating self-pipe denial as product failure. Precreate loop in trusted harness before guard only with reviewed equivalence and exact reader bytes; deny loop sock_connect/create_connection under guard, since numeric IP skips DNS and Proactor connect skips socket.socket.connect. Require same-process public and loopback negative controls plus fake-transport positive before QA verdict.
+
+## Improvement: bind accepted contract bytes to candidate
+
+Condition:
+- When formal QA reports hash contract pages and release adapter reuses historical PASS rows
+
+Action:
+- Do compare each old contract path/hash with final candidate bytes; require one-to-one reviewed supplement and fresh case evidence for changed bytes. Keep old reports immutable and source review separate from reader acceptance.
+
 ## Improvement: verify reader projection before leak verdict
 
 Condition:
 - When private QA fixture stores expected results and runner projects reader input
 
 Action:
-- Do execute projector on exact QA revision and inspect output plus file-access boundary before calling private fields a reader leak.
+- Do execute projector on every exact QA case and stage actual edge cases; check source, packet, and runner hashes. Inspect packet bytes and file-access boundary, and distinguish safe rejection from successful reader coverage before calling private fields a leak. Bind caller-selected source to canonical candidate before formal acceptance; basename and copy hashes alone do not prove source identity. Run pytest with an existing `.ept/tmp` basetemp path, including when tests use `tmp_path`.
 
 ## Improvement: use own tracker author on delegated review
 
@@ -22,7 +106,7 @@ Condition:
 - When a resolved question requires a resolution field and parent unblock before closure
 
 Action:
-- Do compare required instructions with current type-info allowed fields before removing the blocker; if the field is unavailable, retain link and status, document the conflict, and request workflow clarification. Distinguish approved reviewer roles from confirmed source authority.
+- Do compare Resolved instructions with current `type-info` fields and Closed DoD. If `resolution` field absent, don't attempt unsupported update. Verify answer comment, remove Blocks link, then read parent status and links. Link removal may leave parent Blocked; hand restoration to parent status owner and hold QUESTION Resolved until parent returns prior status. Close only when executable DoD criteria pass.
 
 ## Improvement: process partial owner approval without inventing reviewer authorization
 
@@ -67,6 +151,8 @@ Condition:
 Action:
 - Do compare candidate with indexed requirements and actual reader/descendant controls; distinguish cooperative guards and no-NIC guests from proven DNS, socket, loopback and filesystem denial. Request DevOps evidence through a blocking QUESTION; preserve prior status and avoid unapproved infrastructure changes or semantic runs.
 - Do bind phased disclosure to separate allowlist hashes, reader identity, guest reset, new nonce and independent canaries per phase. Freeze blind answers before named inputs; don't transfer canary results across projections or sessions. Keep active QA blocker until observed proof exists.
+- Do, after owner approves current-host tests because no VM exists, drop VM resource requirement but keep observed fixture DNS/socket/HTTP rejection and equivalent controls for every child/browser path used. State cooperative guard and shared-file limits; bind packet, reader identity, frozen outputs and independent scoring. Remove answered question Blocks links, then verify each target restores prior status before closing.
+- Do test model-tool containment separately from a process jail: WSL mount/network canaries cannot revoke agent web/search/browser/MCP/outer exec. Require an orchestrator-enforced per-reader allowlist, exact jailed entrypoint, negative forbidden-tool and positive host-call canaries; if absent, route one owner decision for restricted service or approved contract revision and keep formal reader PASS blocked.
 
 ## Improvement History
 
@@ -110,6 +196,7 @@ Action:
 
 - Do verify the actual `type-info codereview` + `workflow transitions codereview` before acting: the lifecycle is New -> Open -> Correction (rework, assignee=implementer) / Closed (approved); there is NO In Progress/Resolved for codereview, and Closed/Canceled/Rejected/Duplicated are terminal. AT-3 (linked_ticket_reaches_status Resolved -> Open) may NOT have auto-fired even when the DEV is Resolved - tickets can sit New+Blocked; perform the manual New->Open transition after verifying the DEV is Resolved and the block is clear. Approve = Open->Closed (post findings comment first). Rework = Open->Correction (assignee=implementer) and record the defect on BOTH the CODEREVIEW and the paired DEV sub-task comments so the implementer can fix and move Correction->Corrected for re-review. After approval, remove the DEV->CODEREVIEW Blocks link to unblock the DEV for closure. Confirmed 2026-10-03 on the FEATURE-012 batch (CODEREVIEW-041..055): 14 Closed + 1 Correction.
 - Do (Corrected re-review path) first independently re-verify the correction in the CURRENT workspace with concrete file/line citations and an independent recount against the authoritative source, then post the re-review findings + decision comment, then remove the blocker link, then move Corrected -> Closed. Confirm the implementer's claimed counts by direct measurement, not by trusting the summary comment. Confirmed 2026-10-12 on CODEREVIEW-042 (fully re-verified the 20/18 admin labels, gate 9 passed, then link remove LINK-01210 -> Closed).
+- Do (Blocked review activation) check specific ticket prerequisite and DEV Resolved instructions against generic Blocked terminal-only wording. If they conflict, use a workflow QUESTION and manager answer; do not close DEV to force activation. On QUESTION-219, manager accepted the DEV Resolved gate and CODEREVIEW-063 precedent: remove satisfied DEV->CODEREVIEW link, restore prior Open, add reverse CODEREVIEW->DEV Blocks, review independently, then close CODEREVIEW before developer removes reverse link and closes DEV. Verify auto-restoration; if link removal leaves parent Blocked, current assignee restores documented prior status manually. Do not set unsupported `resolution` field on a QUESTION; executable Closed DoD is answer plus parent restoration.
 
 ## Improvement: read the sibling deliverable's CURRENT content before approving a QUESTION, don't trust a prior snapshot
 
@@ -145,11 +232,11 @@ Action:
 
 Condition:
 
-- When resolving a QUESTION (move to Resolved) whose Blocks link targets a sub-task (e.g. DEVOPS-024) rather than the ticket's own parent, and tracker auto-rule AT-6 should return the target to prior status
+- When resolving a QUESTION whose Blocks link targets any Blocked ticket, including its parent, and tracker auto-rule AT-6 should return that target to prior status
 
 Action:
 
-- Do re-get the blocked target and re-list the Blocks link right after the Resolved transition. If the target is still Blocked with the Blocks link present, don't assume the auto-rule fired: flag the transition-map gap to `workflow-mgr` (per the consult-the-transition-map rule) or remove the link per the question Resolved instructions if the mandate allows. Also verify the actual ticket status before transitioning: the QUESTION-111 narrative claimed the target was Blocked, but the question itself was Open, and the "no substantive blocker" comment 20260813-190418-qa-engineer predated the real blocker record 20260813-234024-qa-engineer. Confirmed 2026-08-15 on QUESTION-111: moved Open → In Progress → Resolved with answer comment 20260815-024325-architect; DEVOPS-024 remained Blocked with LINK-00974 present after Resolved — AT-6 did not fire. Confirmed a second time 2026-09-30 on QUESTION-141/BA-ANA-012: SA-ANA-012 progressed to In Progress resolved the BA-ANA-012 dependency; QUESTION-141 moved In Progress → Resolved → Closed; I removed the Blocks link LINK-01053 per the question Resolved instructions, and BA-ANA-012 stayed Blocked through both Resolved and Closed until I restored it to In Progress manually per the BA Blocked instructions ('IF all blocking links removed THEN return this ticket to prior status'). Also note: the `question` type rejects a `resolution` field at create/update (use `--field time_spent_hours` instead); and the SA-ANA Resolved→Closed mutual dependency — SA-ANA Resolved Closed-DoD requires BA-ANA terminal, while BA-ANA Resolved required SA-ANA ≥ In Progress — means two analysis sub-tasks can deadlock on closure; the architect must not force-close the SA against the DoD, but hold it Resolved and restore BA-ANA to prior status so the BA can proceed to terminal.
+- Do re-get blocked target and re-list Blocks links after Resolved transition and link removal. If target stays Blocked with no blocker, ask its current assignee to restore documented prior status manually; don't assume AT-6 fired. If Blocks link remains, remove it per QUESTION Resolved instructions when allowed. QUESTION-221 confirmed 2026-11-30: removed LINK-02270, yet parent BUG-053 stayed Blocked; QA assignee must restore prior Open. Verify actual statuses before transition. `question` has no `resolution` field; report `time_spent_hours`. Preserve QUESTION Resolved if parent restoration remains part of Closed DoD.
 
 ## Improvement: terminal parent still holds governance approval QUESTION links
 
@@ -198,6 +285,7 @@ Condition:
 Action:
 
 - Do use the `comment create` subcommand (not `comment <ticket_id>`); required flags are `--subject` and `--text` (the CLI decodes literal two-character `\n` sequences into newlines, so pass `\n` not actual line breaks inside `--text`). Don't use `--text-file` for comments — it is NOT a documented option and `ticket-helper` will abort at validation. For long Markdown comment bodies on Windows PowerShell: (1) replace backticks with plain text or single-quotes because PowerShell treats backtick as its escape char inside double quotes; (2) pass the whole body as a single `--text` value with `\n` escapes; (3) single-quoted inner text (e.g. quoted ticket titles) needs no escaping inside the double-quoted `--text` value — confirmed on DEV-STORY-013 comments 20260809-193823/195044/195048/195052. If the body is truly large, split it or put the artifact in the ticket body via `update --description-file` (which IS documented and reads a file) and post a short pointer comment. `update --description-file` replaces the ticket body; it does not append, so reserve it for body updates not for audit-trail comments.
+- Do read back any comment containing hashes or ticket IDs with `comment get` before others cite it. PowerShell double-quoted backticks can turn hash prefixes such as `ba` or `ef` into escaped control text; use single-quoted `--text` with plain hashes when possible, and correct corrupted comments before handoff.
 
 ## Improvement: groom a DEV-STORY end-to-end in one handoff
 
@@ -545,15 +633,15 @@ Action:
 
 - Do validate readiness (`workflow status epic Open`, `workflow transitions epic Open`, `link list <EPIC>` for EpicLink stories, `get` each story to confirm QA), then execute the Architect-owned manual `update <EPIC> --status "In Progress" --author architect` transition, post a short evidence comment via `comment create` (the first comment create right after the status update can return no output and silently fail - verify with `comment list` and retry once), and do NOT advance to Resolved/Done while stories are non-terminal. Confirmed 2026-10-01 on EPIC-011: DEV-STORY-038/039/040 all QA, transition executed, evidence comment 20261001-145956-architect.
 
-## Improvement: keep resolved review questions open while another blocker prevents parent restoration
+## Improvement: preserve parent blocker across answered questions
 
 Condition:
 
-- When one approval QUESTION is Resolved and its Blocks link is removed, but another active QUESTION still blocks the same parent
+- When a QUESTION answer settles interpretation but the parent still has unmet acceptance evidence, or another active QUESTION blocks the same parent
 
 Action:
 
-- Do retain the resolved approval QUESTION at Resolved if its Closed DoD requires the parent to return to prior status. Verify the remaining Blocks link, record why parent stays Blocked, and close the approval QUESTION only after the other blocker clears and parent status is restored. Confirmed on QUESTION-154 and QUESTION-152 under SA-ANA-013 on 2026-10-03.
+- Do create a distinct, precise replacement QUESTION and verify its Blocks link before resolving the answered question. Remove the old link, verify parent remains Blocked, and record prior status. Retain the answered QUESTION at Resolved if Closed DoD requires parent restoration; close only after all blockers clear. Confirmed on QUESTION-154/152 and QUESTION-232/233.
 
 ## Improvement: re-read current counterpart closure DoD after workflow corrections
 
@@ -565,15 +653,15 @@ Action:
 
 - Do read `get` and `type-info` for both types immediately before transitions. Check exact counterpart status language, approvals, and Blocks links. The 2026-10-03 correction changed the gate from counterpart terminal, then exact Resolved, to counterpart Resolved or Closed; SA-ANA-013 closed after BA-ANA-013 was Closed. Don't rely on the older mutual-dependency note elsewhere in this memory when the current CLI DoD differs.
 
-## Improvement: clean tracker Question scaffold before review
+## Improvement: clean tracker ticket scaffold before review
 
 Condition:
 
-- When creating a Question with a supplied description through tracker CLI
+- When creating any ticket with a supplied description through tracker CLI
 
 Action:
 
-- Do `get` immediately; if generated TODO scaffold follows the supplied text, replace body with documented `update --description` or `--description-file` before Open or assignment. Verify final body with `get`.
+- Do `get` immediately; if generated TODO scaffold follows supplied text, replace body with documented `update --description` or `--description-file` before Open or assignment. Verify final body with `get`. Check auto-assigned creator and change to execution owner after New-to-Open DoD.
 
 ## Improvement: check Windows CRLF index diff correctly
 
@@ -593,7 +681,7 @@ Condition:
 
 Action:
 
-- Do compare the claim with the operation's current official page and local SDK method docs before approving. General pages can omit storage-version exceptions; correct the guide and its example, then check the source matrix cites the operation page.
+- Do compare claim with exact frozen SDK method and current official operation page. If versions conflict, separate client arguments from server behavior; require explicit version/input for repeatable workflows, keep live outcome pending, and route guide versus CLI changes to their owners. Correct guide/example and check source matrix before approval.
 
 ## Improvement: test authored example with invalid typed input before review approval
 
@@ -604,3 +692,58 @@ Condition:
 Action:
 
 - Do run the actual authored asset with valid, null, missing-column, string, Boolean, complex, and supported decimal values; inspect what reaches the output write. Check both input and aggregate type guards and compare inline guide code with the runnable asset. Re-run the original failing test after correction before approving.
+## Improvement: judge async stream consumption by behavior
+
+Condition:
+- When private semantic rubric requires one iterator syntax but public task asks for first-chunk interruption
+
+Action:
+- Do compare frozen SDK iterator/context contract, assessor code and submitted trace. Accept equivalent `anext` or `async for` first-item use when only one chunk read and response closed; keep unprompted cancellation/decode branches out of score until publicly tasked. Don't turn targeted host PASS into formal semantic PASS.
+
+## Improvement: resolve workitem parent-status mismatch before amendment transition
+
+Condition:
+- When WORK child under FEATURE needs design amendment but Open-to-In Progress DoD says parent Task Open
+
+Action:
+- Do record FEATURE hierarchy and prior WORK precedent, draft contract in ticket comment, and ask workflow owner through one blocking QUESTION covering related WORK tickets. Don't transition or edit approved design until applicable DoD route confirmed.
+
+## Improvement: scope missing-file recovery to public inventory
+
+Condition:
+- When private scorer faults reader for absent unlinked file in frozen public tree
+
+Action:
+- Do inspect public task for expected file inventory and adverse fixture. If neither names unlinked file, don't score hypothetical omission as reader failure. Check actual stage link coverage and execute linked missing-file control; keep structural completeness and unrelated semantic failures separate.
+
+## Improvement: merge sibling design drafts without losing approval history
+
+Condition:
+- When separate BA and SA amendment branches edit same document index entry
+
+Action:
+- Do reconcile each branch's new scope and historical approval references in isolated worktree; verify both parent SHAs, unchanged prior draft hashes, exact changed paths and clean diff before freezing separate follow-up commit. Don't copy one full index entry over other's new scope.
+
+## Improvement: classify late remediation before adding story
+
+Condition:
+- When QA finds missing evidence after Feature design and story Grooming closed
+
+Action:
+- Do compare defect with existing story outcome and QA handoff first. If existing scope covers it, use BUG-SUB under owning story with regression test, independent review and QA verification; keep closed DEV and CODEREVIEW archived. If work adds scope, request explicit owner route before late story or implementation children.
+
+## Improvement: bind reader telemetry to actual session
+
+Condition:
+- When offline reader acceptance requires trusted activity across outer agent tools
+
+Action:
+- Do verify provider exports pre-dispatch inventory and native activity for every available channel, bound to same reader, session, packet and host policy. Treat process canaries and JSON events from another launcher as separate evidence. If provider absent, hold dispatch and request explicit owner route before changing approved acceptance.
+
+## Improvement: keep draft route separate from acceptance approval
+
+Condition:
+- When Project Owner selects a route that authorizes drafting a weaker acceptance method
+
+Action:
+- Do label new BA/SA/QA text provisional, preserve current approved method, bind exact residual and candidate hashes, then seek independent review and a separate owner approval before reader dispatch or gate credit. Compare prompt prohibitions and failure predicates across BA, SA and QA, including reader admissions when telemetry is absent. Don't treat route choice or process preflight as acceptance.

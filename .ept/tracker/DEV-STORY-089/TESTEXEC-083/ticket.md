@@ -4,7 +4,7 @@ type: testexec
 title: DEV-STORY-089 testexec connectivity stream and SQL query lifecycle REST contracts
 status: In Progress
 created: 2026-10-07
-updated: 2026-11-29
+updated: 2026-12-04
 priority: High
 assignee: qa-engineer
 reporter: tech-lead

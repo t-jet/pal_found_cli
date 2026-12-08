@@ -2,9 +2,9 @@
 id: CODEREVIEW-064
 type: codereview
 title: DEV-STORY-069 codereview full REST catalog and common patterns
-status: Blocked
+status: Closed
 created: 2026-10-06
-updated: 2026-10-06
+updated: 2026-11-30
 priority: High
 assignee: architect
 reporter: tech-lead

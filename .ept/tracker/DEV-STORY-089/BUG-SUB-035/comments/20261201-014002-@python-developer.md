@@ -1,0 +1,11 @@
+Subject: Current-host correction regression and QA handoff
+Created: 2026-12-01T01:40:02
+Updated: 2026-12-01T01:40:02
+---
+## 2026-12-01 correction verification
+
+- Root cause remains as recorded 20261124-111806: revision 7 required semantic PASS before observation, denied the annex helper, and rejected 40 bare-heading answers. Reviewed v2 correction was adopted 20261129-025200 under Architect approval 20261128-213446. Q203 and Q205 are Closed; current host is approved for process-level fixture acceptance.
+- SHA-256: adopted flow manifest 90933b70ca08ebc2cd63c7dc86c4228941c058e45ea1f9d3ca8bbeda89af8232; observe_results.py 9fe35527e4fa66aacfab6696554f61d510ab2d41e0aefd164538dfabd941b7e9; reader_host_v3.py d8d023201e32d73485f15925317107b263415b5ca4b637114e9eb5c9900a1f1b. These bytes equal reviewed v2. Frozen revision 7 manifest 70f4ec4c1a32367bbe512ccb12f6a3a24d5fcaa76c9898db29ca2086300afa62 and historical inventory 2ab7e8da4bdff47f6c7f5f78d3cefdffa47f3f936e59f99ad7b8f52ef84210a0 remain unchanged; all 90 historical submission hashes match.
+- Current-host regression: python -B gate_controls.py exit 0, two valid controls and 214 malformed gate calls rejected. Frozen revision 7 preflight exit 0, 32 bound files. Synthetic host probe exit 0: DNS, socket, HTTP dispatch and unlisted workspace file returned PermissionError; explicit httpx MockTransport returned fixture response. Bad helper SHA was rejected at startup, exit 1, with no output. Historical REST089-A01 annex smoke exit 0 and returned observations plus explanation; this is regression smoke only. Four merge_verdict controls passed for PASS, PENDING, technical FAIL and semantic FAIL. Evidence: .ept/tmp/rest089_execution_flow_correction/host_probe/observed_v2.json and annex_smoke_currenthost.observed.json.
+- Process guard is cooperative and does not prove OS file or descendant isolation. No formal 49-reader observation, 294-dimension scoring, independent fresh named-reader submission, or tenant operation was performed here. TESTEXEC-083 owns those QA checks under Q203 current-host conditions; failed or missing controls remain non-PASS.
+- Measured contribution: 2026-11-30 23:38:42 to 23:39:35 UTC, 53 seconds rounded to 0.015 hours in frontmatter. Earlier unmeasured work excluded. Parent Contains and QA Blocks links were registered before transition.

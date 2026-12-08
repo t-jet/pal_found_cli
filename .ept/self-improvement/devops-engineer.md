@@ -6,7 +6,7 @@ Condition:
 - When owner authorizes local candidate work but tracker still shows active blocking questions
 
 Action:
-- Do record approval and blocker IDs, request responsible roles complete question workflow, and stop source changes until blockers clear. Don't treat permission as tracker resolution or remove active links.
+- Do record approval and blocker IDs, have responsible roles complete question workflow, then verify every Blocks link removal and parent prior-status restore by CLI before closing each question. Don't treat permission or link removal alone as tracker resolution; stop source changes until blockers clear.
 
 ## Improvement: separate candidate preparation from execution authority
 
@@ -30,7 +30,7 @@ Condition:
 - When evaluating isolation resources on a shared host without provisioning approval
 
 Action:
-- Do record read-only OS, token and tool metadata separately from unknown resource ownership, availability, delegated permissions and enforcement evidence. Don't infer isolation or approval from installed hypervisor commands; escalate unknown owner to project-owner and keep acceptance blocked.
+- Do record read-only OS and tool metadata separately from unknown resource ownership, availability, delegated permissions and enforcement evidence. Distinguish owner-approved current-host acceptance from proven filesystem, process, network and parent-session isolation; bind each claim to observed controls. Don't infer isolation or approval from installed hypervisor commands; escalate unknown owner to project-owner and keep acceptance blocked.
 
 ## Improvement: read devops transition map before blocking a New ticket
 
@@ -601,15 +601,15 @@ Action:
 
 - Do edit only target line bytes, run `git diff --check`, and merge qualified release commit normally into integration. Resolve index conflict from integration `HEAD` bytes plus release's qualified line; verify other bytes and merge parents before push. Don't rewrite whole index through text-mode serialization.
 
-## Improvement: verify PR base separately from live main
+## Improvement: verify live refs and PR merge order
 
 Condition:
 
-- When reviewing or closing a historical draft checkpoint after a new user commit lands on `main`
+- When two dependent PRs merge near-simultaneously or a draft checkpoint is compared with live `main`
 
 Action:
 
-- Do verify current `main` separately, bind checkpoint claims to exact published draft heads and gitlinks, and record PR mergeability. Keep newer main changes outside historical checkpoint acceptance; don't infer current main from a PR API cached base SHA or claim merge readiness from successful draft pushes.
+- Do verify live refs, each merge commit parent/tree and merge timestamp, then query Actions at exact head SHAs. Cache-bust PR API reads when they disagree with live refs. Compare trees/files before choosing a corrective route; don't infer current main or CI from a stale PR base or another branch's green checks.
 
 ## Improvement: freeze Conda artifacts before parallel install QA
 
@@ -630,3 +630,27 @@ Condition:
 Action:
 
 - Do run strict installed-environment audit before and after normal bootstrap-tool upgrades, compare normalized audited package names and versions with installed inventory, and report both results. Fresh ensurepip can leave vulnerable pip/setuptools even when application and scanner dependencies resolve cleanly.
+
+## Improvement: trace downstream PR CI triggers
+
+Condition:
+- When approved topic PR targets integration but validation workflow runs only for main pushes or main-targeted PRs
+
+Action:
+- Do verify topic and existing main-targeted PR heads, workflow trigger, and prior integration sync run before asking for a new CI route. Zero topic-PR checks can be expected; require actual new downstream run and exact tested SHA after reviewed merge before claiming CI success.
+
+## Improvement: bind PR validation to exact head and review state
+
+Condition:
+- When monitoring an approved corrective PR without merge authority
+
+Action:
+- Do read PR head/base, exact-head Actions run and job conclusions, and submitted review states from remote API. Record run/job IDs and timestamp in tracker; report CI success separately from GitHub approval and post-merge CI. Don't infer merge readiness from local QA or green PR checks.
+
+## Improvement: rebase evidence by exact blob identity
+
+Condition:
+- When reviewed evidence commit has different parent than tested publication candidate
+
+Action:
+- Do cherry-pick into isolated `.ept/tmp` worktree rooted at exact remote candidate, compare old/new `git diff-tree --raw` path and blob IDs, verify manifest SHA, focused tests and clean tree. Keep push/PR approval scoped to new commit; don't claim prior CI covers it.

@@ -2,14 +2,14 @@
 id: DEV-064
 type: development
 title: DEV-STORY-069 development full REST catalog and common patterns
-status: In Progress
+status: Closed
 created: 2026-10-06
 updated: 2026-11-30
 priority: High
 assignee: python-developer
 reporter: tech-lead
 estimated_hours: 32
-time_spent_hours: 0.20
+time_spent_hours: 0.4
 ---
 
 # DEV-064: DEV-STORY-069 development full REST catalog and common patterns

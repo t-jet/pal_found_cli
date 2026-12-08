@@ -2,13 +2,14 @@
 id: QUESTION-205
 type: question
 title: Identify authorized isolation resource owner and approval path
-status: Open
+status: Closed
 addressed_to: project-owner
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-01
 priority: High
 assignee: project-owner
 reporter: devops-engineer
+time_spent_hours: 0.05
 ---
 
 # QUESTION-205: Identify authorized isolation resource owner and approval path
