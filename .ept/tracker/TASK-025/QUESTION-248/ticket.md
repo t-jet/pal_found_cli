@@ -2,13 +2,14 @@
 id: QUESTION-248
 type: question
 title: Approve exact pip-audit candidate PR and advisory CI
-status: In Progress
+status: Closed
 addressed_to: project-owner
 created: 2026-12-11
 updated: 2026-12-11
 priority: High
 assignee: project-owner
 reporter: devops-engineer
+time_spent_hours: 0.05
 ---
 
 # QUESTION-248: Approve exact pip-audit candidate PR and advisory CI

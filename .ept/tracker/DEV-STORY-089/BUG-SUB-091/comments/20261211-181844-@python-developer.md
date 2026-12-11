@@ -1,0 +1,8 @@
+Subject: 2026-12-11 current V19 annex correction boundary
+Created: 2026-12-11T18:18:44
+Updated: 2026-12-11T18:18:44
+---
+## Current evidence
+BUG body covers v13/v14 history. Latest frozen V18 v6 score SHA-256 cf892d8a9b2841268d36199ac0374ec3be150add7e48737741ef930c7581d45c records annex nine as 52 PASS_SCOPED, zero FAIL and two PENDING dimensions, both A08 complete inputs/results and success checks. A07 observed nine guarded denials but outer-agent tool availability remains unverified. V19 public feedback v2 SHA-256 5c2c50b57b7cc5305a0988126519b7a630b29993ead0c5a6ab4b8c2a815fa5e0 leaves A08 blank and has disclosure-only Tech Lead approval TESTEXEC-083 20261211-162344. No V19 packet/host/reader trace exists.
+## Handoff and limits
+A08 local inventory reports 541 definitions, 1,128 field rows and 36 unions. Independent assessor must compare exact frozen-source field, alias, union and error-parameter meanings; another reader feedback note or count cannot establish source agreement. Preserve Q238 A09 separation: public navigation versus G1 guide/page limits, G3/G7 source fidelity. Preserve Q240 A02-A06 public-task boundaries and A07 denial record. QA owns private scorer, source review and six-dimension verdict. Developer may prepare a versioned public-safe packet only after QA specifies approved task/fixture facts, independent disclosure/host review and trusted Q225 all-channel activity capture; distinct blind reader authors any corrected answer. WORK015/016/017 non-A01 procedure drafts require separate owner approval; Q247 A01 exception does not cover REST089. Keep BUG091 In Progress, preserve frozen v13-v18 artifacts and avoid formal annex or 40-operation PASS. Time spent 0.1h for current-state reconciliation.

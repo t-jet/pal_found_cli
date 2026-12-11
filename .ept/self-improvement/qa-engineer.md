@@ -911,7 +911,7 @@ Condition:
 - When deriving Markdown identity baselines from immutable Git blobs on Windows
 
 Action:
-- Do normalize line endings before matching headings, reject duplicate identities, record complete sorted list and hash, then compare missing and extra sets. Don't interpret raw CRLF regex misses as inventory changes.
+- Do normalize Git blob line endings before matching Markdown headings or deriving identity baselines, especially before staging large packets. Reject duplicate identities, record complete sorted list and hash, then compare missing and extra sets. Don't interpret raw CRLF regex misses as inventory changes.
 - Do join sorted identities with actual LF (`chr(10)` in Python), not a literal backslash-n passed through a shell command. Compare computed hash with frozen oracle before reporting mismatch.
 
 ## Improvement: distinguish current documentation from frozen source
@@ -1170,7 +1170,7 @@ Condition:
 
 Action:
 - Do archive original reviewed JSON bytes and verdict counts, then record a separate exact path/old hash/new hash delta with full current inventory digest and independent review refs. Keep old FAIL and pending labels historical; promote only scoped new findings after explicit review, and keep reader/full acceptance separate.
-- When rebinding QA inventory after one reviewed page change, edit only candidate commit and that page hash. Compare parsed records, verify every inventory path and URL count, run focused checks, then request independent review before integration.
+- Do rebind current-candidate fields only. Keep historical review commit/page hashes unchanged, even when same hash appears in current fields. Compare parsed records, verify each inventory path and URL count, run focused checks, then request independent review.
 
 ## Improvement: bind topic dimensions to exact source headings
 
@@ -1753,10 +1753,11 @@ Action:
 ## Improvement: bind URL audit to raw tracked content
 
 Condition:
-- When reviewing a repository URL audit that stores page and line references
+- When reviewing a repository URL audit or current-local page audit after guide bytes change
 
 Action:
-- Do compare a duplicate-aware raw-token inventory from every Git-tracked Markdown page with audit rows, preserving fence and punctuation policy. Recompute each named tree digest by its own method. Keep source meaning and reader approval separate from inventory mechanics.
+- Do compare a duplicate-aware raw-token inventory from every Git-tracked Markdown page with audit rows, preserving fence and punctuation policy. Recompute each named tree digest and current-local file hash by its own method. Keep historical source-review hashes separate from current page hashes. Keep source meaning and reader approval separate from inventory mechanics.
+- Do compare old PASS review fields with `review_history` projection after reanchor; mark changed current bytes UNCERTAIN until same-byte semantic review. Run current-page guard and full URL gate separately, reporting unrelated expected failures by ticket.
 
 ## Improvement: review immutable commit during shared worktree edits
 
@@ -1813,7 +1814,7 @@ Condition:
 - When locating public skill or reference files under `.ept` while tracker storage is CLI-only
 
 Action:
-- Do search named public directories such as `.ept/resources` and `.ept/skills`. Don't run broad `rg --files .ept` that enumerates `.ept/tracker` internal paths.
+- Do search named public directories such as `.ept/resources/skills` and `.ept/skills`. For tracker syntax, read `.ept/resources/skills/tracking-system/references/REFERENCE.md` directly. Don't run broad `rg --files .ept` that enumerates `.ept/tracker` internal paths.
 
 ## Improvement: atomize claim fixture before source review
 
@@ -1847,7 +1848,7 @@ Condition:
 - When a dependency scanner wrapper compares installed inventory with scanner output
 
 Action:
-- Do test inherited environment overrides for scanner provider, target interpreter, output and skip modes. After correction, rerun negatives against immutable commit and compare retained policy Git blobs. Require normal resolver, pip check and live inventory proof; mocked report equality alone cannot establish CI compatibility.
+- Do test inherited environment overrides for scanner provider, target interpreter, output and skip modes. After correction, rerun negatives against immutable commit and compare retained policy Git blobs. Require normal resolver, pip check and live inventory proof; mocked report equality alone cannot establish CI compatibility. For closure, verify remote main SHA, reviewed tree equality, all CI jobs at that SHA, and the security job's exact installed-package count and findings.
 
 ## Improvement: reconcile versioned reader dispatch gates
 
@@ -1855,7 +1856,7 @@ Condition:
 - When sealed reader packet and later dispatch gate both carry authorization flags
 
 Action:
-- Do keep every flag false through blocker cleanup. Before final true gate, bind every historical HOLD hash and precedence, exact prompt and output, then verify named reader/scorer agents are currently live through inert identity readback. Recheck inputs/status/answer absence immediately before handoff and obtain independent review. Don't launch from a later true flag while an older sealed false flag lacks reviewed supersession.
+- Do keep every flag false through blocker cleanup. Bind old input/output hashes as historical baseline, never as new packet evidence. Before final true gate, bind each new authorized fixture and guarded request/result/error/closure trace, every historical HOLD hash and precedence, exact prompt and output. Verify named reader/scorer agents are live through inert identity readback. Recheck inputs/status/answer absence immediately before handoff and obtain independent review. Don't launch from later true flag while older sealed false flag lacks reviewed supersession.
 
 ## Improvement: bind source meaning to hashed bytes
 
@@ -1865,3 +1866,91 @@ Condition:
 Action:
 - Do inspect decoded body from same retrieval whose SHA-256 is recorded. Keep rendered-page reads as triage only; do not call them same-byte review. Record request headers, status, final URL, version headers and hash before discarding bytes.
 
+
+## Improvement: retain version conditions in atomic source claims
+
+Condition:
+- When splitting a broad expected assertion into official-source claims
+
+Action:
+- Do carry version floors and conditional triggers into each derived claim. Compare claim wording with exact current source before freezing; an unconditional fragment can overstate a valid conditional rule.
+
+## Improvement: reconcile repeated acceptance summaries
+
+Condition:
+- When source review changes a prerequisite or recovery rule in an atomic claim
+
+Action:
+- Do search the full fixture for repeated topic, reader and journey summaries of that rule. Correct each current expectation, preserve historical review bindings, then compare parsed JSON against the parent for unrelated changes.
+
+## Improvement: separate fixture selection from lifecycle proof
+
+Condition:
+- When public task names prior state, polling, pagination, or post-write readback but host invokes one SDK method with one fixed response
+
+Action:
+- Do version selected inputs and a bounded per-case call sequence; label single-call trace partial. Hand guarded multi-response host work to developer and require independent review before reader dispatch or semantic PASS.
+
+## Improvement: materialize lazy SDK results before hashing
+
+Condition:
+- When guarded QA probe returns an iterator or other lazy SDK object
+
+Action:
+- Do group all page responses under one SDK iterator invocation, including empty intermediate pages. Enforce finite page/item and exact HTTP-frame bounds, hash normalized items plus page tokens, and compare two fresh processes. Don't hash object repr or treat request/status/closure checks as pagination proof.
+
+## Improvement: inspect bug scaffold before Open
+
+Condition:
+- When CLI creates BUG-SUB from a supplied description
+
+Action:
+- Do read back full body before Open. Replace generated TODO sections and nested heading with concrete acceptance criteria and indexed refs; preserve evidence and link IDs. Log correction through CLI.
+
+## Improvement: keep review commits inside file ownership
+
+Condition:
+- When a reviewed document needs a shared index update owned by another role
+
+Action:
+- Do commit only QA-owned document in the handoff branch. Give index change and link target to its owner; verify git show --name-only before reporting commit for cherry-pick.
+
+## Improvement: bind QA packet rows to design criteria
+
+Condition:
+- When BA, SA and QA draft matched acceptance packets for independent review
+
+Action:
+- Do cite exact BA criterion IDs in each QA packet and verdict row before requesting review. Compare all named packets and hold conditions across exact committed BA/SA/QA bytes and index; record scoped review without execution credit.
+
+## Improvement: bind package and guide citations separately
+
+Condition:
+- When a claim mixes official guide instructions with pinned package exports
+
+Action:
+- Do check each cited guide URL against its same-byte body and each export against versioned type and runtime members. Correct unsupported URL pointers without treating package proof or synthetic fixture output as live behavior proof.
+
+## Improvement: enumerate policy exceptions in adoption text
+
+Condition:
+- When an approved rule has multiple scoped exceptions and status prose says it applies outside one exception
+
+Action:
+- Do name every approved exception in each BA, SA, QA and index applicability sentence. Search exact committed text for outside-scope phrases before independent review; one omitted exception can reverse the rule for an approved packet.
+
+## Improvement: check each process canary record before host review
+
+Condition:
+- When a reader packet requires same-policy host controls
+
+Action:
+- Do verify each positive and negative canary retains input, UTC time, output, exit state, policy identity and recomputable evidence digest before requesting independent host review. Keep process preflight separate from reader and semantic verdicts.
+
+## Improvement: preserve historical release snapshots
+
+Condition:
+- When a current ticket cites an indexed release plan for an earlier published feature
+
+Action:
+- Do verify the plan's snapshot date and scope before editing. Record the current ticket's evidence in tracker comments when the plan already describes a completed release and the current ticket names no new document deliverable.

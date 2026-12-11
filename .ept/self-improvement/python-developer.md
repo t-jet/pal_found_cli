@@ -828,7 +828,7 @@ Condition:
 - When a reviewed URL audit depends on tracked Markdown scan order and raw regex tokens.
 
 Action:
-- Do sort relative POSIX path parts by casefolded components with raw-part tie-breakers, then line and regex order; compare every previous occurrence object before adding rows. Rehash both raw-token scanner and sorted path:hash tree digests after any candidate merge, even when URL rows match. Keep source review separate from QA URL disposition; leave unreviewed URLs blocking.
+- Do sort relative POSIX path parts by casefolded components with raw-part tie-breakers, then line and regex order; compare every previous occurrence object before adding rows. Rehash both raw-token scanner and sorted path:hash tree digests after any candidate merge, even when URL rows match. Check every current-page audit hash and line count too; preserve old independent reviews under history when page bytes change. Keep source review separate from QA URL disposition; leave unreviewed URLs blocking.
 
 ## Improvement: Bind frozen QA stage before register carry-forward
 
@@ -861,4 +861,20 @@ Condition:
 
 Action:
 - Do use single-quoted shell text without straight or curly apostrophes, or omit Markdown backticks around fixed hashes; PowerShell double-quoted backtick sequences can alter bytes, including turning backtick-e into escape. Read back comment and compare every hash before handoff.
+
+## Improvement: Keep blind reader correction independent
+
+Condition:
+- When QA assigns developer a reader semantic defect but latest packet lacks approved public tasks, host trace, or trusted activity provider.
+
+Action:
+- Do reconcile latest frozen score and approved feedback by hash, then hand selected fixture/follow-up needs to QA. Don't edit frozen or blind-reader answers, inspect private scorer, or dispatch reader before packet, host, distinct identity, and activity review clear.
+
+## Improvement: Avoid hashing runtime object repr
+
+Condition:
+- When synthetic SDK traces hash returned iterators or other runtime objects across processes.
+
+Action:
+- Do inspect SDK pagination behavior, group auto-fetched HTTP pages under one iterator call, normalize bounded items and page tokens, then compare fresh-process hashes. Don't hash repr with process-specific identity as replay-stable evidence.
 

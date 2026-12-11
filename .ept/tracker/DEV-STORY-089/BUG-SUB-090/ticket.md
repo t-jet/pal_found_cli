@@ -4,10 +4,11 @@ type: bug_subtask
 title: REST089 frozen native reader answers fail scoped semantic rubric
 status: In Progress
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-11
 priority: High
 assignee: python-developer
 reporter: tech-lead
+time_spent_hours: 0.4
 ---
 
 # BUG-SUB-090: REST089 native reader semantic gaps

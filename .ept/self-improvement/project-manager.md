@@ -142,3 +142,11 @@ Condition:
 Action:
 - Do ask QA to check every changed page row, URL context, derived count, and whole-tree digest before scoping bug. Keep partial inventory labeled pending; assign separate sequential defect for broader scanner drift.
 
+## Improvement: Check blind reader process boundary
+
+Condition:
+- When QA host runs submitted reader code with private expected traces
+
+Action:
+- Do require independent review of process isolation and public-only worker inputs before reader dispatch. Same-interpreter file guards cannot hide private frames or globals; keep QA-only probe success separate from reader acceptance.
+

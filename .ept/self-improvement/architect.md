@@ -52,13 +52,21 @@ Action:
 - Do separate technical return-schema checks from semantic lifecycle scoring. If frozen schema names only top-level keys, don't reject equivalent nested observations for private field names, codes, or extra evidence. Version/publish nested schema before demanding those fields from a fresh blind reader.
 - Do test exact-list comparators with explicit omission, duplicate, escape and wrong-category negatives. If public output reports only hash count, verify source code and stage identity for actual hashing; don't invent a per-leaf return field or claim count alone proves hashing.
 
+## Improvement: keep blind-reader oracle outside its process
+
+Condition:
+- When a reader host loads QA expected methods, wire hashes or response sequence before invoking submitted code
+
+Action:
+- Do inspect process and frame visibility, not only file permissions. A submitted Python module can inspect caller locals and globals in the same interpreter. Keep QA expected trace, response queue and scorer in a separate coordinator; launch a fresh public-only worker with bounded request/response IPC. Coordinator must recompute request digests from received bytes before releasing one selected response, and must not trust worker-supplied result, closure or protocol messages that submission can forge through stdout or host globals. Test adversarial stack/global reads, private files, forged first request/result, trailing messages, malformed/oversized frames, surplus calls, timeout and import-time egress before blind dispatch. Keep QA-only probe PASS separate from reader credit, and label Python-audit containment as host-scoped.
+
 ## Improvement: reconcile closure units and continuation pages
 
 Condition:
 - When reader closure count differs from source inventory in split REST contracts
 
 Action:
-- Do compare qualified ID sets with matching symbol categories. Follow contract continuation links before model-only traversal; verify every linked target exists. Report count gaps only after excluding shared core types consistently. Keep semantic review separate from set equality.
+- Do compare qualified ID sets with matching symbol categories and exact operation consumers. Follow contract continuation links before model-only traversal; verify every linked target exists. Exclude shared core types consistently. For source carry-forward, bind each staged page hash, reviewed definition digest, pinned SDK source file hash, field rows and union alternatives. Keep source fidelity and reader semantic verdicts separate from set equality.
 
 ## Improvement: gate raw source snapshots on approved retention
 
@@ -720,10 +728,10 @@ Action:
 ## Improvement: merge sibling design drafts without losing approval history
 
 Condition:
-- When separate BA and SA amendment branches edit same document index entry
+- When approved BA, SA and QA amendments land from sibling branches on shared design/index pages
 
 Action:
-- Do reconcile each branch's new scope and historical approval references in isolated worktree; verify both parent SHAs, unchanged prior draft hashes, exact changed paths and clean diff before freezing separate follow-up commit. Don't copy one full index entry over other's new scope.
+- Do reconcile each branch's scope and approval history in isolated worktree; check criterion ID uniqueness, cross-doc references and index target existence before commit. After owner approval, sweep BA, SA, QA and index for stale proposal/pending-owner language; bind approved bytes and narrow status deltas separately, then seek fresh peer review before ticket closure. Keep current QA status accurate without granting aggregate gate credit. Verify parent SHAs, changed paths, hashes and clean CRLF-aware diff. Compare parallel topic branches before publication; choose one reviewed lineage. Don't copy one index entry over another's new scope.
 
 ## Improvement: classify late remediation before adding story
 
@@ -748,6 +756,7 @@ Condition:
 
 Action:
 - Do label new BA/SA/QA text provisional, preserve current approved method, bind exact residual and candidate hashes, then seek independent review and a separate owner approval before reader dispatch or gate credit. Compare prompt prohibitions and failure predicates across BA, SA and QA, including reader admissions when telemetry is absent. Don't treat route choice or process preflight as acceptance.
+- Do scope any later extension of a single-packet variance by named reader packet and case-specific semantic, fixture and negative controls. Preserve closed results and the prior method for every unapproved packet; don't carry one packet's host-scoped PASS into another case or aggregate gate.
 
 ## Improvement: read back isolated commit before reviewer handoff
 
@@ -779,5 +788,44 @@ Condition:
 - When final reader gate supersedes earlier HOLD gates or a reviewed false-state draft
 
 Action:
-- Do rehash and name every false-state ancestor, bind reviewed supersession order and live distinct reader/scorer IDs, then recheck ticket blockers, input hashes and absent answer immediately before handoff. Don't infer dispatch from a passed host canary or a completed agent reservation.
+- Do rehash and name every false-state ancestor, bind reviewed supersession order, exact public prompt and reviewer refs, and live distinct reader/scorer IDs. Recheck ticket blockers, all input hashes and absent answer immediately before handoff. Inspect runner entrypoint: it must execute the fresh reader under the exact reviewed policy, not only host canaries. Don't infer dispatch from passed canary metadata, another packet's handoff or completed agent reservation.
 
+## Improvement: review access prerequisites by mode
+
+Condition:
+- When official guidance presents a legacy approval flow and a beta scoped-token alternative on the same page
+
+Action:
+- Do test each universal local prerequisite and QA atomic claim against both modes. Keep beta availability and user permissions explicit; bind correction to exact candidate and fixture hashes before source credit.
+
+## Improvement: align dimension summary with atomic claim scope
+
+Condition:
+- When QA narrows a source-derived atomic claim after independent review
+
+Action:
+- Do reread its parent dimension expected assertion for the same condition. Keep both PENDING until broad summary no longer overstates the source, even if focused guard tests pass.
+
+## Improvement: keep historical review hashes on original candidate
+
+Condition:
+- When QA rebinds source fixture to new guide candidate
+
+Action:
+- Do compare historical source_review candidate commit and page hash as pair. Update current candidate, claim and audit hashes separately; don't relabel old review with new page bytes. Check summary prose alongside atomic claim corrections.
+
+## Improvement: review CI diagnostic output as public data
+
+Condition:
+- When a CI fix adds exception detail from installed metadata, paths, or environment state
+
+Action:
+- Do trace exception through stderr to pull request logs. Check each field for arbitrary path components or secret-like values; keep fail-closed behavior while using bounded location classes or reviewed relative paths. Test outside-root and sensitive-looking paths before approving publication.
+
+## Improvement: check exhaustive API lists against all supported categories
+
+Condition:
+- When guide says runtime APIs comprise a list but official source splits support across namespaces, individual endpoints, and special requests
+
+Action:
+- Do compare every source category against list. Flag omitted supported categories as semantic defect; bind exact guide/source bytes. Keep scoped defect closure separate from whole-page verdict.

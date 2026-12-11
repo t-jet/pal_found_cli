@@ -1,0 +1,10 @@
+Subject: Grouped pagination host candidate and controls
+Created: 2026-12-11T19:17:40
+Updated: 2026-12-11T19:17:40
+---
+## Developer implementation (2026-12-11)
+- QA grouped fixture .ept/tmp/rest089_exec083_bug114_grouped_v20/bug114_grouped_pagination_qa_v20.json SHA-256 5f52118dd0f50138c61691c77ac818b7f170689d8d94d9127a23a5031820c51d used unchanged. New QA-only host .ept/tmp/rest089_host_bug114_grouped_v20/bug114_grouped_probe.py SHA-256 06bac286d9792be1acc22d83c2ed18287fd8f66cdd4ff891aa723af3b1fa17d0. Frozen V19 host, task and observations preserved.
+- Host consumes ResourceIterator under explicit max three pages, two items, exact three/four HTTP frames and one/two SDK calls. It checks every request method/path/body/page token, response spec/body/status/closure, queue exhaustion, repeated token, page and item count. It normalizes model items to canonical JSON plus one LF, excluding object repr. SDK 1.101.0, Windows project .venv, PyArrow 23.0.0, guarded offline MockTransport; no tenant call or reader submission.
+- OP12 two fresh processes produced identical whole observation SHA-256 8d2b8e20452d21b668ac2ad5836822648c015cec6a85ca03570218e6e24fd3ff. OP18 two fresh processes produced identical SHA-256 1ef66c166517cf0dc325924c4550684b53c0cb8203b7776e291424ed9d6c0825. Each had page item counts 1/0/1 and two stable RID items. OP18 included separate expected synthetic 403 call. Guard denials zero.
+- Regression controls .ept/tmp/rest089_host_bug114_grouped_v20/controls.py SHA-256 ffcefa6ac5af3040d6cd56f5e8131b098c476b621094d63ec40ea3515f5906d3: positive plus fourth page, third item, repeated page token, missing frame and extra frame controls all PASS with exact expected failure strings.
+- OWASP self-review: route constrained to selected public SDK path, synthetic token and MockTransport, outbound DNS/socket/HTTP and child denial inherited from reviewed guard, finite counts, no real credential, no secret log. QA and Tech Lead independent review pending. BUG-SUB-115 process separation and Q225 reader procedure remain separate holds. No blind reader dispatch or formal acceptance.

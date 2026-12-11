@@ -1,0 +1,8 @@
+Subject: 2026-12-11 current V19 native correction boundary
+Created: 2026-12-11T18:18:33
+Updated: 2026-12-11T18:18:33
+---
+## Current evidence
+BUG body describes v13/v14 history. Latest frozen QA V18 v6 score is SHA-256 cf892d8a9b2841268d36199ac0374ec3be150add7e48737741ef930c7581d45c, per TESTEXEC-083 20261211-162052. Native 40 cases have 167 PASS_SCOPED, 56 FAIL and 17 PENDING dimensions; 23 distinct IDs remain unresolved. Reviewed V19 public feedback v2 at .ept/tmp/rest089_exec083_v19_disclosure_candidate_v2/public_feedback_v19_candidate_v2.json rehashes to 5c2c50b57b7cc5305a0988126519b7a630b29993ead0c5a6ab4b8c2a815fa5e0. Tech Lead 20261211-162344 approves disclosure scope only. No V19 reader packet, host hash, guarded trace or reader answer exists.
+## Handoff and limits
+QA plan TESTEXEC-083 20261211-162640 and Tech Lead 162835 require case-specific public selected inputs/authorized branches and guarded follow-up for 23 unresolved IDs. OP35/40 need partition-key-consistent fixture plus same-view readback; assertion prose cannot repair returned qa-value-23 versus request partition 0. QA owns task/fixture version, disclosure and independent six-dimension score. A distinct blind reader must author new answers from only approved public packet after frozen replay; developer cannot edit reader answers or frozen v13-v18 submissions. Host needs exact packet hashes, SDK request/result/error/closure trace and trusted all-channel reader activity record under Q225. No such provider or reviewed V19 packet exists. WORK015/016/017 non-A01 procedure drafts need separate owner approval; Q247 A01 approval does not cover REST089. Keep BUG090 In Progress, no formal 40-operation PASS. Time spent 0.1h for current-state reconciliation.

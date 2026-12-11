@@ -4,7 +4,7 @@ type: feature
 title: Make Foundry development guidance complete without public internet
 status: Waiting for Implementation
 created: 2026-10-06
-updated: 2026-10-06
+updated: 2026-12-11
 priority: High
 assignee: project-manager
 reporter: project-manager

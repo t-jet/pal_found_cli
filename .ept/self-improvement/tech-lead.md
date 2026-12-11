@@ -1484,3 +1484,67 @@ Condition:
 
 Action:
 - Do bind both gate hashes and define exact authority: either review a final gate that explicitly supersedes packet HOLD for the approved scope, or re-seal and re-review the packet after changing its gate. Confirm actual reader/scorer IDs, blocker removal, input hashes and absent answer immediately before handoff; do not infer dispatch from a reserved identity or a passing host canary.
+
+## Improvement: score reader answer within assigned case scope
+
+Condition:
+- When scorer marks a blind reader pending for missing operation detail or isolation proof
+
+Action:
+- Do compare public task, current assigned guide, approved case rubric and owner variance before ruling. Credit honest routing when namespace records are outside assigned packet and domain QA owns full invocation. Bind separate same-policy host canaries as process evidence; retain unobserved outer-tool label. Preserve original score and record scoped corrections through independent QA review.
+
+## Improvement: review conditional prerequisites across related guides
+
+Condition:
+- When official source adds optional mode that bypasses an existing approval prerequisite
+Action:
+- Do verify each related guide prerequisite, procedure and recovery paragraph plus all fixture topic, reader and journey summaries against same-byte source; retain the old-mode rule, beta availability, selection and user-permission limits. Keep guide review separate from QA fixture rebind and URL-audit reanchor.
+
+## Improvement: count formal page reuse by page and operation
+
+Condition:
+- When audit reuse map cites formal operation evidence across multiple pages
+
+Action:
+- Do count unique page paths, operation IDs and operation-page pairs separately. Some operations own two valid contract pages; reject duplicate ownership or repeated operation-page-criterion claims, not valid second page. Rehash source reports and current page bytes before reuse; keep whole-page verdict pending until criterion review.
+
+## Improvement: rerun exact-commit tests after shared worktree changes
+
+Condition:
+- When a reviewed worktree gains uncommitted edits during focused tests
+
+Action:
+- Do leave shared edits untouched, create a detached checkout of the exact reviewed commit under `.ept/tmp`, rerun focused tests there, and verify clean status before citing results. A passing run from a mutable worktree does not bind to the commit.
+
+## Improvement: name every exception in approval status wording
+
+Condition:
+- When adopting a scoped owner approval into several design, QA and index documents
+
+Action:
+- Do compare each sentence that says a prior rule applies "outside" a new scope against all earlier approved exceptions. Name every exception in each status summary; a short "outside six packets" phrase can accidentally include an earlier A01 variance. Recheck the exact integrated head after companion owners correct their files.
+
+## Improvement: check each canary evidence field before host approval
+
+Condition:
+- When reviewing a reader host preflight report against a packet-specific QA procedure
+
+Action:
+- Do compare every recorded canary with the approved required fields, including input, timestamp, output, exit state, policy identity and evidence SHA. Treat one aggregate report hash and run timestamp as scoped outcome evidence only when per-canary fields are missing; keep reader dispatch on hold until versioned records and same-policy reader entrypoint receive independent review.
+
+## Improvement: separate bug fix from downstream acceptance
+
+Condition:
+- When a corrected bug remains open beside broader QA, reader or release gates
+
+Action:
+- Do compare its own acceptance criteria, current-byte reviews and explicit QA holds before advising a transition. Name the narrow remaining blocker and each separate downstream ticket. Do not equate scoped fix PASS with whole-page or formal acceptance.
+
+## Improvement: review private oracle changes before dispatch
+
+Condition:
+- When QA corrects one private scorer rule after public packet freeze
+
+Action:
+- Do compare every oracle case and field against predecessor, verify source distinction and unchanged public bytes, then require a new manifest and host binding. A prior host PASS stays bound to its old manifest.
+

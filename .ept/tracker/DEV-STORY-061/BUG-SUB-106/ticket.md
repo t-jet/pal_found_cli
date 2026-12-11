@@ -8,7 +8,7 @@ updated: 2026-12-11
 priority: High
 assignee: python-developer
 reporter: qa-engineer
-time_spent_hours: 0.33
+time_spent_hours: 0.6
 ---
 
 # BUG-SUB-106: Current URL audit inventory lacks full candidate rescan

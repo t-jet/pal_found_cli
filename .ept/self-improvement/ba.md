@@ -348,6 +348,7 @@ Condition:
 
 Action:
 - Do compare diff before staging; restore original ending per untouched line so one entry does not become whole-file churn; verify exact reviewed file SHA and committed blob IDs.
+- When copying an exact approved mixed-CRLF/LF blob onto a diverged current branch, do keep its reviewed bytes and verify with `git -c core.whitespace=cr-at-eol diff --check`; plain `git diff --check` can flag preserved CRLF as trailing whitespace. Do not normalize the file and invalidate its reviewed SHA.
 
 ## Improvement: reconcile index history across proposal branches
 
@@ -357,6 +358,7 @@ Condition:
 Action:
 - Do compare the exact index entry against the latest reviewed correction before committing; preserve historical approval IDs and append only the new proposal scope.
 - Do record the corrected successor SHA and unchanged design-file hash before another owner bases work on the proposal.
+- When adopting a design after QA has run, do compare index result language with current tracker verdicts; record scoped PASS and aggregate PENDING separately instead of leaving a stale blanket "reader result pending" statement.
 
 ## Improvement: split incompatible acceptance outcomes
 
@@ -365,4 +367,28 @@ Condition:
 
 Action:
 - Do split them into separate BDD rows with exact verdicts: forbidden source/tool use and semantic gaps FAIL; changed packet, failed canary or missing answer BLOCKED with gate credit pending. Check BA/SA/QA wording side by side before peer review.
+
+## Improvement: detect BDD ID collisions across approved amendments
+
+Condition:
+- When merging separately approved BA amendments into one design file
+
+Action:
+- Do count row-leading BDD IDs across whole file before adoption; if duplicate, preserve original approved blob as one commit, make ID-only correction in next commit, verify prose unchanged, and request independent cross-reference review before treating merged file as accepted.
+
+## Improvement: rebind QA criterion references after BA ID remap
+
+Condition:
+- When integrating BA, SA and QA drafts after BA criterion IDs change
+
+Action:
+- Do check QA design-section citation and packet/verdict rows against final BA section and criterion IDs; require exact references and fresh document hashes before final combined review.
+
+## Improvement: preserve hashes in PowerShell tracker comments
+
+Condition:
+- When writing tracker comments through PowerShell with inline Markdown code spans
+
+Action:
+- Don't put backticks inside a double-quoted --text argument; PowerShell may consume a leading hex letter as escape. Do use plain full hashes and verify the created comment with CLI get before reviewers rely on it.
 

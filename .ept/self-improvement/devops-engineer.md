@@ -662,3 +662,11 @@ Condition:
 
 Action:
 - Do cherry-pick into isolated `.ept/tmp` worktree rooted at exact remote candidate, compare old/new `git diff-tree --raw` path and blob IDs, verify manifest SHA, focused tests and clean tree. Keep push/PR approval scoped to new commit; don't claim prior CI covers it.
+## Improvement: diagnose hosted duplicate metadata before changing scanner policy
+
+Condition:
+- When strict installed-distribution scan fails on duplicate package name in hosted CI but local editable install shows one distribution
+
+Action:
+- Do preserve failing exact head and job log, add location-class and approved-basename diagnostics in isolated successor, and test secret-like path segments before independent review. Don't print raw metadata paths, infer hosted cause from different local OS, or relax duplicate rejection without evidence.
+

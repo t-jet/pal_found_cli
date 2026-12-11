@@ -762,7 +762,7 @@ WORK-001,workitem,Validate pal_found_cli_tool 0.1.4 release candidate,Closed,Hig
 TASK-005,task,Push reviewed skills repository to GitHub and retire installable distribution draft,Closed,High,devops-engineer,devops-engineer,,,TASK-005,2026-10-06,2026-10-06
 BUG-004,bug,Skills validation fails in standalone checkout without CLI source,Closed,High,devops-engineer,devops-engineer,,,BUG-004,2026-10-06,2026-10-06
 WORK-002,workitem,Retry PyPI v0.1.4 release after TestPyPI service recovery,Closed,High,devops-engineer,devops-engineer,TASK-004,,TASK-004/WORK-002,2026-10-06,2026-10-11
-FEATURE-015,feature,Make Foundry development guidance complete without public internet,Waiting for Implementation,High,project-manager,project-manager,,,FEATURE-015,2026-10-06,2026-10-06
+FEATURE-015,feature,Make Foundry development guidance complete without public internet,Waiting for Implementation,High,project-manager,project-manager,,,FEATURE-015,2026-10-06,2026-12-11
 EPIC-015,epic,Develop on Foundry using a complete offline skill knowledge bundle,In Progress,High,project-manager,project-manager,,,EPIC-015,2026-10-06,2026-10-12
 BA-ANA-016,ba_subtask_analysis,Analyze complete offline Foundry development knowledge requirements,Closed,High,ba,project-manager,FEATURE-015,,FEATURE-015/BA-ANA-016,2026-10-06,2026-10-06
 SA-ANA-016,sa_subtask_analysis,Analyze offline Foundry development knowledge architecture,Closed,High,architect,project-manager,FEATURE-015,,FEATURE-015/SA-ANA-016,2026-10-06,2026-10-06
@@ -1061,7 +1061,7 @@ QUESTION-198,question,Clarify supported CI dependency scanner remediation for Sa
 QUESTION-199,question,Owner decision on successfully Closed implementation prerequisites for FEATURE-015 TESTEXEC,Closed,High,project-manager,project-manager,QUESTION-197,project-owner,QUESTION-197/QUESTION-199,2026-11-18,2026-11-18
 TASK-023,task,Retain and independently accept REST079 formal evidence,Closed,High,qa-engineer,qa-engineer,,,TASK-023,2026-11-18,2026-11-19
 TASK-024,task,Publish accepted REST079 formal checkpoint and reviewed REST081 REST083 native unit coverage,Closed,High,devops-engineer,devops-engineer,,,TASK-024,2026-11-18,2026-11-19
-TASK-025,task,Remove three temporary filelock CI exceptions after supported Safety fix,Blocked,High,devops-engineer,devops-engineer,,,TASK-025,2026-11-19,2026-12-11
+TASK-025,task,Remove three temporary filelock CI exceptions after supported Safety fix,Closed,High,devops-engineer,devops-engineer,,,TASK-025,2026-11-19,2026-12-12
 BUG-052,bug,Honor proxy environment variables in SDK clients and release urgently,Closed,High,tech-lead,project-manager,,,BUG-052,2026-11-19,2026-11-20
 TASK-026,task,Release proxy fix and current tool main to PyPI and Conda,Closed,High,devops-engineer,devops-engineer,,,TASK-026,2026-11-19,2026-11-20
 TASK-027,task,Publish reviewed FEATURE-015 paging and Media/Widget unit draft checkpoint,Closed,High,project-manager,devops-engineer,,,TASK-027,2026-11-21,2026-11-21
@@ -1146,8 +1146,8 @@ BUG-SUB-086,bug_subtask,REST073 v10 answer reports selected clients open across 
 BUG-SUB-087,bug_subtask,REST073 v10 multi-page citations fail eight annex heading checks,Closed,High,python-developer,qa-engineer,DEV-STORY-073,,DEV-STORY-073/BUG-SUB-087,2026-12-04,2026-12-04
 BUG-SUB-088,bug_subtask,REST089 heading scorer skips comma-separated page citations,Closed,High,python-developer,qa-engineer,DEV-STORY-089,,DEV-STORY-089/BUG-SUB-088,2026-12-04,2026-12-04
 BUG-SUB-089,bug_subtask,Governance reader misclassifies read-only batch POST as mutation uncertainty,Closed,High,qa-engineer,qa-engineer,DEV-STORY-073,,DEV-STORY-073/BUG-SUB-089,2026-12-04,2026-12-04
-BUG-SUB-090,bug_subtask,REST089 frozen native reader answers fail scoped semantic rubric,In Progress,High,python-developer,tech-lead,DEV-STORY-089,,DEV-STORY-089/BUG-SUB-090,2026-12-04,2026-12-04
-BUG-SUB-091,bug_subtask,REST089 annex reader outputs omit synthetic lifecycle evidence,In Progress,High,python-developer,tech-lead,DEV-STORY-089,,DEV-STORY-089/BUG-SUB-091,2026-12-04,2026-12-04
+BUG-SUB-090,bug_subtask,REST089 frozen native reader answers fail scoped semantic rubric,In Progress,High,python-developer,tech-lead,DEV-STORY-089,,DEV-STORY-089/BUG-SUB-090,2026-12-04,2026-12-11
+BUG-SUB-091,bug_subtask,REST089 annex reader outputs omit synthetic lifecycle evidence,In Progress,High,python-developer,tech-lead,DEV-STORY-089,,DEV-STORY-089/BUG-SUB-091,2026-12-04,2026-12-11
 BUG-SUB-092,bug_subtask,REST089 private annex rubric exceeds frozen public tasks,Closed,High,python-developer,tech-lead,DEV-STORY-089,,DEV-STORY-089/BUG-SUB-092,2026-12-04,2026-12-05
 QUESTION-224,question,How can TESTEXEC-061 blind reader tools be restricted to the jailed host?,Closed,High,architect,qa-engineer,TESTEXEC-061,architect,TESTEXEC-061/QUESTION-224,2026-12-04,2026-12-05
 QUESTION-225,question,Approve restricted reader provisioning or revise TESTEXEC-061 acceptance?,Closed,High,project-owner,architect,QUESTION-224,project-owner,QUESTION-224/QUESTION-225,2026-12-04,2026-12-05
@@ -1201,4 +1201,13 @@ WORK-012,workitem,Draft A01 reader activity residual business acceptance,Closed,
 WORK-013,workitem,Draft A01 reader activity architecture amendment after owner option 2,Closed,High,architect,architect,FEATURE-015,,FEATURE-015/WORK-013,2026-12-05,2026-12-11
 WORK-014,workitem,Draft A01 reader activity QA procedure amendment,Closed,High,qa-engineer,qa-engineer,FEATURE-015,,FEATURE-015/WORK-014,2026-12-05,2026-12-11
 QUESTION-247,question,Approve exact A01 reader residual and G2/G5 rule,Closed,High,project-owner,architect,WORK-013,project-owner,WORK-013/QUESTION-247,2026-12-11,2026-12-11
-QUESTION-248,question,Approve exact pip-audit candidate PR and advisory CI,In Progress,High,project-owner,devops-engineer,TASK-025,project-owner,TASK-025/QUESTION-248,2026-12-11,2026-12-11
+QUESTION-248,question,Approve exact pip-audit candidate PR and advisory CI,Closed,High,project-owner,devops-engineer,TASK-025,project-owner,TASK-025/QUESTION-248,2026-12-11,2026-12-11
+BUG-SUB-113,bug_subtask,Widget OSDK API prerequisite ignores scoped token mode,Closed,High,python-developer,qa-engineer,DEV-STORY-066,,DEV-STORY-066/BUG-SUB-113,2026-12-11,2026-12-12
+WORK-015,workitem,Draft non-A01 reader residual architecture acceptance,Closed,High,architect,architect,FEATURE-015,,FEATURE-015/WORK-015,2026-12-11,2026-12-11
+WORK-016,workitem,Draft non-A01 reader business acceptance and residual scope,Closed,High,ba,ba,FEATURE-015,,FEATURE-015/WORK-016,2026-12-11,2026-12-11
+WORK-017,workitem,Draft non-A01 reader QA acceptance procedure,Closed,High,qa-engineer,qa-engineer,FEATURE-015,,FEATURE-015/WORK-017,2026-12-11,2026-12-11
+BUG-SUB-114,bug_subtask,REST089 V19 iterator probe hashes unconsumed ResourceIterator repr,Closed,High,python-developer,qa-engineer,DEV-STORY-089,,DEV-STORY-089/BUG-SUB-114,2026-12-11,2026-12-11
+BUG-SUB-115,bug_subtask,REST089 V19 reader mode exposes QA oracle in shared interpreter,In Progress,High,python-developer,qa-engineer,DEV-STORY-089,,DEV-STORY-089/BUG-SUB-115,2026-12-11,2026-12-11
+BUG-054,bug,Exact scanner PR fails on duplicate pal-found-cli distribution,Closed,High,devops-engineer,devops-engineer,,,BUG-054,2026-12-11,2026-12-12
+QUESTION-249,question,Approve named non-A01 host-scoped reader acceptance,Closed,High,project-owner,architect,FEATURE-015,project-owner,FEATURE-015/QUESTION-249,2026-12-11,2026-12-11
+BUG-SUB-116,bug_subtask,Widget integration guide narrows supported runtime API inventory,Open,High,python-developer,architect,DEV-STORY-066,,DEV-STORY-066/BUG-SUB-116,2026-12-12,2026-12-12

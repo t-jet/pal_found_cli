@@ -1,0 +1,10 @@
+Subject: 2026-12-11 BUG113 URL audit reanchor candidate for independent review
+Created: 2026-12-11T17:48:10
+Updated: 2026-12-11T17:48:10
+---
+## Candidate and scope
+Isolated clean commit e215bf766acb0e5b860c26d576a1b864f2a74c38, direct child of reviewed BUG113 guide commit 7958c41a048eeb85710cece0f01b7db8d5504325. Only maintainer/offline-knowledge-audit.json changed; SHA-256 9c98f77208c28624a6f58926b91db52024e6bf869670427cb606552e3a74864d. Reviewed test file unchanged, SHA-256 2bccbf3c6638c75a904b665dd6d6537f43b001218274af6eaca70ab56a2a2ca8. BUG113 guide bytes preserved: integration 96c5f337d8d6263fa2d1d308e899ecfae1f36832c50d5dbf18e0990a9ff86f6e; distribution 522cfa33f1beb4cd745d076bcf06dd21c6e88b5a9e5b659aff443b9b49a86589. QA expected.json untouched.
+## Full-tree rescan
+Approved raw-token and fence scanner traversed exactly 4,024 Git-tracked Markdown pages in 20 skills. All 221 raw occurrences reconcile with zero added or missing URL; contexts identical. Four optional widget provenance line numbers moved: distribution 85/86 to 90/91, integration 88/89 to 93/94. Dispositions and skill counts unchanged. Documented tree SHA-256 8ec5d74dc18f05faab48d6e36243d88ab02add489be6e87353da8dd94a821acd; scanner tree SHA-256 0da21c7928d3147af448f29cb0fa442827a8418d356a7d4b1b0bcbd403079ed4. Historical top-level baseline, prior digest and all other classifications preserved. DevModeSettingsV2 rows 81/82 remain unreviewed, acceptance_blocking true and qa_reviewer null pending BUG107 reader.
+## Verification and limits
+Before fix, inventory test had two expected failures for four moved line references and stale digest. After fix, inventory plus topic guards: 26 passed. Ruff on unchanged test: PASS. git diff --check: PASS. Public URL acceptance replay still fails at DevModeSettingsV2.md:81 for missing QA reviewer, expected. OWASP Top 10 self-review: JSON metadata only; no executable code, credentials, network call, or access-control change. Request independent QA and Tech Lead exact-commit readback. Keep BUG106 In Progress; no full URL, source, reader or release acceptance.

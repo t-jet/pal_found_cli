@@ -4,10 +4,11 @@ type: bug_subtask
 title: REST089 annex reader outputs omit synthetic lifecycle evidence
 status: In Progress
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-11
 priority: High
 assignee: python-developer
 reporter: tech-lead
+time_spent_hours: 0.1
 ---
 
 # BUG-SUB-091: REST089 annex reader lifecycle evidence
