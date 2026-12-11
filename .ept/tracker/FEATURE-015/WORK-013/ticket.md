@@ -2,14 +2,14 @@
 id: WORK-013
 type: workitem
 title: Draft A01 reader activity architecture amendment after owner option 2
-status: In Progress
+status: Closed
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-11
 priority: High
 assignee: architect
 reporter: architect
 estimated_hours: 4
-time_spent_hours: 1.6
+time_spent_hours: 1.85
 ---
 
 # WORK-013: Draft A01 reader activity architecture amendment after owner option 2

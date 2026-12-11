@@ -2,9 +2,9 @@
 id: DEVOPS-048
 type: devops
 title: Provide trusted A01 reader launcher inventory and native activity
-status: Blocked
+status: Canceled
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-11
 priority: High
 assignee: devops-engineer
 reporter: architect

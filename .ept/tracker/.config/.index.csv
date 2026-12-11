@@ -779,7 +779,7 @@ DEV-STORY-064,dev_story,Author local Ontology Actions and runtime Function proce
 DEV-STORY-065,dev_story,Author complete local Compute Module development procedures,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-065,2026-10-06,2026-11-30
 DEV-STORY-066,dev_story,Author local React OSDK and Workshop widget development procedures,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-066,2026-10-06,2026-10-11
 DEV-STORY-067,dev_story,Author local branch and cross-platform security decision procedures,QA,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-067,2026-10-06,2026-11-29
-DEV-STORY-068,dev_story,Author local production lineage monitoring and support procedures,QA,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-068,2026-10-06,2026-11-24
+DEV-STORY-068,dev_story,Author local production lineage monitoring and support procedures,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-068,2026-10-06,2026-12-11
 DEV-STORY-069,dev_story,Author bounded local REST and SDK recipe contracts,QA,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-069,2026-10-06,2026-12-01
 DEV-STORY-070,dev_story,Verify offline semantic development completeness and publish reviewed skills,Development,High,qa-engineer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-070,2026-10-06,2026-11-21
 QUESTION-178,question,BA approval of SA-DES-014 offline development technical design,Closed,High,ba,architect,SA-DES-014,ba,SA-DES-014/QUESTION-178,2026-10-06,2026-10-06
@@ -822,7 +822,7 @@ DEV-061,development,DEV-STORY-061: Author offline knowledge and examples,Closed,
 UNITTEST-061,unittest,DEV-STORY-061: Verify owned example and contract behavior,Closed,High,python-developer,tech-lead,DEV-STORY-061,,DEV-STORY-061/UNITTEST-061,2026-10-06,2026-11-23
 CODEREVIEW-062,codereview,DEV-STORY-061: Review source fidelity and local completeness,Closed,High,architect,tech-lead,DEV-STORY-061,,DEV-STORY-061/CODEREVIEW-062,2026-10-06,2026-11-23
 TESTCASE-061,testcase,DEV-STORY-061: Design independent offline topic cases,Closed,High,qa-engineer,tech-lead,DEV-STORY-061,,DEV-STORY-061/TESTCASE-061,2026-10-06,2026-11-24
-TESTEXEC-061,testexec,DEV-STORY-061: Execute independent offline topic acceptance,Blocked,High,qa-engineer,tech-lead,DEV-STORY-061,,DEV-STORY-061/TESTEXEC-061,2026-10-06,2026-12-05
+TESTEXEC-061,testexec,DEV-STORY-061: Execute independent offline topic acceptance,In Progress,High,qa-engineer,tech-lead,DEV-STORY-061,,DEV-STORY-061/TESTEXEC-061,2026-10-06,2026-12-11
 DESIGN-062,design,Plan independent complete REST acceptance,Closed,High,qa-engineer,qa-engineer,DEV-STORY-093,,DEV-STORY-093/DESIGN-062,2026-10-06,2026-10-06
 DESIGN-063,design,DEV-STORY-062: Groom technical scope and estimate,Closed,High,tech-lead,tech-lead,DEV-STORY-062,,DEV-STORY-062/DESIGN-063,2026-10-06,2026-10-06
 DEV-062,development,DEV-STORY-062: Author offline knowledge and examples,Closed,High,python-developer,tech-lead,DEV-STORY-062,,DEV-STORY-062/DEV-062,2026-10-06,2026-10-10
@@ -896,7 +896,7 @@ DEV-073,development,DEV-STORY-068: Author offline Production operations,Closed,H
 UNITTEST-073,unittest,DEV-STORY-068: Verify Production operations examples,Closed,High,python-developer,tech-lead,DEV-STORY-068,,DEV-STORY-068/UNITTEST-073,2026-10-07,2026-11-24
 CODEREVIEW-074,codereview,DEV-STORY-068: Review Production operations source fidelity,Closed,High,architect,tech-lead,DEV-STORY-068,,DEV-STORY-068/CODEREVIEW-074,2026-10-07,2026-11-24
 TESTCASE-073,testcase,DEV-STORY-068: Define independent Production operations cases,Closed,High,qa-engineer,tech-lead,DEV-STORY-068,,DEV-STORY-068/TESTCASE-073,2026-10-07,2026-11-28
-TESTEXEC-073,testexec,DEV-STORY-068: Execute offline Production operations acceptance,In Progress,High,qa-engineer,tech-lead,DEV-STORY-068,,DEV-STORY-068/TESTEXEC-073,2026-10-07,2026-11-29
+TESTEXEC-073,testexec,DEV-STORY-068: Execute offline Production operations acceptance,Closed,High,qa-engineer,tech-lead,DEV-STORY-068,,DEV-STORY-068/TESTEXEC-073,2026-10-07,2026-12-11
 DESIGN-074,design,DEV-STORY-071 design identity and membership lifecycle REST contracts,Closed,High,tech-lead,tech-lead,DEV-STORY-071,,DEV-STORY-071/DESIGN-074,2026-10-07,2026-10-07
 DEV-074,development,DEV-STORY-071 development identity and membership lifecycle REST contracts,Closed,High,python-developer,tech-lead,DEV-STORY-071,,DEV-STORY-071/DEV-074,2026-10-07,2026-10-28
 UNITTEST-074,unittest,DEV-STORY-071 unittest identity and membership lifecycle REST contracts,Closed,High,python-developer,tech-lead,DEV-STORY-071,,DEV-STORY-071/UNITTEST-074,2026-10-07,2026-10-28
@@ -1061,7 +1061,7 @@ QUESTION-198,question,Clarify supported CI dependency scanner remediation for Sa
 QUESTION-199,question,Owner decision on successfully Closed implementation prerequisites for FEATURE-015 TESTEXEC,Closed,High,project-manager,project-manager,QUESTION-197,project-owner,QUESTION-197/QUESTION-199,2026-11-18,2026-11-18
 TASK-023,task,Retain and independently accept REST079 formal evidence,Closed,High,qa-engineer,qa-engineer,,,TASK-023,2026-11-18,2026-11-19
 TASK-024,task,Publish accepted REST079 formal checkpoint and reviewed REST081 REST083 native unit coverage,Closed,High,devops-engineer,devops-engineer,,,TASK-024,2026-11-18,2026-11-19
-TASK-025,task,Remove three temporary filelock CI exceptions after supported Safety fix,Blocked,High,devops-engineer,devops-engineer,,,TASK-025,2026-11-19,2026-11-30
+TASK-025,task,Remove three temporary filelock CI exceptions after supported Safety fix,Blocked,High,devops-engineer,devops-engineer,,,TASK-025,2026-11-19,2026-12-11
 BUG-052,bug,Honor proxy environment variables in SDK clients and release urgently,Closed,High,tech-lead,project-manager,,,BUG-052,2026-11-19,2026-11-20
 TASK-026,task,Release proxy fix and current tool main to PyPI and Conda,Closed,High,devops-engineer,devops-engineer,,,TASK-026,2026-11-19,2026-11-20
 TASK-027,task,Publish reviewed FEATURE-015 paging and Media/Widget unit draft checkpoint,Closed,High,project-manager,devops-engineer,,,TASK-027,2026-11-21,2026-11-21
@@ -1075,8 +1075,8 @@ QUESTION-203,question,Approve and provision Windows offline reader isolation bou
 QUESTION-204,question,Confirm Windows offline reader isolation resources and enforcement,Closed,High,devops-engineer,architect,QUESTION-203,devops-engineer,QUESTION-203/QUESTION-204,2026-11-29,2026-12-01
 QUESTION-205,question,Identify authorized isolation resource owner and approval path,Closed,High,project-owner,devops-engineer,QUESTION-204,project-owner,QUESTION-204/QUESTION-205,2026-11-29,2026-12-01
 QUESTION-206,question,Authorize CI publication route for BUG-SUB-037?,Closed,High,project-owner,python-developer,BUG-SUB-037,project-owner,BUG-SUB-037/QUESTION-206,2026-11-30,2026-12-01
-QUESTION-207,question,Decide reviewed scanner route and owner before filelock exceptions expire,Blocked,High,architect,devops-engineer,TASK-025,architect,TASK-025/QUESTION-207,2026-11-30,2026-11-30
-QUESTION-208,question,Approve reviewed scanner candidate route or defer at fixed expiry,Resolved,High,project-owner,architect,QUESTION-207,project-owner,QUESTION-207/QUESTION-208,2026-11-30,2026-11-30
+QUESTION-207,question,Decide reviewed scanner route and owner before filelock exceptions expire,Closed,High,architect,devops-engineer,TASK-025,architect,TASK-025/QUESTION-207,2026-11-30,2026-12-11
+QUESTION-208,question,Approve reviewed scanner candidate route or defer at fixed expiry,Closed,High,project-owner,architect,QUESTION-207,project-owner,QUESTION-207/QUESTION-208,2026-11-30,2026-12-11
 QUESTION-209,question,Independent review of TESTCASE-066 J4 and J5,Closed,High,qa-engineer,qa-engineer,TESTCASE-066,tech-lead,TESTCASE-066/QUESTION-209,2026-11-30,2026-11-30
 QUESTION-210,question,Confirm BUG-SUB-036 P04 evidence and unmeasured time,Closed,High,tech-lead,python-developer,BUG-SUB-036,tech-lead,BUG-SUB-036/QUESTION-210,2026-11-30,2026-11-30
 QUESTION-211,question,Independent re-review of TESTCASE-072 corrected cases and source evidence,Closed,High,qa-engineer,qa-engineer,TESTCASE-072,tech-lead,TESTCASE-072/QUESTION-211,2026-11-30,2026-11-30
@@ -1182,21 +1182,23 @@ BUG-SUB-103,bug_subtask,REST089 v14 A01-A06 annex observations diverge from froz
 QUESTION-241,question,REST089 A09 hash count versus published reader task,Closed,High,architect,qa-engineer,BUG-SUB-092,architect,BUG-SUB-092/QUESTION-241,2026-12-05,2026-12-05
 QUESTION-242,question,Who owns BUG092 private rubric at Developer status?,Closed,High,project-manager,qa-engineer,BUG-SUB-092,project-manager,BUG-SUB-092/QUESTION-242,2026-12-05,2026-12-05
 WORK-010,workitem,Revise Resource.restore G7 business acceptance for limited variance,Closed,High,ba,ba,FEATURE-015,,FEATURE-015/WORK-010,2026-12-05,2026-12-05
-BUG-SUB-104,bug_subtask,Archived production reader evidence fails Ruff F821 on merged main,In Progress,High,python-developer,qa-engineer,DEV-STORY-068,,DEV-STORY-068/BUG-SUB-104,2026-12-05,2026-12-05
+BUG-SUB-104,bug_subtask,Archived production reader evidence fails Ruff F821 on merged main,Closed,High,python-developer,qa-engineer,DEV-STORY-068,,DEV-STORY-068/BUG-SUB-104,2026-12-05,2026-12-11
 WORK-011,workitem,Revise Resource.restore G7 architecture acceptance for limited variance,Closed,High,architect,architect,FEATURE-015,,FEATURE-015/WORK-011,2026-12-05,2026-12-05
 QUESTION-243,question,Authorize scoped Ruff correction topic push and PR?,Closed,High,project-owner,qa-engineer,BUG-SUB-104,project-owner,BUG-SUB-104/QUESTION-243,2026-12-05,2026-12-05
 BUG-SUB-105,bug_subtask,Offline audit falsely accepts changed Branching integration page,Closed,High,python-developer,qa-engineer,DEV-STORY-061,,DEV-STORY-061/BUG-SUB-105,2026-12-05,2026-12-05
-BUG-SUB-106,bug_subtask,Current URL audit inventory lacks full candidate rescan,In Progress,High,python-developer,qa-engineer,DEV-STORY-061,,DEV-STORY-061/BUG-SUB-106,2026-12-05,2026-12-05
-BUG-SUB-107,bug_subtask,Widget dev-mode manifest relies on external source for nested fields,In Progress,High,python-developer,qa-engineer,DEV-STORY-091,,DEV-STORY-091/BUG-SUB-107,2026-12-05,2026-12-05
+BUG-SUB-106,bug_subtask,Current URL audit inventory lacks full candidate rescan,In Progress,High,python-developer,qa-engineer,DEV-STORY-061,,DEV-STORY-061/BUG-SUB-106,2026-12-05,2026-12-11
+BUG-SUB-107,bug_subtask,Widget dev-mode manifest relies on external source for nested fields,In Progress,High,python-developer,qa-engineer,DEV-STORY-091,,DEV-STORY-091/BUG-SUB-107,2026-12-05,2026-12-11
 BUG-SUB-108,bug_subtask,Current REST renderer regresses widget dev-manifest local source link,Closed,High,python-developer,qa-engineer,DEV-STORY-069,,DEV-STORY-069/BUG-SUB-108,2026-12-05,2026-12-05
 BUG-SUB-109,bug_subtask,REST073 formal QA archive and 48-row register handoff absent,In Progress,High,python-developer,qa-engineer,DEV-STORY-073,,DEV-STORY-073/BUG-SUB-109,2026-12-05,2026-12-05
 BUG-SUB-110,bug_subtask,REST073 ten integrated guide and contract paths regress from reviewed QA stage,In Progress,High,python-developer,qa-engineer,DEV-STORY-073,,DEV-STORY-073/BUG-SUB-110,2026-12-05,2026-12-05
 BUG-SUB-111,bug_subtask,Core REST renderer regresses four Governance structural contracts,Closed,High,python-developer,qa-engineer,DEV-STORY-069,,DEV-STORY-069/BUG-SUB-111,2026-12-05,2026-12-05
 QUESTION-244,question,Who supplies trusted outer-tool inventory and native activity records for TESTEXEC-061 reader?,Resolved,High,architect,qa-engineer,TESTEXEC-061,architect,TESTEXEC-061/QUESTION-244,2026-12-05,2026-12-05
 BUG-SUB-112,bug_subtask,Core REST renderer drops fourteen source-silent purpose contracts,Closed,High,python-developer,qa-engineer,DEV-STORY-069,,DEV-STORY-069/BUG-SUB-112,2026-12-05,2026-12-05
-DEVOPS-048,devops,Provide trusted A01 reader launcher inventory and native activity,Blocked,High,devops-engineer,architect,DEV-STORY-061,,DEV-STORY-061/DEVOPS-048,2026-12-05,2026-12-05
-QUESTION-245,question,Which supported launcher can capture all A01 reader channels?,Blocked,High,architect,devops-engineer,DEVOPS-048,architect,DEVOPS-048/QUESTION-245,2026-12-05,2026-12-05
-QUESTION-246,question,Choose A01 reader activity evidence route,In Progress,High,project-owner,architect,QUESTION-245,project-owner,QUESTION-245/QUESTION-246,2026-12-05,2026-12-05
-WORK-012,workitem,Draft A01 reader activity residual business acceptance,In Progress,High,ba,ba,FEATURE-015,,FEATURE-015/WORK-012,2026-12-05,2026-12-05
-WORK-013,workitem,Draft A01 reader activity architecture amendment after owner option 2,In Progress,High,architect,architect,FEATURE-015,,FEATURE-015/WORK-013,2026-12-05,2026-12-05
-WORK-014,workitem,Draft A01 reader activity QA procedure amendment,In Progress,High,qa-engineer,qa-engineer,FEATURE-015,,FEATURE-015/WORK-014,2026-12-05,2026-12-05
+DEVOPS-048,devops,Provide trusted A01 reader launcher inventory and native activity,Canceled,High,devops-engineer,architect,DEV-STORY-061,,DEV-STORY-061/DEVOPS-048,2026-12-05,2026-12-11
+QUESTION-245,question,Which supported launcher can capture all A01 reader channels?,Closed,High,architect,devops-engineer,DEVOPS-048,architect,DEVOPS-048/QUESTION-245,2026-12-05,2026-12-11
+QUESTION-246,question,Choose A01 reader activity evidence route,Closed,High,project-owner,architect,QUESTION-245,project-owner,QUESTION-245/QUESTION-246,2026-12-05,2026-12-11
+WORK-012,workitem,Draft A01 reader activity residual business acceptance,Closed,High,ba,ba,FEATURE-015,,FEATURE-015/WORK-012,2026-12-05,2026-12-11
+WORK-013,workitem,Draft A01 reader activity architecture amendment after owner option 2,Closed,High,architect,architect,FEATURE-015,,FEATURE-015/WORK-013,2026-12-05,2026-12-11
+WORK-014,workitem,Draft A01 reader activity QA procedure amendment,Closed,High,qa-engineer,qa-engineer,FEATURE-015,,FEATURE-015/WORK-014,2026-12-05,2026-12-11
+QUESTION-247,question,Approve exact A01 reader residual and G2/G5 rule,Closed,High,project-owner,architect,WORK-013,project-owner,WORK-013/QUESTION-247,2026-12-11,2026-12-11
+QUESTION-248,question,Approve exact pip-audit candidate PR and advisory CI,In Progress,High,project-owner,devops-engineer,TASK-025,project-owner,TASK-025/QUESTION-248,2026-12-11,2026-12-11

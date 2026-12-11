@@ -2,15 +2,15 @@
 id: WORK-012
 type: workitem
 title: Draft A01 reader activity residual business acceptance
-status: In Progress
+status: Closed
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-11
 priority: High
 assignee: ba
 reporter: ba
 component: skills
 estimated_hours: 3
-time_spent_hours: 1.5
+time_spent_hours: 1.9
 ---
 
 # Draft A01 activity evidence amendment

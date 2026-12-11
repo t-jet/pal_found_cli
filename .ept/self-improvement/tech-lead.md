@@ -1,5 +1,13 @@
 # Tech Lead — Improvement Memory
 
+## Improvement: bind scanner inventory and advisory backend
+
+Condition:
+- When reviewing installed-environment vulnerability scanner wrapper using a subprocess
+
+Action:
+- Do inspect pinned scanner source for environment overrides to interpreter, dependency source, output and advisory service. Bind subprocess interpreter to inventory interpreter and pin reviewed advisory backend; test mismatched overrides before source approval.
+
 ## Improvement: verify scoped link audits from edge evidence
 
 Condition:
@@ -948,8 +956,9 @@ Condition:
 Action:
 - Do check the official operation-level documentation for actual transaction effects and each decorator minimum. For frozen source batches, hash each snapshot, read the article body at its claimed URL, compare all six claims with exact current page headings, and label synthetic values, local policy and unobserved access separately from platform behavior. For APPEND recovery, separate file overwrite rules from logical-row deduplication and a failed job from previously completed jobs that may have written. Preserve prior verdicts; source binding alone does not grant reader or full case approval.
 - When QA adopts a reviewed source batch into expected JSON, compare exact predecessor and successor objects; allow only named topic source-review fields, preserve historical pending state, match every dimension URL/heading/hash to frozen manifest and candidate page bytes, then rerun focused cases.
+- When reviewing atomic claim fixtures, split assertions with separately falsifiable conditions or outcomes. Bind synthetic values and diagnostics to frozen prompts plus reproduced local probe evidence; bind package-export claims to exact package bytes. Don't assign official-page URLs to observations those pages cannot substantiate.
 - When reusing historical source or REST/model audit PASS, do map each current claim to prior reviewer, verdict scope, pinned source bytes/hash, version and identical current page/section hash. Retained official snapshots suffice only for unchanged reviewed claims; local anchor maps and formal case IDs alone do not promote whole-page meaning. Review changed model pages and composite/negative guide claims separately. If owner forbids byte retention, treat manifest plus transient two-person review as drift evidence only until BA/SA acceptance design and owner approval explicitly authorize its weaker replay contract.
-- When reviewing manifest-only source retrieval, do bind effective request headers including Accept-Encoding and cache conditions, response Vary and redirect chain, and a full-body response. A 304 or missing body cannot prove a matching byte hash. Carry forward only a scoped two-person claim verdict after fresh same-byte, same-version retrieval; keep inaccessible source pending.
+- When reviewing manifest-only source retrieval, do bind effective request headers including Accept-Encoding and cache conditions, response Vary and redirect chain, and a full-body response. A 304 or missing body cannot prove a matching byte hash. Before final candidate freeze, label two-person review preliminary and bind exact claim/page/candidate SHA; at final freeze, recheck unchanged claim/page and use fresh unconditional same-hash, same-version retrieval before scoped carry-forward. Changed source or local bytes need fresh two-person claim review; keep inaccessible source pending.
 
 
 ## Improvement: require concrete adverse validator evidence
@@ -966,7 +975,7 @@ Condition:
 - When creating a Windows worktree for a large skills tree with deep generated paths
 
 Action:
-- Do enable Git `core.longpaths` for checkout, choose short path under `.ept/tmp`, and verify worktree registration before cherry-picking. Before freezing, list Closed defects in owning stories and compare their reviewed page blobs with candidate; include followup audit metadata commits. Check each source commit parent, cherry-pick with `-x`, verify resulting file blobs against reviewed source commits, and compare distributed-skill and QA-fixture tree IDs against base. Keep provisional chains separate. After imports, run focused tests and formal candidate hash guards with `--basetemp` at the absolute parent `.ept/tmp` path; a nested worktree may lack its own `.ept/tmp` directory. Preserve historical PASS rows when page hashes change; record exact stale asset counts, REST bundle digest and remaining gates instead of weakening the guard.
+- Do enable Git `core.longpaths` for checkout, choose short path under `.ept/tmp`, and verify worktree registration. Before freezing, list Closed defects in owning stories and compare their reviewed page blobs with candidate; include followup audit metadata commits. For a whole reviewed branch, preflight `git merge-tree --write-tree`, merge without squash, and compare the result against both parents to prove reviewed blobs and main-only fixes survived. For selected commits, check parent and cherry-pick with `-x`; verify resulting blobs against reviewed sources. Compare distributed-skill and QA-fixture tree IDs against base. Keep provisional chains separate. Run exact CI lint target, focused tests and formal candidate hash guards with `--basetemp` at absolute parent `.ept/tmp`; archived evidence can make blanket diff/lint checks noisy. Preserve historical PASS rows when page hashes change; record exact stale asset counts, REST bundle digest and remaining gates instead of weakening the guard.
 
 ## Improvement: validate public annex fixture meaning beyond hashes
 
@@ -1378,6 +1387,7 @@ Condition:
 
 Action:
 - Do verify latest BA/SA/QA contract and owner variance approval before reader dispatch. Treat DNS/socket/HTTP fixture probes as process proof only; require trusted outer web/browser/MCP/exec activity records or approved residual-limit method. Hold formal reader if amendment approval pending.
+- When approved residual-limit method requires observed outer-tool use, do bind trusted per-session inventory and native records for every available shell/exec, web/search, browser, MCP/connector and other channel before packet freeze or reader dispatch. Require trusted unavailable-channel evidence, separate process canaries, and independent post-session inventory/record review; design approval alone never counts as reader PASS.
 - Do separate owner choice of amendment route from approval of exact replacement contract; cite both comments before describing decision status in QA matrix. Compare exact prompt prohibitions and disclosed/observed failure predicates across BA, SA and QA; shared residual labels alone do not prove matched acceptance.
 
 ## Improvement: count asset drift by exact operation rows
@@ -1450,3 +1460,27 @@ Condition:
 
 Action:
 - Do compare proposed scoring labels with exact frozen dimension keys. Require a decision for every dimension, with source and candidate bindings recorded as separate evidence prerequisites. Keep case design review distinct from reader execution and whole-ticket approval.
+
+## Improvement: integrate sibling QA fixtures with reviewed harness
+
+Condition:
+- When integration base has older QA fixtures than reviewed sibling harness/guard blobs
+
+Action:
+- Do compare per-path Git blobs and fixture lineage before selective restore. Stage latest reviewed QA prompts/expected with owned harness paths, then run focused guards. If guard fails on missing schema, trace exact QA fixture successor; preserve source oracles and pending verdicts. Record known acceptance failures separately from integration defects.
+
+## Improvement: triage CRLF warnings without changing reviewed fixtures
+
+Condition:
+- When full-range `git diff --check` flags every line of newly integrated, reviewed CRLF fixture
+
+Action:
+- Do compare Git blob to reviewed source, inspect `git ls-files --eol`, rerun same range with `core.whitespace=cr-at-eol`, and isolate introducing commit. Preserve exact fixture bytes unless default check is required; then assign normalization, focused retest, and independent rereview before freeze.
+
+## Improvement: reconcile sealed HOLD with final dispatch authorization
+
+Condition:
+- When a reader packet embeds `reader_dispatch_allowed=false` and a later gate may authorize dispatch
+
+Action:
+- Do bind both gate hashes and define exact authority: either review a final gate that explicitly supersedes packet HOLD for the approved scope, or re-seal and re-review the packet after changing its gate. Confirm actual reader/scorer IDs, blocker removal, input hashes and absent answer immediately before handoff; do not infer dispatch from a reserved identity or a passing host canary.

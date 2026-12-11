@@ -153,6 +153,7 @@ Action:
 - Do bind phased disclosure to separate allowlist hashes, reader identity, guest reset, new nonce and independent canaries per phase. Freeze blind answers before named inputs; don't transfer canary results across projections or sessions. Keep active QA blocker until observed proof exists.
 - Do, after owner approves current-host tests because no VM exists, drop VM resource requirement but keep observed fixture DNS/socket/HTTP rejection and equivalent controls for every child/browser path used. State cooperative guard and shared-file limits; bind packet, reader identity, frozen outputs and independent scoring. Remove answered question Blocks links, then verify each target restores prior status before closing.
 - Do test model-tool containment separately from a process jail: WSL mount/network canaries cannot revoke agent web/search/browser/MCP/outer exec. Require an orchestrator-enforced per-reader allowlist, exact jailed entrypoint, negative forbidden-tool and positive host-call canaries; if absent, route one owner decision for restricted service or approved contract revision and keep formal reader PASS blocked.
+- Do, after owner approves an exact host-scoped exception, read its BA/SA/QA wording before imposing an in-jail agent launcher. If amendment accepts unobserved outer tools, treat host canaries as pre-dispatch process evidence, launch a fresh blind reader under the stated packet and conduct controls, and label outer activity unobserved. Never present canary PASS as reader execution or local-only proof; require separate scoring and independent review before gate credit.
 
 ## Improvement History
 
@@ -747,3 +748,36 @@ Condition:
 
 Action:
 - Do label new BA/SA/QA text provisional, preserve current approved method, bind exact residual and candidate hashes, then seek independent review and a separate owner approval before reader dispatch or gate credit. Compare prompt prohibitions and failure predicates across BA, SA and QA, including reader admissions when telemetry is absent. Don't treat route choice or process preflight as acceptance.
+
+## Improvement: read back isolated commit before reviewer handoff
+
+Condition:
+- When sending candidate commit ID from isolated repo to peer reviewers
+
+Action:
+- Do run git rev-parse HEAD in exact isolated repo and send that full SHA with repo path and file hashes. Don't transcribe SHA from memory or assume parent repo can resolve isolated object.
+
+## Improvement: freeze all verifier inputs before release anchor
+
+Condition:
+- When release verifier permits ledger commits after candidate freeze
+
+Action:
+- Do inspect exact frozen path tuple in verifier; integrate reviewed skill/source, QA fixtures and contract register before naming candidate SHA. Keep ledger reanchors after freeze only if exempt paths and unchanged input diff prove it. Re-freeze and rereview affected cases after any frozen input change.
+
+## Improvement: bind scanner subprocess target and service
+
+Condition:
+- When wrapper reconciles scanner JSON with current installed Python inventory
+
+Action:
+- Do inspect exact scanner version for environment overrides of target interpreter and vulnerability service. Pin or reject overrides, test wrong-interpreter and wrong-service negatives, then require fresh normal-run graph and advisory proof. Preserve prior scanner policy bytes until graph proof supports retirement. Don't treat matching package names and versions as proof scanner used same interpreter or service.
+
+## Improvement: bind every reader dispatch gate ancestor
+
+Condition:
+- When final reader gate supersedes earlier HOLD gates or a reviewed false-state draft
+
+Action:
+- Do rehash and name every false-state ancestor, bind reviewed supersession order and live distinct reader/scorer IDs, then recheck ticket blockers, input hashes and absent answer immediately before handoff. Don't infer dispatch from a passed host canary or a completed agent reservation.
+

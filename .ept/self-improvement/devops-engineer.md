@@ -1,5 +1,13 @@
 # DevOps Engineer Improvement Memory
 
+## Improvement: bind scanner subprocess interpreter and provider
+
+Condition:
+- When wrapper inventories installed distributions while launching dependency scanner in child process
+
+Action:
+- Do inspect scanner environment overrides and pin child interpreter plus vulnerability provider; test hostile overrides. Don't infer same graph or advisory feed from matching package rows alone.
+
 ## Improvement: reconcile local authorization with active blocker chain
 
 Condition:

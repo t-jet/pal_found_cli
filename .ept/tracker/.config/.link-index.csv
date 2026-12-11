@@ -1636,10 +1636,8 @@ LINK-02144,QUESTION-203,DEV-066,Question,Asks About,Has Question,2026-11-29T22:2
 LINK-02146,QUESTION-204,QUESTION-203,Question,Asks About,Has Question,2026-11-29T22:25:39.304083,architect,
 LINK-02148,QUESTION-205,QUESTION-204,Question,Asks About,Has Question,2026-11-29T22:27:37.542219,devops-engineer,
 LINK-02150,QUESTION-206,BUG-SUB-037,Question,Asks About,Has Question,2026-11-30T09:38:48.330184,python-developer,
-LINK-02153,QUESTION-207,TASK-025,Blocks,Blocks,Is Blocked By,2026-11-30T10:01:33.943493,devops-engineer,Architect route and ownership decision required before continuation
 LINK-02154,QUESTION-207,TASK-025,Question,Asks About,Has Question,2026-11-30T10:01:45.628652,devops-engineer,Architect clarification about TASK-025
 LINK-02155,QUESTION-208,QUESTION-207,Question,Asks About,Has Question,2026-11-30T10:04:44.339064,architect,
-LINK-02156,QUESTION-208,QUESTION-207,Blocks,Blocks,Is Blocked By,2026-11-30T10:04:48.036528,architect,
 LINK-02157,QUESTION-209,TESTCASE-066,Question,Asks About,Has Question,2026-11-30T10:19:13.995724,qa-engineer,
 LINK-02159,QUESTION-210,BUG-SUB-036,Question,Asks About,Has Question,2026-11-30T10:34:36.942713,python-developer,
 LINK-02161,QUESTION-211,TESTCASE-072,Question,Asks About,Has Question,2026-11-30T10:39:40.408708,qa-engineer,
@@ -1905,12 +1903,9 @@ LINK-02498,BUG-SUB-112,BUG-SUB-048,RelatesTo,Relates To,Relates To,2026-12-05T15
 LINK-02499,WORK-011,TESTEXEC-067,RelatesTo,Relates To,Relates To,2026-12-05T15:45:46.429322,architect,Approved G7 variance design informs current-candidate REST073 QA.
 LINK-02500,WORK-011,TESTCASE-065,RelatesTo,Relates To,Relates To,2026-12-05T15:45:50.767249,architect,Approved G7 variance design informs source and operation acceptance criteria.
 LINK-02501,WORK-011,QUESTION-233,RelatesTo,Relates To,Relates To,2026-12-05T15:45:55.404090,architect,Current-candidate direct and conditional evidence thresholds remain required for REST073.
-LINK-02502,DEVOPS-048,TESTEXEC-061,Blocks,Blocks,Is Blocked By,2026-12-05T15:48:40.703707,architect,A01 v5 reader dispatch remains held until trusted all-channel launcher inventory and native activity accepted by QA.
 LINK-02503,DEVOPS-048,QUESTION-244,RelatesTo,Relates To,Relates To,2026-12-05T15:48:44.941440,architect,Implements missing trusted inventory and native activity identified by Q244.
 LINK-02504,DEV-STORY-061,DEVOPS-048,Contains,Contains,Contained In,2026-12-05T15:52:37.872284,architect,DEVOPS-048 is the story-owned launcher evidence task for TESTEXEC-061 A01.
-LINK-02505,QUESTION-245,DEVOPS-048,Blocks,Blocks,Is Blocked By,2026-12-05T15:52:52.351110,devops-engineer,Supported all-channel capture route required before DEVOPS-048 execution
 LINK-02506,QUESTION-245,DEVOPS-048,Question,Asks About,Has Question,2026-12-05T15:52:56.709733,devops-engineer,Architecture clarification for all-channel capture provider
-LINK-02507,QUESTION-246,QUESTION-245,Blocks,Blocks,Is Blocked By,2026-12-05T15:56:04.224700,architect,A01 activity route requires owner decision; Q245 prior In Progress
 LINK-02508,QUESTION-246,QUESTION-245,Question,Asks About,Has Question,2026-12-05T15:56:09.272448,architect,Owner scope choice nested under Architect supported-route question
 LINK-02509,FEATURE-015,WORK-012,ParentChild,Is Parent Of,Is Child Of,2026-12-05T20:15:41.337729,ba,
 LINK-02510,WORK-012,QUESTION-246,RelatesTo,Relates To,Relates To,2026-12-05T20:15:45.459696,ba,
@@ -1928,3 +1923,9 @@ LINK-02521,WORK-014,TESTCASE-065,RelatesTo,Relates To,Relates To,2026-12-05T20:2
 LINK-02522,WORK-014,WORK-012,RelatesTo,Relates To,Relates To,2026-12-05T20:23:38.054017,qa-engineer,
 LINK-02523,WORK-014,WORK-013,RelatesTo,Relates To,Relates To,2026-12-05T20:23:39.435272,qa-engineer,
 LINK-02524,DEV-065,BUG-SUB-112,RelatesTo,Relates To,Relates To,2026-12-05T20:39:55.938462,python-developer,Fourteen accepted historical contracts changed at Governance candidate 06c7; formal adapter requires per-operation supplements
+LINK-02526,QUESTION-247,WORK-013,Question,Asks About,Has Question,2026-12-11T15:54:22.423560,architect,
+LINK-02527,QUESTION-247,QUESTION-246,RelatesTo,Relates To,Relates To,2026-12-11T15:54:56.058481,architect,
+LINK-02528,QUESTION-247,TESTEXEC-061,RelatesTo,Relates To,Relates To,2026-12-11T15:55:00.184308,architect,
+LINK-02529,QUESTION-247,QUESTION-245,RelatesTo,Relates To,Relates To,2026-12-11T15:55:04.516518,architect,
+LINK-02530,QUESTION-248,TASK-025,Question,Asks About,Has Question,2026-12-11T17:10:33.306263,devops-engineer,
+LINK-02531,QUESTION-248,TASK-025,Blocks,Blocks,Is Blocked By,2026-12-11T17:10:37.595495,devops-engineer,

@@ -7,7 +7,7 @@ priority: High
 assignee: devops-engineer
 reporter: devops-engineer
 created: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-11
 component: ci-security
 due_date: 2026-11-24
 ---

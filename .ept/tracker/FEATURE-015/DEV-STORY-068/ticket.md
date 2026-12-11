@@ -2,11 +2,11 @@
 id: DEV-STORY-068
 type: dev_story
 title: Author local production lineage monitoring and support procedures
-status: QA
+status: Deployment
 feature_request: FEATURE-015
 epic: EPIC-015
 created: 2026-10-06
-updated: 2026-11-24
+updated: 2026-12-11
 priority: High
 assignee: python-developer
 reporter: ba

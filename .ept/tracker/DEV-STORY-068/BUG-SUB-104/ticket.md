@@ -2,13 +2,13 @@
 id: BUG-SUB-104
 type: bug_subtask
 title: Archived production reader evidence fails Ruff F821 on merged main
-status: In Progress
+status: Closed
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-11
 priority: High
 assignee: python-developer
 reporter: qa-engineer
-time_spent_hours: 0.25
+time_spent_hours: 0.4
 ---
 
 # BUG-SUB-104: Frozen production reader evidence triggers Ruff F821

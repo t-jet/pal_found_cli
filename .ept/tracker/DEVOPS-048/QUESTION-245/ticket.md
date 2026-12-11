@@ -2,10 +2,10 @@
 id: QUESTION-245
 type: question
 title: Which supported launcher can capture all A01 reader channels?
-status: Blocked
+status: Closed
 addressed_to: architect
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-11
 priority: High
 assignee: architect
 reporter: devops-engineer

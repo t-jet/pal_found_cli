@@ -329,7 +329,7 @@ Action:
 - Do cite exact requirement, affected operation/state and variance in proposed design; keep formal QA PASS and ledger promotion pending until owner approves concrete residual limit and matched BA/SA/QA text.
 - Don't claim process-jail canaries revoke outer agent web/browser/MCP/exec tools.
 - Don't let a one-state variance cover other states, operations, candidate drift or independent review gaps.
-- Do compare BA, SA and QA proposal controls sentence by sentence: prompt prohibitions, disclosed versus observed violations, result labels, and owner-approval conditions must match before peer approval; bind each verdict to exact commit and document hashes.
+- Do compare BA, SA and QA proposal controls sentence by sentence: prompt prohibitions, disclosed versus observed violations, result labels, and owner-approval conditions must match before peer approval. Verify handed commit with `git cat-file -t` or worktree `rev-parse`, then bind verdict to exact commit and document hashes.
 - After owner approval, do update only proposal-status prose in an isolated commit; preserve reviewed criteria and controls, verify final document and index hashes plus peer reviews, then close design work. Keep QA execution and verdicts separate.
 
 ## Improvement: separate source hash identity from claim review

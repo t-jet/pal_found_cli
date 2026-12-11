@@ -2,10 +2,10 @@
 id: QUESTION-208
 type: question
 title: Approve reviewed scanner candidate route or defer at fixed expiry
-status: Resolved
+status: Closed
 addressed_to: project-owner
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-11
 priority: High
 assignee: project-owner
 reporter: architect

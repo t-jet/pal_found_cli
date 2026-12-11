@@ -4,11 +4,11 @@ type: bug_subtask
 title: Current URL audit inventory lacks full candidate rescan
 status: In Progress
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-11
 priority: High
 assignee: python-developer
 reporter: qa-engineer
-time_spent_hours: 0.08
+time_spent_hours: 0.33
 ---
 
 # BUG-SUB-106: Current URL audit inventory lacks full candidate rescan

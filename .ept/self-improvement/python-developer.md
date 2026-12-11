@@ -399,7 +399,7 @@ Condition:
 
 Action:
 
-- Do rerun with the workspace venv interpreter (.venv/Scripts/python.exe) which carries the full dependency set, and record the SDK version in the evidence comment. Do not report the import failure as a defect in the fix.
+- Do use the workspace venv interpreter (.venv/Scripts/python.exe) for dependencies and set PYTHONPATH to the exact pinned SDK overlay before running SDK-bound tests. Record both interpreter and SDK version. Do not report unpinned import or SDK-version failures as defects in the fix.
 
 ## Improvement: a reuse-free wire probe must supply schema-valid fixtures
 
@@ -727,7 +727,7 @@ Condition:
 - When restoring reviewed guide guidance onto candidate whose page or audit row differs from reviewed branch
 
 Action:
-- Do compare both page versions first. Check every changed guide, not first reported page. Copy reviewed bytes only when all other page changes belong in candidate; otherwise transplant scoped guidance and require new review. Rebind changed audit SHA/lines/URL positions, demote current verdict, preserve old review as history, and deep-compare unrelated rows. Compute tracked Markdown tree digest separately from URL inventory. Mark mixed historical-plus-reanchored URL counts partial until full scanner-policy replay; never call them whole-tree current. Leave QA expected decisions for QA rebind.
+- Do verify reviewed commit ancestry against release candidate before carrying any verdict. Compare both page versions and every changed guide, not first reported page. Copy reviewed bytes only when all other page changes belong in candidate; otherwise transplant scoped guidance and require new review. Rebind changed audit SHA/lines/URL positions, demote current verdict, preserve old review as history, and deep-compare unrelated rows. Compute tracked Markdown tree digest separately from URL inventory. Mark mixed historical-plus-reanchored URL counts partial until full scanner-policy replay; never call them whole-tree current. Leave QA expected decisions for QA rebind.
 
 ## Improvement: verify examples on release ancestry
 
@@ -828,7 +828,7 @@ Condition:
 - When a reviewed URL audit depends on tracked Markdown scan order and raw regex tokens.
 
 Action:
-- Do sort relative POSIX path parts by casefolded components with raw-part tie-breakers, then line and regex order; compare every previous occurrence object before adding rows. Keep raw-token scanner digest separate from sorted path:hash tree digest, and leave unreviewed URLs blocking until QA classifies their local context.
+- Do sort relative POSIX path parts by casefolded components with raw-part tie-breakers, then line and regex order; compare every previous occurrence object before adding rows. Rehash both raw-token scanner and sorted path:hash tree digests after any candidate merge, even when URL rows match. Keep source review separate from QA URL disposition; leave unreviewed URLs blocking.
 
 ## Improvement: Bind frozen QA stage before register carry-forward
 

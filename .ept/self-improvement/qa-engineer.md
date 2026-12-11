@@ -1442,10 +1442,10 @@ Action:
 ## Improvement: separate local section maps from official source review
 
 Condition:
-- When generated topic map matches six local guide sections and oracle decisions
+- When generated topic map matches six local guide sections and oracle decisions, but candidate or official source review remains open
 
 Action:
-- Do verify local bytes, anchors and text, then inspect each official claim, source identity and reviewed scope before adding per-dimension source evidence. Do not treat URL lists or local matches as official semantic PASS.
+- Do verify local bytes, anchors and text against one immutable current candidate. Before transient official retrieval, arrange distinct reviewer and capture full request/response representation metadata (headers, redirects, Vary, encoding, UTC time, client version, length and SHA) on first GET. Both reviewers inspect and hash same bytes; record scoped findings, then delete temporary bytes and verify absence. Keep claims PENDING when candidate differs or same-byte review cannot happen. Do not treat URL lists or local matches as official semantic PASS.
 
 ## Improvement: normalize formal REST evidence by domain
 
@@ -1737,10 +1737,10 @@ Action:
 ## Improvement: read back tracker text with backslashes
 
 Condition:
-- When a tracker CLI comment or description contains Windows paths or literal backslash sequences
+- When tracker CLI comment/description passes Markdown code spans or backslash paths through PowerShell
 
 Action:
-- Do prefer forward-slash paths in `comment create --text` and `create/update --description`, then fetch exact comment or ticket and check for decoded `\\r`, `\\a`, `\\b` controls. Correct corrupted evidence through permitted update before citing it.
+- Do use PowerShell single-quoted CLI text for Markdown backticks, prefer forward-slash paths, then fetch exact comment/ticket. Check swallowed backticks and decoded `\\r`, `\\a`, `\\b`; correct via permitted update before citing.
 
 ## Improvement: remove generated question TODO tail before owner handoff
 
@@ -1772,7 +1772,7 @@ Condition:
 - When versioning a reader packet by adapting prior host canaries to a narrower public task
 
 Action:
-- Do run exact host canary once before freezing seal, check every task field the canary reads, then reseal and rerun after corrections. Treat process canaries and outer agent-channel records as separate evidence; hold reader dispatch until trusted inventory and native activity capture are named and reviewed.
+- Do run exact host canary before freezing seal, check every task field it reads, then reseal and rerun after corrections. Separate process canaries from outer agent-channel records. If owner approved a case-specific residual waiver, read exact BA/SA/QA text before claiming a missing outer record or canary-only host script blocks dispatch; verify waiver scope, fresh blind-reader method, candidate/packet/host bindings and independent pre-dispatch review. Keep all unwaived cases on original activity-record gate.
 
 ## Improvement: map supplemental cases to frozen rubric names
 
@@ -1789,3 +1789,79 @@ Condition:
 
 Action:
 - Do move the proposal to a standalone deliverable from the approved design ancestor. Verify the commit changes only that deliverable and leaves frozen prompts, expectations and pending design outside the owner packet.
+- Do compare each normative check against the prior reviewed draft before review. Keep concrete control scope, including file and URL inventory and sibling/private open and list canaries, when shortening case prose.
+
+## Improvement: check sparse source-map scope before review
+
+Condition:
+- When assigned a topic range using a frozen source map
+
+Action:
+- Do enumerate actual topic IDs and claim counts first, then limit verdicts to mapped IDs. Check the local page hash at frozen QA and current candidate commits; keep source claims pending until one candidate and a distinct same-byte reviewer are bound.
+
+## Improvement: version held public feedback by minimal diff
+
+Condition:
+- When independent disclosure review holds one feedback note after private scoring scope narrows
+
+Action:
+- Do preserve held bytes, create successor in .ept/tmp, remove only offending public note and recalculate its digest. Verify every other case, task and submission binding unchanged, then seek independent exact-byte review before reader handoff.
+
+## Improvement: scope repository file discovery around tracker storage
+
+Condition:
+- When locating public skill or reference files under `.ept` while tracker storage is CLI-only
+
+Action:
+- Do search named public directories such as `.ept/resources` and `.ept/skills`. Don't run broad `rg --files .ept` that enumerates `.ept/tracker` internal paths.
+
+## Improvement: atomize claim fixture before source review
+
+Condition:
+- When a source-review fixture stores compound expected assertions with pending claim fragments
+
+Action:
+- Do split each independently falsifiable clause into a stable claim ID with exact local anchor, candidate page SHA and scoped official URL candidates. Preserve original dimension assertion and PENDING verdicts; compare every non-source fixture section before handoff.
+
+
+## Improvement: rebuild claim corrections from immutable base
+
+Condition:
+- When a one-off fixture script splits claims by positional source indexes
+
+Action:
+- Do run script once from named immutable parent, then check every revised claim URL and origin. Don't rerun against its own output; positional indexes can point to new claims and silently rebind sources.
+
+
+## Improvement: validate claim-origin labels
+
+Condition:
+- When revising source claims that mix synthetic fixture outcomes and official source candidates
+
+Action:
+- Do assert each synthetic claim has one expected-only label, a fixture/probe reference and no official URL; assert official claims have no fixture label. Split independently checkable row values and schema fields before independent review.
+
+## Improvement: test inherited scanner controls
+
+Condition:
+- When a dependency scanner wrapper compares installed inventory with scanner output
+
+Action:
+- Do test inherited environment overrides for scanner provider, target interpreter, output and skip modes. After correction, rerun negatives against immutable commit and compare retained policy Git blobs. Require normal resolver, pip check and live inventory proof; mocked report equality alone cannot establish CI compatibility.
+
+## Improvement: reconcile versioned reader dispatch gates
+
+Condition:
+- When sealed reader packet and later dispatch gate both carry authorization flags
+
+Action:
+- Do keep every flag false through blocker cleanup. Before final true gate, bind every historical HOLD hash and precedence, exact prompt and output, then verify named reader/scorer agents are currently live through inert identity readback. Recheck inputs/status/answer absence immediately before handoff and obtain independent review. Don't launch from a later true flag while an older sealed false flag lacks reviewed supersession.
+
+## Improvement: bind source meaning to hashed bytes
+
+Condition:
+- When reviewing live official pages with transient response hashes
+
+Action:
+- Do inspect decoded body from same retrieval whose SHA-256 is recorded. Keep rendered-page reads as triage only; do not call them same-byte review. Record request headers, status, final URL, version headers and hash before discarding bytes.
+

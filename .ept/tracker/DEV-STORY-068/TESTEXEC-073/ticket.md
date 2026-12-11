@@ -2,9 +2,9 @@
 id: TESTEXEC-073
 type: testexec
 title: 'DEV-STORY-068: Execute offline Production operations acceptance'
-status: In Progress
+status: Closed
 created: 2026-10-07
-updated: 2026-11-29
+updated: 2026-12-11
 priority: High
 assignee: qa-engineer
 reporter: tech-lead

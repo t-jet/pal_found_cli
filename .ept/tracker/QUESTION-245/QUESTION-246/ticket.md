@@ -2,13 +2,14 @@
 id: QUESTION-246
 type: question
 title: Choose A01 reader activity evidence route
-status: In Progress
+status: Closed
 addressed_to: project-owner
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-11
 priority: High
 assignee: project-owner
 reporter: architect
+time_spent_hours: 0.05
 ---
 
 ## Question

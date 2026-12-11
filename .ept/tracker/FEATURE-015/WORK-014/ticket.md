@@ -2,14 +2,14 @@
 id: WORK-014
 type: workitem
 title: Draft A01 reader activity QA procedure amendment
-status: In Progress
+status: Closed
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-11
 priority: High
 assignee: qa-engineer
 reporter: qa-engineer
 estimated_hours: 3
-time_spent_hours: 1.5
+time_spent_hours: 1.9
 ---
 
 # Draft A01 reader activity QA amendment

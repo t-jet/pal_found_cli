@@ -2,14 +2,15 @@
 id: QUESTION-207
 type: question
 title: Decide reviewed scanner route and owner before filelock exceptions expire
-status: Blocked
+status: Closed
 addressed_to: architect
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-11
 priority: High
 assignee: architect
 reporter: devops-engineer
 due_date: 2026-12-01
+time_spent_hours: 0.05
 ---
 
 # QUESTION-207: Decide reviewed scanner route and owner before filelock exceptions expire
