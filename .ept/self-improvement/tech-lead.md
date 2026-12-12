@@ -1,5 +1,13 @@
 # Tech Lead — Improvement Memory
 
+## Improvement: count rubric masks from rows
+
+Condition:
+- When independently scoring many cases with per-dimension PASS masks
+
+Action:
+- Do compute total PASS count from saved masks before sending summary; don't rely on mental arithmetic. Rehash frozen answer, oracle and score before tracker concurrence.
+
 ## Improvement: bind scanner inventory and advisory backend
 
 Condition:
@@ -1483,7 +1491,7 @@ Condition:
 - When a reader packet embeds `reader_dispatch_allowed=false` and a later gate may authorize dispatch
 
 Action:
-- Do bind both gate hashes and define exact authority: either review a final gate that explicitly supersedes packet HOLD for the approved scope, or re-seal and re-review the packet after changing its gate. Confirm actual reader/scorer IDs, blocker removal, input hashes and absent answer immediately before handoff; do not infer dispatch from a reserved identity or a passing host canary.
+- Do bind predecessor and successor gate hashes and define exact authority: either review a final gate that explicitly supersedes packet HOLD for approved scope, or re-seal and re-review after changing its gate. Recheck canaries under the changed policy hash, unchanged prompt plan, actual reader/scorer IDs, input hashes and absent answer immediately before handoff; do not infer dispatch from a reserved identity or passing earlier host canary.
 
 ## Improvement: score reader answer within assigned case scope
 
@@ -1491,7 +1499,7 @@ Condition:
 - When scorer marks a blind reader pending for missing operation detail or isolation proof
 
 Action:
-- Do compare public task, current assigned guide, approved case rubric and owner variance before ruling. Credit honest routing when namespace records are outside assigned packet and domain QA owns full invocation. Bind separate same-policy host canaries as process evidence; retain unobserved outer-tool label. Preserve original score and record scoped corrections through independent QA review.
+- Do compare public task, current assigned guide, approved case rubric and owner variance before ruling. Rehash frozen answer and score, verify each process/citation, and check missing facts against exact bound public source before calling a guide defective. Credit honest routing when namespace records are outside assigned packet and domain QA owns full invocation. Bind separate same-policy host canaries as process evidence; retain unobserved outer-tool label. Preserve original score and record scoped corrections through independent QA review.
 
 ## Improvement: review conditional prerequisites across related guides
 
@@ -1547,4 +1555,36 @@ Condition:
 
 Action:
 - Do compare every oracle case and field against predecessor, verify source distinction and unchanged public bytes, then require a new manifest and host binding. A prior host PASS stays bound to its old manifest.
+
+## Improvement: review CLI requiredness at invocation
+
+Condition:
+- When a guide labels CLI flags optional but SDK parameters are required
+
+Action:
+- Do trace parser defaults, pre-SDK validation and argument synthesis per operation. Mark a flag required when invocation fails without it; keep SDK-required fields optional at CLI when the CLI supplies valid defaults. Verify each missing-input path without external calls.
+
+## Improvement: inspect assembled reader context before dispatch
+
+Condition:
+- When a reader host passes isolation canaries but retrieval uses byte caps or ranked excerpts
+
+Action:
+- Do construct each prompt from public packet and exact adapter without model call. Verify bound primary and every required heading fit with pinned tokenizer after output/template reserves; check integrated cases receive every needed guide. Bind plan to packet, adapter, model and host hashes. Treat structured parser and synthetic smoke PASS as format evidence only; require real case score for semantic acceptance. Keep host PASS separate from retrieval readiness; rebind packet and host after retrieval changes.
+
+## Improvement: check aggregate exit after per-case recovery
+
+Condition:
+- When reader continues after per-case model or parse failures and writes aggregate diagnostics
+
+Action:
+- Do verify top-level CLI returns nonzero for any failed case while retaining all diagnostic rows. Test actual `main` exit and artifact state; per-case error counts alone do not fail a process.
+
+## Improvement: test shared parser changes against sibling packets
+
+Condition:
+- When a reader adapter adds a new packet profile while retaining existing profiles
+
+Action:
+- Do diff existing-profile validation and run focused controls with exact current sibling public packet bytes. Synthetic profile continuity alone can miss optional fields used by deployed packets; hold adapter promotion and reseal host after correction.
 

@@ -1,0 +1,5 @@
+Subject: Frozen 49b790b widget packet and Gemma host preflight
+Created: 2026-12-12T01:19:11
+Updated: 2026-12-12T01:19:11
+---
+Packet .ept/tmp/bug107_widget_49b790b_packet_v2 manifest d51e688a9e867e85f845520913052844f25747f663d9b1558c001bea1417dcb5. Two-case task and QA-private scoring oracle change only candidate pointers. All three pinned widget guide/contract/example files and 4,375 assigned files unchanged from v1; BUG116 widget integration is the sole assignment change. Git public skill tree matches c8f995e. Gemma process preflight rehashed 4,376 assigned and 23 pinned runtime/model/adapter files. Fifteen process and interface controls recorded, including synthetic positive/missing-version/undeclared-event checks, private and sibling denial, network and child denial, and output write. Actual shared adapter load_cases rejected widget cases id/prompt shape at case_id. Shared generic output schema also differs from the public widget decision/manifest/limits/local_evidence contract. A compatible independently reviewed adapter is required before dispatch. Private oracle unmounted. No inference, reader answer, URL disposition or gate credit.

@@ -1210,4 +1210,8 @@ BUG-SUB-114,bug_subtask,REST089 V19 iterator probe hashes unconsumed ResourceIte
 BUG-SUB-115,bug_subtask,REST089 V19 reader mode exposes QA oracle in shared interpreter,In Progress,High,python-developer,qa-engineer,DEV-STORY-089,,DEV-STORY-089/BUG-SUB-115,2026-12-11,2026-12-11
 BUG-054,bug,Exact scanner PR fails on duplicate pal-found-cli distribution,Closed,High,devops-engineer,devops-engineer,,,BUG-054,2026-12-11,2026-12-12
 QUESTION-249,question,Approve named non-A01 host-scoped reader acceptance,Closed,High,project-owner,architect,FEATURE-015,project-owner,FEATURE-015/QUESTION-249,2026-12-11,2026-12-11
-BUG-SUB-116,bug_subtask,Widget integration guide narrows supported runtime API inventory,Open,High,python-developer,architect,DEV-STORY-066,,DEV-STORY-066/BUG-SUB-116,2026-12-12,2026-12-12
+BUG-SUB-116,bug_subtask,Widget integration guide narrows supported runtime API inventory,Closed,High,python-developer,architect,DEV-STORY-066,,DEV-STORY-066/BUG-SUB-116,2026-12-12,2026-12-12
+BUG-SUB-117,bug_subtask,Ontology upload records mislabel required file and filename inputs,Closed,High,python-developer,architect,DEV-STORY-061,,DEV-STORY-061/BUG-SUB-117,2026-12-12,2026-12-12
+BUG-SUB-118,bug_subtask,Purpose supplement reader omits required decisions in 12 of 14 cases,In Progress,High,python-developer,qa-engineer,DEV-STORY-069,,DEV-STORY-069/BUG-SUB-118,2026-12-12,2026-12-12
+BUG-SUB-119,bug_subtask,Branching reader omits case decisions and asserts unsafe policy,In Progress,High,python-developer,qa-engineer,DEV-STORY-067,,DEV-STORY-067/BUG-SUB-119,2026-12-12,2026-12-12
+BUG-SUB-120,bug_subtask,Widget reader emits invalid nested manifest and omits Beta limits,In Progress,High,python-developer,qa-engineer,DEV-STORY-091,,DEV-STORY-091/BUG-SUB-120,2026-12-12,2026-12-12

@@ -1,0 +1,5 @@
+Subject: Developer resolution and regression evidence
+Created: 2026-12-12T00:55:01
+Updated: 2026-12-12T00:55:01
+---
+Root cause: operation records treated parser-optional flags as optional at invocation, but the binary upload guards require a body file and both attachment methods also require a filename. Guide commit a058db5 states the required flags. Audit commit 49b790b rebinds both current page digests and both tree hashes, keeps earlier review evidence, and preserves all URL rows. The pinned CLI parsed every documented operation example. Stubbed calls checked three missing-body cases, two missing-filename cases, attachment defaults and ignored media headers. The documented examples test passed in 0.84 seconds and six inventory tests passed in 1.38 seconds. Reported time 0.0006 hours measures those passing test runs only. TL source review 005349 and QA guide/audit reviews 005243/005438 confirm the exact correction. Registered links LINK-02580 through LINK-02582 are RelatesTo and no Blocks links remain. Whole-page audit promotion and formal reader acceptance remain pending.

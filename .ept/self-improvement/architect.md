@@ -58,7 +58,7 @@ Condition:
 - When a reader host loads QA expected methods, wire hashes or response sequence before invoking submitted code
 
 Action:
-- Do inspect process and frame visibility, not only file permissions. A submitted Python module can inspect caller locals and globals in the same interpreter. Keep QA expected trace, response queue and scorer in a separate coordinator; launch a fresh public-only worker with bounded request/response IPC. Coordinator must recompute request digests from received bytes before releasing one selected response, and must not trust worker-supplied result, closure or protocol messages that submission can forge through stdout or host globals. Test adversarial stack/global reads, private files, forged first request/result, trailing messages, malformed/oversized frames, surplus calls, timeout and import-time egress before blind dispatch. Keep QA-only probe PASS separate from reader credit, and label Python-audit containment as host-scoped.
+- Do inspect process and frame visibility, not only file permissions. Keep QA oracle in a separate coordinator and recompute request digests from received bytes. Treat EOF, exit, validated frame count and response writes as coordinator observations; worker result and closure remain self-report while submission shares its protocol process. For trusted result/closure, use a reviewed declarative plan executed by a separate trusted SDK runner and private fixture service, or seek owner-approved narrower claim. Keep QA-only probe PASS separate from reader credit, and label Python-audit containment as host-scoped.
 
 ## Improvement: reconcile closure units and continuation pages
 
@@ -809,10 +809,10 @@ Action:
 ## Improvement: keep historical review hashes on original candidate
 
 Condition:
-- When QA rebinds source fixture to new guide candidate
+- When QA carries historical source, guide, or reader evidence to new candidate
 
 Action:
-- Do compare historical source_review candidate commit and page hash as pair. Update current candidate, claim and audit hashes separately; don't relabel old review with new page bytes. Check summary prose alongside atomic claim corrections.
+- Do compare old/new per-operation register rows and cited Git asset hashes, rehash retained logs, and keep historical review commit paired with its bytes. Record changed rows for fresh QA; don't relabel old review with new bytes or promote from provenance continuity alone.
 
 ## Improvement: review CI diagnostic output as public data
 
@@ -829,3 +829,69 @@ Condition:
 
 Action:
 - Do compare every source category against list. Flag omitted supported categories as semantic defect; bind exact guide/source bytes. Keep scoped defect closure separate from whole-page verdict.
+
+## Improvement: reconcile input labels with invocation checks
+
+Condition:
+- When operation guide calls a CLI flag optional but its preconditions or dispatch requires it
+
+Action:
+- Do compare input table, shared input guide, SDK signature and CLI validation. Mark effective requiredness in each operation record; don't accept parser optionality as usable call optionality.
+
+## Improvement: keep adapter smoke separate from reader dispatch
+
+Condition:
+- When offline model adapter manifest shows synthetic cited answer and one denied socket
+
+Action:
+- Do verify manifest, model, backend and artifact hashes; check each named packet's freeze, private split, same-policy positive and required negatives, distinct roles and source gates before dispatch. Keep missing outer activity residual explicit.
+
+## Improvement: check blocker transition side effects
+
+Condition:
+- When owner has answered a QUESTION but it remains the only Blocks link on a blocked story
+
+Action:
+- Do inspect parent links and downstream DoD before recommending question closure. Preserve an explicit successor blocker when residual evidence still requires the parent to stay Blocked.
+
+## Improvement: inspect local model role and memory before reader swap
+
+Condition:
+- When reader retry proposes a larger locally cached GGUF
+
+Action:
+- Do inventory complete model files and distinguish speculative drafter from base model. Compare GGUF size with host memory limit and runtime architecture; requalify host and packet controls after any model, tokenizer, schema or prompt change.
+
+## Improvement: keep large Windows evidence worktrees sparse
+
+Condition:
+- When preparing narrow evidence commit from large skills tree on Windows
+
+Action:
+- Do create short `.ept/tmp` worktree with `--no-checkout`, set sparse path, then run `git -c core.longpaths=true reset --hard HEAD` inside isolated worktree before cherry-pick. Verify parent, two-file diff, hashes and clean status; avoid full checkout with long paths.
+
+## Improvement: keep case-specific validators private
+
+Condition:
+- When a reader packet adds a public schema for an independently selected SDK method
+
+Action:
+- Do inspect schema constants, input fields and examples for answer disclosure. Give reader generic shape only; keep case-specific method validator with QA. Verify actual authored code bytes and observed behavior separately from plan shape before claiming code criterion.
+
+## Improvement: review launcher command semantics beyond hashes
+
+Condition:
+- When a held host launcher has a valid staged manifest and hash receipt design
+
+Action:
+- Do inspect raw shell lines and argument boundaries for malformed tokens before authorizing even benign checks. Hash equality binds broken bytes too; require corrected launcher hash and fresh review after any shell fix.
+
+
+## Improvement: requalify controls under outer supervisor changes
+
+Condition:
+- When a fixture caller adds PID namespace, timeout or cleanup around a reviewed host
+
+Action:
+- Do run ordinary controls under same outer supervisor and bind command, exit, descendant cleanup and pipe-unblocking evidence. Don't transfer inner host PASS or accept a receipt boolean as proof.
+

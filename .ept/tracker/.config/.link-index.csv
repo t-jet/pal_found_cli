@@ -1974,3 +1974,15 @@ LINK-02576,WORK-015,QUESTION-249,RelatesTo,Relates To,Relates To,2026-12-11T19:5
 LINK-02577,WORK-017,QUESTION-249,RelatesTo,Relates To,Relates To,2026-12-11T19:59:57.947123,architect,Approved six-packet QA procedure
 LINK-02578,BUG-SUB-116,BUG-SUB-106,RelatesTo,Relates To,Relates To,2026-12-12T00:25:26.414422,architect,Current candidate whole-page T24 semantics is separate from full-tree URL inventory.
 LINK-02579,BUG-SUB-116,QUESTION-202,RelatesTo,Relates To,Relates To,2026-12-12T00:25:28.689367,architect,Independent T24 source semantics affects formal case-design review.
+LINK-02580,BUG-SUB-117,FEATURE-012,RelatesTo,Relates To,Relates To,2026-12-12T00:47:45.699754,architect,Remediation of completed offline operation-contract acceptance.
+LINK-02581,BUG-SUB-117,BUG-023,RelatesTo,Relates To,Relates To,2026-12-12T00:47:47.215203,architect,"Earlier missing-required-input defect fixed CLI, but binary-upload guide labels remain stale."
+LINK-02582,BUG-SUB-117,TESTEXEC-061,RelatesTo,Relates To,Relates To,2026-12-12T00:47:48.501969,architect,Discovered in current DEV-STORY-061 192-page audit source review.
+LINK-02583,DEV-STORY-069,BUG-SUB-118,Contains,Contains,Contained In,2026-12-12T01:54:35.678536,qa-engineer,
+LINK-02584,BUG-SUB-118,TESTEXEC-063,RelatesTo,Relates To,Relates To,2026-12-12T01:54:40.592489,qa-engineer,
+LINK-02585,BUG-SUB-118,TESTEXEC-063,Blocks,Blocks,Is Blocked By,2026-12-12T01:54:44.932321,qa-engineer,
+LINK-02586,BUG-SUB-119,TESTEXEC-072,RelatesTo,Relates To,Relates To,2026-12-12T13:12:29.354358,qa-engineer,
+LINK-02587,BUG-SUB-119,TESTEXEC-072,Blocks,Blocks,Is Blocked By,2026-12-12T13:12:34.471053,qa-engineer,
+LINK-02588,DEV-STORY-067,BUG-SUB-119,Contains,Contains,Contained In,2026-12-12T13:12:39.433663,qa-engineer,
+LINK-02589,DEV-STORY-091,BUG-SUB-120,Contains,Contains,Contained In,2026-12-12T13:27:41.167925,qa-engineer,
+LINK-02590,BUG-SUB-120,BUG-SUB-107,Blocks,Blocks,Is Blocked By,2026-12-12T13:27:45.419516,qa-engineer,
+LINK-02591,BUG-SUB-120,TESTEXEC-084,RelatesTo,Relates To,Relates To,2026-12-12T13:27:50.895934,qa-engineer,

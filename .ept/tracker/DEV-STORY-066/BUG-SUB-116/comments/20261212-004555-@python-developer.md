@@ -1,0 +1,5 @@
+Subject: Developer resolution and regression evidence
+Created: 2026-12-12T00:45:55
+Updated: 2026-12-12T00:45:55
+---
+Root cause: the guide used exhaustive wording for an incomplete list of supported widget calls. Guide commit a2cf148 adds the documented Admin group, marking, CBAC and map tile calls and points to the applicable OSDK access conditions for Ontologies, Functions and Upload Media. Audit commit 16f884e rebinds the guide hash, line count, two URLs and both tree hashes. Eight focused guide/development tests and six focused URL/page inventory tests passed in the repository virtual environment. Independent evidence: Tech Lead 002909, Architect 004301, QA 004428 and 004514. Registered RelatesTo links LINK-02578 and LINK-02579 remain. Time reported as measured test execution only: 57.79 seconds across the initial environment-diagnosis run and two passing runs, recorded as 0.016 hours. T24 whole-page audit promotion, formal reader acceptance and BUG-SUB-107 URL disposition remain pending.

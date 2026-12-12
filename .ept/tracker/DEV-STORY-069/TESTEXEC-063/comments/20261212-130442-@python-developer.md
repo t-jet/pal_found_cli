@@ -1,0 +1,5 @@
+Subject: Plan-only readiness for structured Purpose successor
+Created: 2026-12-12T13:04:42
+Updated: 2026-12-12T13:04:42
+---
+Structured Purpose adapter 79e79e64 adds five uniform public answer fields and validates citation paths/headings against the actual supplied context. Original exact packet 5326bcd3 and prior answer 223219bb remain intact. Generic synthetic qualification SHA 39ce46c57b996e03c4721bb1462bda3f84c77495d1c68ba0b119b550162bf39f includes six malformed controls, generic parser/prompt continuity and one synthetic Gemma run. Same-policy public plan .ept/tmp/purpose118_structured_host_v1/evidence/seal.json SHA 0edfa4d36b68c6d98c98c2c24eae8a69c4a05c7384be969ece9c639f4fab1991, preflight 54f34cb2, plan 6a0b648b. All 37 controls and 14/14 complete bound contracts fit, maximum 6656/6656 with reserves 1024 output and 512 template. A parallel executable open initially returned ETXTBSY during a read-only probe; a SHA-identical private executable inode preserved the existing denial requirement on rerun. Dispatch disabled, no real model generation or score. Independent QA/TL review requested.
