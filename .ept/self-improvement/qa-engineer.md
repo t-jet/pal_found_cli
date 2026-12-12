@@ -1954,3 +1954,19 @@ Condition:
 
 Action:
 - Do verify the plan's snapshot date and scope before editing. Record the current ticket's evidence in tracker comments when the plan already describes a completed release and the current ticket names no new document deliverable.
+
+## Improvement: retain bounded host streams on failure
+
+Condition:
+- When a supervised preflight or offline reader can time out, exit nonzero, or fail response parsing
+
+Action:
+- Do retain per-case bounded stdout/stderr bytes, SHA-256, exit/status, parse error and cleanup observations before scoring. Emit partial batch evidence with null answers for failed cases; check inner and outer deadlines before approving a retry.
+
+## Improvement: distinguish current URL text from audit history
+
+Condition:
+- When audit JSON retains URL occurrences after page bytes change
+
+Action:
+- Do count current URLs from exact Git page bytes and verify their lines. Label ledger occurrences historical until each URL and line matches the current page; don't report historical counts as current.

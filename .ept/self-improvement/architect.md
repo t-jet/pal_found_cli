@@ -893,5 +893,22 @@ Condition:
 - When a fixture caller adds PID namespace, timeout or cleanup around a reviewed host
 
 Action:
-- Do run ordinary controls under same outer supervisor and bind command, exit, descendant cleanup and pipe-unblocking evidence. Don't transfer inner host PASS or accept a receipt boolean as proof.
+- Do run ordinary controls under same outer supervisor and bind command, exit, descendant cleanup and pipe-unblocking evidence. On timeout, retain bounded partial stdout/stderr and phase markers before classifying root cause; absent partial streams leave startup latency versus control failure unresolved. Don't transfer inner host PASS or accept a receipt boolean as proof.
+
+## Improvement: inspect every host entry path
+
+Condition:
+- When a reviewed host script has outer preflight and inner execution modes
+
+Action:
+- Do verify input manifest is populated with exact path inventory and bound digest, and inner mode cannot skip outer input/device/resource checks. Require observed descendant cleanup before lane release; launcher exit alone insufficient.
+
+
+## Improvement: inspect cleanup failure order
+
+Condition:
+- When a guide says logout, revoke or cleanup stops background work
+
+Action:
+- Do trace SDK call order through exceptions. If revoke or close raises before state reset, qualify success-only behavior and state the residual before source PASS.
 

@@ -1588,3 +1588,11 @@ Condition:
 Action:
 - Do diff existing-profile validation and run focused controls with exact current sibling public packet bytes. Synthetic profile continuity alone can miss optional fields used by deployed packets; hold adapter promotion and reseal host after correction.
 
+## Improvement: review old ticket clauses beside new addenda
+
+Condition:
+- When owner changes QA method and active ticket bodies gain a new instruction addendum
+
+Action:
+- Do read full current ticket bodies and reconcile older mandatory clauses before approval. Revise any host, telemetry or knowledge rule that conflicts with new method; bind independent review to exact doc hash and CLI ticket readback.
+

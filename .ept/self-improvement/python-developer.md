@@ -878,3 +878,11 @@ Condition:
 Action:
 - Do inspect SDK pagination behavior, group auto-fetched HTTP pages under one iterator call, normalize bounded items and page tokens, then compare fresh-process hashes. Don't hash repr with process-specific identity as replay-stable evidence.
 
+## Improvement: Retire superseded reader-host defects without credit
+
+Condition:
+- When owner approves new reader method and old BUG-SUB covers failed reader-host attempt, with no confirmed distributed guide defect.
+
+Action:
+- Do preserve old packet, answer, score and failure; get QA concurrence and manager disposition; cancel obsolete remediation, remove only its Blocks link, retain RelatesTo, and state execution remains pending until fresh independently frozen packet is scored.
+

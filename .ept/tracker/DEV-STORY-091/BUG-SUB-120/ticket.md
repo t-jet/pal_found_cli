@@ -2,7 +2,7 @@
 id: BUG-SUB-120
 type: bug_subtask
 title: Widget reader emits invalid nested manifest and omits Beta limits
-status: In Progress
+status: Canceled
 created: 2026-12-12
 updated: 2026-12-12
 priority: High

@@ -2,7 +2,7 @@
 id: BUG-SUB-118
 type: bug_subtask
 title: Purpose supplement reader omits required decisions in 12 of 14 cases
-status: In Progress
+status: Canceled
 created: 2026-12-12
 updated: 2026-12-12
 priority: High

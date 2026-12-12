@@ -822,7 +822,7 @@ DEV-061,development,DEV-STORY-061: Author offline knowledge and examples,Closed,
 UNITTEST-061,unittest,DEV-STORY-061: Verify owned example and contract behavior,Closed,High,python-developer,tech-lead,DEV-STORY-061,,DEV-STORY-061/UNITTEST-061,2026-10-06,2026-11-23
 CODEREVIEW-062,codereview,DEV-STORY-061: Review source fidelity and local completeness,Closed,High,architect,tech-lead,DEV-STORY-061,,DEV-STORY-061/CODEREVIEW-062,2026-10-06,2026-11-23
 TESTCASE-061,testcase,DEV-STORY-061: Design independent offline topic cases,Closed,High,qa-engineer,tech-lead,DEV-STORY-061,,DEV-STORY-061/TESTCASE-061,2026-10-06,2026-11-24
-TESTEXEC-061,testexec,DEV-STORY-061: Execute independent offline topic acceptance,In Progress,High,qa-engineer,tech-lead,DEV-STORY-061,,DEV-STORY-061/TESTEXEC-061,2026-10-06,2026-12-11
+TESTEXEC-061,testexec,DEV-STORY-061: Execute independent offline topic acceptance,In Progress,High,qa-engineer,tech-lead,DEV-STORY-061,,DEV-STORY-061/TESTEXEC-061,2026-10-06,2026-12-12
 DESIGN-062,design,Plan independent complete REST acceptance,Closed,High,qa-engineer,qa-engineer,DEV-STORY-093,,DEV-STORY-093/DESIGN-062,2026-10-06,2026-10-06
 DESIGN-063,design,DEV-STORY-062: Groom technical scope and estimate,Closed,High,tech-lead,tech-lead,DEV-STORY-062,,DEV-STORY-062/DESIGN-063,2026-10-06,2026-10-06
 DEV-062,development,DEV-STORY-062: Author offline knowledge and examples,Closed,High,python-developer,tech-lead,DEV-STORY-062,,DEV-STORY-062/DEV-062,2026-10-06,2026-10-10
@@ -837,18 +837,18 @@ DEV-064,development,DEV-STORY-069 development full REST catalog and common patte
 UNITTEST-063,unittest,DEV-STORY-069 unittest full REST catalog and common patterns,Closed,High,python-developer,tech-lead,DEV-STORY-069,,DEV-STORY-069/UNITTEST-063,2026-10-06,2026-11-30
 CODEREVIEW-064,codereview,DEV-STORY-069 codereview full REST catalog and common patterns,Closed,High,architect,tech-lead,DEV-STORY-069,,DEV-STORY-069/CODEREVIEW-064,2026-10-06,2026-11-30
 TESTCASE-063,testcase,DEV-STORY-069 testcase full REST catalog and common patterns,Closed,High,qa-engineer,tech-lead,DEV-STORY-069,,DEV-STORY-069/TESTCASE-063,2026-10-06,2026-11-30
-TESTEXEC-063,testexec,DEV-STORY-069 testexec full REST catalog and common patterns,In Progress,High,qa-engineer,tech-lead,DEV-STORY-069,,DEV-STORY-069/TESTEXEC-063,2026-10-06,2026-12-01
+TESTEXEC-063,testexec,DEV-STORY-069 testexec full REST catalog and common patterns,In Progress,High,qa-engineer,tech-lead,DEV-STORY-069,,DEV-STORY-069/TESTEXEC-063,2026-10-06,2026-12-12
 DEV-065,development,Implement independent REST acceptance harness,In Progress,High,python-developer,qa-engineer,DEV-STORY-093,,DEV-STORY-093/DEV-065,2026-10-06,2026-11-30
 UNITTEST-064,unittest,Prove REST acceptance rejects incomplete or unsafe coverage,In Progress,High,python-developer,qa-engineer,DEV-STORY-093,,DEV-STORY-093/UNITTEST-064,2026-10-06,2026-12-04
 CODEREVIEW-065,codereview,Review independent REST acceptance and source fidelity,New,High,architect,qa-engineer,DEV-STORY-093,,DEV-STORY-093/CODEREVIEW-065,2026-10-06,2026-10-06
 TESTCASE-064,testcase,Prepare REST offline authoring cases and expected decisions,Open,High,qa-engineer,qa-engineer,DEV-STORY-093,,DEV-STORY-093/TESTCASE-064,2026-10-06,2026-10-06
-TESTEXEC-064,testexec,Execute independent complete REST offline acceptance,Open,High,qa-engineer,qa-engineer,DEV-STORY-093,,DEV-STORY-093/TESTEXEC-064,2026-10-06,2026-12-01
+TESTEXEC-064,testexec,Execute independent complete REST offline acceptance,Open,High,qa-engineer,qa-engineer,DEV-STORY-093,,DEV-STORY-093/TESTEXEC-064,2026-10-06,2026-12-12
 DESIGN-066,design,Plan topic integration QA and GitHub delivery,Closed,High,qa-engineer,qa-engineer,DEV-STORY-070,,DEV-STORY-070/DESIGN-066,2026-10-06,2026-10-06
 DEV-066,development,Implement topic navigation and standalone integration checks,In Progress,High,python-developer,qa-engineer,DEV-STORY-070,,DEV-STORY-070/DEV-066,2026-10-06,2026-12-04
 UNITTEST-065,unittest,Verify topic integration checks detect actual omissions,In Progress,High,python-developer,qa-engineer,DEV-STORY-070,,DEV-STORY-070/UNITTEST-065,2026-10-06,2026-12-04
 CODEREVIEW-066,codereview,Review topic integration harness and preservation,New,High,architect,qa-engineer,DEV-STORY-070,,DEV-STORY-070/CODEREVIEW-066,2026-10-06,2026-10-06
 TESTCASE-065,testcase,Prepare source-derived topic and twenty-skill acceptance cases,Blocked,High,qa-engineer,qa-engineer,DEV-STORY-070,,DEV-STORY-070/TESTCASE-065,2026-10-06,2026-11-29
-TESTEXEC-065,testexec,Execute integrated offline topic and skills acceptance,Open,High,qa-engineer,qa-engineer,DEV-STORY-070,,DEV-STORY-070/TESTEXEC-065,2026-10-06,2026-10-06
+TESTEXEC-065,testexec,Execute integrated offline topic and skills acceptance,Open,High,qa-engineer,qa-engineer,DEV-STORY-070,,DEV-STORY-070/TESTEXEC-065,2026-10-06,2026-12-12
 DEVOPS-047,devops,Publish accepted offline skills to existing GitHub repository,Blocked,High,devops-engineer,qa-engineer,DEV-STORY-070,,DEV-STORY-070/DEVOPS-047,2026-10-06,2026-12-04
 BUG-SUB-022,bug_subtask,Provide complete local Data Health configuration contracts,Closed,High,python-developer,tech-lead,DEV-STORY-048,,DEV-STORY-048/BUG-SUB-022,2026-10-06,2026-10-07
 DESIGN-067,design,DEV-STORY-064: Finalize technical grooming,Closed,High,tech-lead,tech-lead,DEV-STORY-064,,DEV-STORY-064/DESIGN-067,2026-10-06,2026-10-06
@@ -878,7 +878,7 @@ TESTEXEC-069,testexec,DEV-STORY-066: Execute independent offline application and
 UNITTEST-070,unittest,DEV-STORY-063: Verify SQL and Code Workspaces examples,Closed,High,python-developer,tech-lead,DEV-STORY-063,,DEV-STORY-063/UNITTEST-070,2026-10-06,2026-10-11
 CODEREVIEW-071,codereview,DEV-STORY-063: Review SQL and Code Workspaces source fidelity,Closed,High,architect,tech-lead,DEV-STORY-063,,DEV-STORY-063/CODEREVIEW-071,2026-10-06,2026-10-11
 TESTCASE-070,testcase,DEV-STORY-063: Define independent SQL and Code Workspaces cases,Closed,High,qa-engineer,tech-lead,DEV-STORY-063,,DEV-STORY-063/TESTCASE-070,2026-10-06,2026-11-30
-TESTEXEC-070,testexec,DEV-STORY-063: Execute offline SQL and Code Workspaces acceptance,Blocked,High,qa-engineer,tech-lead,DEV-STORY-063,,DEV-STORY-063/TESTEXEC-070,2026-10-06,2026-11-30
+TESTEXEC-070,testexec,DEV-STORY-063: Execute offline SQL and Code Workspaces acceptance,Blocked,High,qa-engineer,tech-lead,DEV-STORY-063,,DEV-STORY-063/TESTEXEC-070,2026-10-06,2026-12-12
 DESIGN-071,design,DEV-STORY-065: Finalize bounded grooming,Closed,High,tech-lead,tech-lead,DEV-STORY-065,,DEV-STORY-065/DESIGN-071,2026-10-06,2026-10-07
 DEV-071,development,DEV-STORY-065: Author offline Compute Modules,Closed,High,python-developer,tech-lead,DEV-STORY-065,,DEV-STORY-065/DEV-071,2026-10-06,2026-11-29
 UNITTEST-071,unittest,DEV-STORY-065: Verify Compute Modules examples,Closed,High,python-developer,tech-lead,DEV-STORY-065,,DEV-STORY-065/UNITTEST-071,2026-10-06,2026-11-29
@@ -890,7 +890,7 @@ DEV-072,development,DEV-STORY-067: Author offline Branching and security,Closed,
 UNITTEST-072,unittest,DEV-STORY-067: Verify Branching and security examples,Closed,High,python-developer,tech-lead,DEV-STORY-067,,DEV-STORY-067/UNITTEST-072,2026-10-07,2026-11-29
 CODEREVIEW-073,codereview,DEV-STORY-067: Review Branching and security source fidelity,Closed,High,architect,tech-lead,DEV-STORY-067,,DEV-STORY-067/CODEREVIEW-073,2026-10-07,2026-11-29
 TESTCASE-072,testcase,DEV-STORY-067: Define independent Branching and security cases,Closed,High,qa-engineer,tech-lead,DEV-STORY-067,,DEV-STORY-067/TESTCASE-072,2026-10-07,2026-11-30
-TESTEXEC-072,testexec,DEV-STORY-067: Execute offline Branching and security acceptance,In Progress,High,qa-engineer,tech-lead,DEV-STORY-067,,DEV-STORY-067/TESTEXEC-072,2026-10-07,2026-12-01
+TESTEXEC-072,testexec,DEV-STORY-067: Execute offline Branching and security acceptance,In Progress,High,qa-engineer,tech-lead,DEV-STORY-067,,DEV-STORY-067/TESTEXEC-072,2026-10-07,2026-12-12
 DESIGN-073,design,DEV-STORY-068: Finalize bounded grooming,Closed,High,tech-lead,tech-lead,DEV-STORY-068,,DEV-STORY-068/DESIGN-073,2026-10-07,2026-10-07
 DEV-073,development,DEV-STORY-068: Author offline Production operations,Closed,High,python-developer,tech-lead,DEV-STORY-068,,DEV-STORY-068/DEV-073,2026-10-07,2026-11-24
 UNITTEST-073,unittest,DEV-STORY-068: Verify Production operations examples,Closed,High,python-developer,tech-lead,DEV-STORY-068,,DEV-STORY-068/UNITTEST-073,2026-10-07,2026-11-24
@@ -957,7 +957,7 @@ DEV-083,development,DEV-STORY-089 development connectivity stream and SQL query 
 UNITTEST-083,unittest,DEV-STORY-089 unittest connectivity stream and SQL query lifecycle REST contracts,Closed,High,python-developer,tech-lead,DEV-STORY-089,,DEV-STORY-089/UNITTEST-083,2026-10-07,2026-11-17
 CODEREVIEW-084,codereview,DEV-STORY-089 codereview connectivity stream and SQL query lifecycle REST contracts,Closed,High,architect,tech-lead,DEV-STORY-089,,DEV-STORY-089/CODEREVIEW-084,2026-10-07,2026-11-17
 TESTCASE-083,testcase,DEV-STORY-089 testcase connectivity stream and SQL query lifecycle REST contracts,Closed,High,qa-engineer,tech-lead,DEV-STORY-089,,DEV-STORY-089/TESTCASE-083,2026-10-07,2026-11-23
-TESTEXEC-083,testexec,DEV-STORY-089 testexec connectivity stream and SQL query lifecycle REST contracts,In Progress,High,qa-engineer,tech-lead,DEV-STORY-089,,DEV-STORY-089/TESTEXEC-083,2026-10-07,2026-12-04
+TESTEXEC-083,testexec,DEV-STORY-089 testexec connectivity stream and SQL query lifecycle REST contracts,In Progress,High,qa-engineer,tech-lead,DEV-STORY-089,,DEV-STORY-089/TESTEXEC-083,2026-10-07,2026-12-12
 DESIGN-084,design,DEV-STORY-091 design Media Set and widget development release lifecycle REST contracts,Closed,High,tech-lead,tech-lead,DEV-STORY-091,,DEV-STORY-091/DESIGN-084,2026-10-07,2026-10-07
 DEV-084,development,DEV-STORY-091 development Media Set and widget development release lifecycle REST contracts,Closed,High,python-developer,tech-lead,DEV-STORY-091,,DEV-STORY-091/DEV-084,2026-10-07,2026-11-23
 UNITTEST-084,unittest,DEV-STORY-091 unittest Media Set and widget development release lifecycle REST contracts,Closed,High,python-developer,tech-lead,DEV-STORY-091,,DEV-STORY-091/UNITTEST-084,2026-10-07,2026-11-21
@@ -1212,6 +1212,10 @@ BUG-054,bug,Exact scanner PR fails on duplicate pal-found-cli distribution,Close
 QUESTION-249,question,Approve named non-A01 host-scoped reader acceptance,Closed,High,project-owner,architect,FEATURE-015,project-owner,FEATURE-015/QUESTION-249,2026-12-11,2026-12-11
 BUG-SUB-116,bug_subtask,Widget integration guide narrows supported runtime API inventory,Closed,High,python-developer,architect,DEV-STORY-066,,DEV-STORY-066/BUG-SUB-116,2026-12-12,2026-12-12
 BUG-SUB-117,bug_subtask,Ontology upload records mislabel required file and filename inputs,Closed,High,python-developer,architect,DEV-STORY-061,,DEV-STORY-061/BUG-SUB-117,2026-12-12,2026-12-12
-BUG-SUB-118,bug_subtask,Purpose supplement reader omits required decisions in 12 of 14 cases,In Progress,High,python-developer,qa-engineer,DEV-STORY-069,,DEV-STORY-069/BUG-SUB-118,2026-12-12,2026-12-12
+BUG-SUB-118,bug_subtask,Purpose supplement reader omits required decisions in 12 of 14 cases,Canceled,High,python-developer,qa-engineer,DEV-STORY-069,,DEV-STORY-069/BUG-SUB-118,2026-12-12,2026-12-12
 BUG-SUB-119,bug_subtask,Branching reader omits case decisions and asserts unsafe policy,In Progress,High,python-developer,qa-engineer,DEV-STORY-067,,DEV-STORY-067/BUG-SUB-119,2026-12-12,2026-12-12
-BUG-SUB-120,bug_subtask,Widget reader emits invalid nested manifest and omits Beta limits,In Progress,High,python-developer,qa-engineer,DEV-STORY-091,,DEV-STORY-091/BUG-SUB-120,2026-12-12,2026-12-12
+BUG-SUB-120,bug_subtask,Widget reader emits invalid nested manifest and omits Beta limits,Canceled,High,python-developer,qa-engineer,DEV-STORY-091,,DEV-STORY-091/BUG-SUB-120,2026-12-12,2026-12-12
+BUG-SUB-121,bug_subtask,Pipeline overview optional source link opens documentation 404,Closed,Low,python-developer,qa-engineer,DEV-STORY-062,,DEV-STORY-062/BUG-SUB-121,2026-12-12,2026-12-12
+WORK-018,workitem,Align BA offline reader acceptance with owner strategy,Closed,High,ba,ba,FEATURE-015,,FEATURE-015/WORK-018,2026-12-12,2026-12-12
+WORK-019,workitem,Revise independent offline reader QA procedure and active tickets,Closed,High,qa-engineer,qa-engineer,FEATURE-015,,FEATURE-015/WORK-019,2026-12-12,2026-12-12
+WORK-020,workitem,Align SA offline reader verification with owner strategy,Closed,High,architect,architect,FEATURE-015,,FEATURE-015/WORK-020,2026-12-12,2026-12-12
