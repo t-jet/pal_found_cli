@@ -1,5 +1,13 @@
 # Tech Lead — Improvement Memory
 
+## Improvement: distinguish wire serialization from decoded SDK types
+
+Condition:
+- When frozen reader checks typed SDK output against JSON fixtures with string-encoded numbers
+
+Action:
+- Do trace wire alias through model alias and serializer to Python type; compare decoded attribute to Python type. Check guide prose for wire-versus-model confusion and keep reader code failure, guide defect, environment block and QA diagnostic separate.
+
 ## Improvement: count rubric masks from rows
 
 Condition:
@@ -147,6 +155,7 @@ Action:
 - Do probe direct IP, UDP sends, child processes and runtime fetch paths as applicable; inspect what the gate actually patches. Describe it as a cooperative fixture guard unless an OS boundary also blocks egress. Do not infer complete network isolation from DNS denial or fixture success.
 - Do separate packet approval and author-only blind reader launch from executable fixture acceptance. A preflight guard probe proves only its own process; run reader-authored code under the same observed deny rule and fake transport before case PASS. For multi-branch packets, require a reviewed runner that binds exact IDs, per-branch budgets, same-process deny/positive controls and frozen trace hashes. Keep unexecuted observation fields null; reasoning may support decisions but not execution claims. Require separate observed controls for any child, browser or native path used.
 - Do verify the actual reader entrypoint runs under the probed namespace, UID and mounts, then hash its answer and inputs. Treat external agent web/search/browser/MCP and outer exec as separate capabilities; require an enforced, recorded orchestrator tool allowlist before dispatch. A chroot probe or prompt restriction cannot revoke agent tools outside the process.
+- When current reader procedure makes activity records optional, do separate semantic scoring from a staged packet's explicit host-enforcement claim. Pass packet byte integrity independently; hold dispatch under that packet until its claimed outer boundary is demonstrated, or require a reviewed packet revision that states the narrower boundary.
 
 ## Improvement: bound paged SDK calls by requests, not returned items
 
@@ -177,7 +186,7 @@ Condition:
 
 Action:
 
-- Do pass the whole `--subject` and `--text` as a PowerShell single-quoted '...' string and use literal `\n` escape sequences for newlines. Do NOT double-quote Markdown backticks: PowerShell strips them, and a remaining backslash before a hex hash can become a control character when the CLI decodes escapes. Read back every comment with `comment get`.
+- Do pass `--subject` and `--text` as PowerShell single-quoted strings, doubling embedded apostrophes, and keep `--author` outside both quoted arguments. Never use double-quoted Markdown backticks: PowerShell interprets them as escapes, which can swallow `--author` and stop comment creation. Read back every comment with `comment get` and check exact technical literals.
 - Do fix a broken comment in place with `comment update <ticket> <comment-id> --subject '...' --text '...\n...' --author <role>`, then verify the body with `comment get`.
 - Do NOT put apostrophes (e.g. "doesn't", "ticket's") inside a single-quoted '...' `--text`; the apostrophe closes the string, PowerShell drops to a `>>` continuation prompt, the command never completes and no comment is created. Rewrite with no apostrophes or double the apostrophe (''); never retry blind - first run `comment list` to confirm the comment was not created, then `kill_terminal` the stuck shell before re-posting.
 
@@ -965,7 +974,7 @@ Action:
 - Do check the official operation-level documentation for actual transaction effects and each decorator minimum. For frozen source batches, hash each snapshot, read the article body at its claimed URL, compare all six claims with exact current page headings, and label synthetic values, local policy and unobserved access separately from platform behavior. For APPEND recovery, separate file overwrite rules from logical-row deduplication and a failed job from previously completed jobs that may have written. Preserve prior verdicts; source binding alone does not grant reader or full case approval.
 - When QA adopts a reviewed source batch into expected JSON, compare exact predecessor and successor objects; allow only named topic source-review fields, preserve historical pending state, match every dimension URL/heading/hash to frozen manifest and candidate page bytes, then rerun focused cases.
 - When reviewing atomic claim fixtures, split assertions with separately falsifiable conditions or outcomes. Bind synthetic values and diagnostics to frozen prompts plus reproduced local probe evidence; bind package-export claims to exact package bytes. Don't assign official-page URLs to observations those pages cannot substantiate.
-- When reusing historical source or REST/model audit PASS, do map each current claim to prior reviewer, verdict scope, pinned source bytes/hash, version and identical current page/section hash. Retained official snapshots suffice only for unchanged reviewed claims; local anchor maps and formal case IDs alone do not promote whole-page meaning. Review changed model pages and composite/negative guide claims separately. If owner forbids byte retention, treat manifest plus transient two-person review as drift evidence only until BA/SA acceptance design and owner approval explicitly authorize its weaker replay contract.
+- When reusing historical source or REST/model audit PASS, do map each current claim to prior reviewer, verdict scope, pinned source bytes/hash, version and identical current page/section hash. Re-read named local heading for the full assertion even when official source supports it; a matching page hash can preserve a missing local prerequisite or recovery step. Retained official snapshots suffice only for unchanged reviewed claims; local anchor maps and formal case IDs alone do not promote whole-page meaning. Review changed model pages and composite/negative guide claims separately. If owner forbids byte retention, treat manifest plus transient two-person review as drift evidence only until BA/SA acceptance design and owner approval explicitly authorize its weaker replay contract.
 - When reviewing manifest-only source retrieval, do bind effective request headers including Accept-Encoding and cache conditions, response Vary and redirect chain, and a full-body response. A 304 or missing body cannot prove a matching byte hash. Before final candidate freeze, label two-person review preliminary and bind exact claim/page/candidate SHA; at final freeze, recheck unchanged claim/page and use fresh unconditional same-hash, same-version retrieval before scoped carry-forward. Changed source or local bytes need fresh two-person claim review; keep inaccessible source pending.
 
 
@@ -1394,7 +1403,9 @@ Condition:
 - When owner approves current host for blind-reader acceptance and process guard passes, but agent tool access remains unproven
 
 Action:
-- Do verify latest BA/SA/QA contract and owner variance approval before reader dispatch. Treat DNS/socket/HTTP fixture probes as process proof only; require trusted outer web/browser/MCP/exec activity records or approved residual-limit method. Hold formal reader if amendment approval pending.
+- Do verify exact current BA/SA/QA method before reader dispatch. Treat DNS/socket/HTTP fixture probes as process proof only. Under WORK-019 role-neutral method, score semantic task from frozen answer and independent review; optional outer activity absence neither fails task nor proves non-use. If formal verifier still demands outer-reader denial PASS, version schema and require reviewed contract before promoting evidence.
+- When reviewing versioned formal evidence schema, do require exact artifact path and SHA pairs for public packet, task, answer, score, technical logs, and any claimed host implementation, policy and per-case allowlist. Check score's six decisions and evidence against semantic dimensions, citations' local path shape, and rejection of obsolete schema fields. Reject reused case allowlists, temp-only host inputs and hidden oracle in published score. Rebind exact review after each schema revision.
+- When evidence artifact embeds candidate commit ID, do make candidate frozen pre-evidence ancestor and resolve artifact hashes at later evidence revision. Compare complete supplied skill Git tree and Git-bound inventory across both commits; refreeze reader packet after any changed skill byte.
 - When approved residual-limit method requires observed outer-tool use, do bind trusted per-session inventory and native records for every available shell/exec, web/search, browser, MCP/connector and other channel before packet freeze or reader dispatch. Require trusted unavailable-channel evidence, separate process canaries, and independent post-session inventory/record review; design approval alone never counts as reader PASS.
 - Do separate owner choice of amendment route from approval of exact replacement contract; cite both comments before describing decision status in QA matrix. Compare exact prompt prohibitions and disclosed/observed failure predicates across BA, SA and QA; shared residual labels alone do not prove matched acceptance.
 
@@ -1499,7 +1510,8 @@ Condition:
 - When scorer marks a blind reader pending for missing operation detail or isolation proof
 
 Action:
-- Do compare public task, current assigned guide, approved case rubric and owner variance before ruling. Rehash frozen answer and score, verify each process/citation, and check missing facts against exact bound public source before calling a guide defective. Credit honest routing when namespace records are outside assigned packet and domain QA owns full invocation. Bind separate same-policy host canaries as process evidence; retain unobserved outer-tool label. Preserve original score and record scoped corrections through independent QA review.
+- Do compare public task, current assigned guide, approved case rubric and owner variance before ruling. Rehash frozen answer and score; credit semantically equivalent decisions without requiring rubric wording. Check omitted prerequisites against the task and exact bound public source before failing reader or calling guide defective. Credit honest routing when namespace records are outside assigned packet and domain QA owns full invocation. Bind separate same-policy host canaries as process evidence; retain unobserved outer-tool label. Preserve original score and record scoped corrections through independent QA review.
+- When same skill snapshot serves several cases, do compare every answer-cited guide and example with frozen candidate Git blobs, then check those exact blobs at later rebind commit. Rerun safe fake-client and SDK fixtures with exit codes before concurring; keep scoped task PASS separate from formal operation and live permission credit.
 
 ## Improvement: review conditional prerequisites across related guides
 
@@ -1554,7 +1566,7 @@ Condition:
 - When QA corrects one private scorer rule after public packet freeze
 
 Action:
-- Do compare every oracle case and field against predecessor, verify source distinction and unchanged public bytes, then require a new manifest and host binding. A prior host PASS stays bound to its old manifest.
+- Do compare every oracle case and field against predecessor, verify every provenance pointer names review of exact candidate bytes, source distinction and unchanged public bytes, then require new oracle hash, manifest and host binding. A prior host PASS stays bound to its old manifest.
 
 ## Improvement: review CLI requiredness at invocation
 
@@ -1594,5 +1606,254 @@ Condition:
 - When owner changes QA method and active ticket bodies gain a new instruction addendum
 
 Action:
-- Do read full current ticket bodies and reconcile older mandatory clauses before approval. Revise any host, telemetry or knowledge rule that conflicts with new method; bind independent review to exact doc hash and CLI ticket readback.
+- Do read full current ticket bodies, QA deliverables and embedded fixture evidence contracts before approval. Reconcile old host, telemetry and knowledge clauses with new method; rehash candidate-bound topic and audit inventories separately. Bind independent review to exact doc and fixture hashes plus CLI ticket readback.
+
+## Improvement: scope retention to ticket DoD
+
+Condition:
+- When frozen reader answers and private scores live only in auto-clean `.ept/tmp`
+
+Action:
+- Do compare ticket DoD with durable tracker comments before adding archive gate. If later verbatim reproduction matters, recommend reviewed retention of synthetic task, answer, dimension result and hashes; keep private oracle out of reader distribution.
+
+## Improvement: bind isolated baseline verdict to candidate ancestry
+
+Condition:
+- When reviewing isolated skills candidate while shared checkout HEAD differs
+
+Action:
+- Do verify adopted candidate from owner or manager record, then compare exact relevant Git blobs against frozen packet. For multi-case packet preflight, rehash each public task, private rubric, contract, SDK source and manifest; recompute shared skill inventory and tree digest, and check output absence before a scoped PASS. Run inventory checks at bound revision. Shared checkout HEAD may be another branch; don't call its drift a candidate blocker or infer release readiness. If tracker verdict names wrong candidate, correct same comment in place and read back.
+
+## Improvement: treat WSL wrapper exit separately from Linux cleanup
+
+Condition:
+- When reviewing Windows supervisor that launches confined WSL worker and kills wsl.exe on timeout
+
+Action:
+- Do order worker timeout < outer Linux timeout < first-request wait < Windows deadline, with startup and cleanup margin. Require nonce-bound Linux jail cleanup and namespace-return receipts; Windows wrapper exit alone proves neither. Record bounded stderr/stdout, EOF, exit, phase timing and cleanup on failed runs; block next dispatch until uncertain cleanup checked. Before fresh approval after a historical hold, trace exact runtime preflight entrypoint and prove approved disposition can pass its hold check while old evidence stays immutable; otherwise hold approval and request a versioned recovery path. Rebind approvals and rerun same-policy controls after any launcher or supervisor byte change.
+
+## Improvement: compare adopted fixture lineage with latest reviewed source packet
+
+Condition:
+- When isolated integration candidate retains QA source fixtures while later reviewed correction commits exist
+
+Action:
+- Do hash and count atomic claims in adopted and latest QA fixtures, compare every changed record and guide page against exact candidate. Carry old review only for identical assertion, source/version and local blob; hold missing claim versions and changed pages for QA rebind.
+
+
+## Improvement: mutation-test evidence identity guards
+
+Condition:
+- When harness claims frozen QA rows or atomic claims are preserved by count and local links
+
+Action:
+- Do mutate one anchor to empty and replace one claim ID with duplicate-content new ID at same count. Require nonempty anchors and independent frozen identity binding; self-declared counts and same-file hashes prove only cardinality and page identity.
+
+## Improvement: review branch preview ordering as conditional
+
+Condition:
+- When atomic claim fixes preview before rebase for Developer Console Global Branching
+
+Action:
+- Do compare proposal checks with main-change rebase path. Require latest SDK resource set, regenerate and sync after rebase, then retest preview before merge; don't approve fixed preview-before-rebase order.
+
+
+## Improvement: probe both sides of distribution regex narrowing
+
+Condition:
+- When regex permits package installation prerequisites while banning skill distribution prose
+
+Action:
+- Do test allowed npm/pip dependency setup and terse skill install/copy imperatives with no article or named file. Existing positive and named-target negatives can miss direct distribution directions.
+
+## Improvement: score resource identifiers from declared types
+
+Condition:
+- When SDK response field name implies one resource kind but its declared alias covers more kinds
+
+Action:
+- Do inspect exact type definition and source docstring before scoring; test mixed kinds in local fake result and keep schema label separate from semantic resource scope.
+
+
+## Improvement: bind shared dependency per contract
+
+Condition:
+- When one shared guide changes under many archived operation contracts
+
+Action:
+- Do hash current shared guide and each contract, resolve each relative link, compare archive-normalized bodies, and rebind every changed contract citation dimension before conditional source carry. Keep formal reader and register verdict separate.
+
+## Improvement: separate reader misuse from guide discoverability
+
+Condition:
+- When independent readers repeat same error and local guide holds correct fact across linked sections
+
+Action:
+- Do compare public task, frozen answers, guide navigation, contract, and source. Keep scored FAIL if reader contradicts available fact; suggest smallest adjacent wording clarification only when retrieval burden appears real. Don't call guide defective or expose private rubric without demonstrated missing or conflicting guidance.
+
+
+## Improvement: score final restatement on own content
+
+Condition:
+- When reader sends substantive interim answer then pointer-only final and same-reader format followup
+
+Action:
+- Do hash and preserve all versions; score followup final alone against frozen task and rubric. Compare omitted operational steps, not only shared concepts. Treat conditional replay as precondition unless final directs authorized retest and durable target check.
+
+## Improvement: keep recorded outputs distinct from committed transactions
+
+Condition:
+- When offline planning task names a recorded build output but does not state commit status
+
+Action:
+- Do score any claimed committed output against exact task and local transaction guide. Require separate verification of durable output after later repair; a planned write response alone cannot satisfy that check.
+
+## Improvement: bind private rubric to public task
+
+Condition:
+- When private rubric requires a fact, citation or future prerequisite during reader predispatch or scoring
+
+Action:
+- Do compare each mandatory rubric statement with exact public task and local guide. Make unasked facts advisory or amend public task before dispatch; rehash packet. At scoring, don't fail omitted detail that task never requested; preserve frozen answer and prior score.
+
+## Improvement: gate historical and current asset deltas separately
+
+Condition:
+- When formal verifier compares frozen accepted cases with historical ledger while current ledger hashes follow changed candidate pages
+
+Action:
+- Do test an unrelated accepted page plus matching ledger hash change. Require source and QA reapproval for each changed behavior or example, including an example-only change. Bind each changed asset editor to reviewed edit revision and bytes; historical register author_agent cannot prove current authorship. Historical case integrity and current blob equality alone must not retain current PASS. Keep archived reports immutable.
+
+## Improvement: separate frozen evidence from current register
+
+Condition:
+- When current guide correction rebinds operation register while formal case reports remain frozen
+
+Action:
+- Do compare historical case hashes to immutable accepted ledger and current register hashes to current candidate Git blobs. Check changed row set and unchanged examples; don't weaken verifier or grant formal credit until both contracts pass independently.
+
+## Improvement: review claim corrections by exact ID delta
+
+Condition:
+- When QA revises a frozen atomic-claim fixture after scoped source findings
+
+Action:
+- Do compare parsed old/new claims by ID and field, check exact requested ID set, preserved pending verdicts and prompt hash, then rehash changed citations and anchors at the bound candidate. Keep scoped correction PASS separate from whole case approval.
+
+## Improvement: inspect accepted evidence schema variants
+
+Condition:
+- When reviewing one verifier rule across historical formal QA partitions
+
+Action:
+- Do inspect actual accepted report and case manifest field shapes for each partition before approving mandatory equality checks. Compare absent report asset fields through historical register and bound case; reject present conflicts. Test historical-versus-fresh author branch on a partition with bound manifest author but no top-level acceptance author.
+
+
+## Improvement: test absent events with live deadlines
+
+Condition:
+- When reviewing timeout tests for missing EOF or another absent queue event
+
+Action:
+- Do use a future bounded deadline and an empty observation queue after valid prior events; assert timeout and no success. An already expired deadline proves only deadline handling, even when EOF is queued.
+
+## Improvement: treat CRLF diff check as formatting signal
+
+Condition:
+- When scoped JSON pointer commit preserves CRLF and Git diff --check flags changed lines
+
+Action:
+- Do inspect git ls-files --eol and parsed field delta; report diff-check failure accurately. Don't equate CRLF warning with semantic drift or claim clean diff.
+- Do pair missing-event rejection with queued-event success through same observer and confirm state remains nonterminal before event arrives.
+
+## Improvement: separate fixture provenance enforcement from QA approval
+
+Condition:
+- When reader packet writer accepts prepared files through caller-supplied public manifest and digest
+
+Action:
+- Do test neutral-name private source, missing and mismatched manifest, exact path/hash, outside-root manifest, and preserved packet seal. Treat caller-supplied digest as inventory binding only; require separate QA public-content approval and final packet readback before dispatch.
+
+
+## Improvement: exercise full delta manifest before verifier approval
+
+Condition:
+- When formal verifier adds nested candidate-bound evidence schema across historical cases and current assets
+
+Action:
+- Do run unchanged historical baseline plus one complete positive delta manifest through top-level adapter, then mutate author route, sorted IDs, tree, receipt hash, role identity, source claim and fresh task commitment one at a time. Direct helper tests and missing-manifest tests alone do not prove integration.
+- Do use at least two changed IDs for an unsorted-row negative; one changed ID proves exact membership only. Distinguish synthetic receipt shape from actual QA approval, and check whether register and verifier commits share ancestry before claiming integrated acceptance.
+
+
+## Improvement: compare frozen reader tree to exact Git blobs
+
+Condition:
+- When fresh reader packet changes candidate while task sources retain old hashes
+
+Action:
+- Do check current parent gitlink and skill HEAD, compare every staged public path and blob against exact candidate Git tree, then compare task-specific guide, contract and example across old/current commits. Treat unrelated branch changes as new inventory binding, not automatic task-source drift.
+
+## Improvement: separate fixture assertion from recorded platform check
+
+Condition:
+- When an expected example combines a runnable local fixture with a supplied tenant UI/check record
+
+Action:
+- Do trace each result to exact executable or recorded field; label pure-helper outcomes synthetic and platform check outcomes supplied-record only. Compare structured output alias and branch against free-text fixture summaries before reader dispatch; clarify any ambiguous wording. Keep an unrun tenant write as a plan. Do not claim fixture ran a platform expectation.
+
+## Improvement: review private delta commitments without disclosure
+
+Condition:
+- When QA stages private case expectations with nonce commitments and a public preflight manifest
+
+Action:
+- Do hash exact manifest bytes, recompute SHA-256 from each raw nonce followed by exact expectation bytes, and check case, operation, accepted author, old assets, current Git blobs and SDK source. Keep private claim text out of tracker comments; report only scoped integrity and synthetic feasibility. Leave formal receipt pending until separate QA execution and approval.
+
+## Improvement: disambiguate incremental input and output modes
+
+Condition:
+- When a claim says APPEND in an incremental transform with snapshot inputs
+
+Action:
+- Do trace input transaction history and output write mode separately; an append-only input can feed a reconciled replacement output. Check example set_mode and official incremental conditions before approving claim wording. For commit claims, cite explicit REST Commit Transaction and transform job transactionality separately, then keep execution and source-byte attestation outside a scoped wording PASS.
+
+## Improvement: separate SDK trace from formal technical receipt
+
+Condition:
+- When QA records candidate-bound MockTransport request, response and error traces per operation
+
+Action:
+- Do rehash each trace, fixture and candidate Git blob, then compare actual request/decoded response and declared errors. Check executor, guide/source binding, observed network denial and Git-bound run artifacts against verifier schema. If plan still says unexecuted or receipt fields missing, grant scoped synthetic PASS only; keep formal rows pending.
+
+## Improvement: keep shared-page claim mapping operation-scoped
+
+Condition:
+- When semantic packet targets one operation but private delta fixture also records shared-page changes
+
+Action:
+- Do verify task rubric against operation-specific source and map shared-page change across affected IDs. If sibling private expectation bytes still carry one operation claim, require reviewed scorer filter or versioned expectations plus new commitments before score. Keep semantic dispatch and formal asset receipt verdicts separate.
+
+## Improvement: compare guide example inputs with public case fixture
+
+Condition:
+- When scoring a local guide worked example against a frozen public task
+
+Action:
+- Do compare dataset count, aliases, columns and adverse input before treating example output as case evidence. Adapt supported mechanism to supplied inputs; mark extra guide data optional. Keep local arithmetic, declared schema and committed tenant result separate.
+
+## Improvement: run evidence guards under Python optimization
+
+Condition:
+- When a Python harness uses assertions for provenance, wire, schema, denial or child result checks
+
+Action:
+- Do run malformed input through the exact guard under python -O and PYTHONOPTIMIZE=1; require explicit runtime exceptions before accepting fail-closed evidence. Child Python inherits optimization even when command adds -B.
+
+## Improvement: preserve relative fixtures in frozen reader replay
+
+Condition:
+- When frozen reader code resolves supplied fixture relative to its own file
+
+Action:
+- Do review frozen copy by hash, then run original exact-hash public path read-only under QA guard. Rehash afterward. Do not execute relocated copy when path changes fixture resolution.
 

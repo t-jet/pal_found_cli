@@ -347,6 +347,7 @@ Condition:
 - When editing long existing Markdown with CRLF or mixed line endings for an isolated commit
 
 Action:
+- Do create an isolated worktree from the exact intended parent commit before editing the deliverable; keep shared checkout untouched so concurrent ticket and document changes cannot enter the review candidate.
 - Do compare diff before staging; restore original ending per untouched line so one entry does not become whole-file churn; verify exact reviewed file SHA and committed blob IDs.
 - When copying an exact approved mixed-CRLF/LF blob onto a diverged current branch, do keep its reviewed bytes and verify with `git -c core.whitespace=cr-at-eol diff --check`; plain `git diff --check` can flag preserved CRLF as trailing whitespace. Do not normalize the file and invalidate its reviewed SHA.
 
@@ -391,4 +392,33 @@ Condition:
 
 Action:
 - Don't put backticks inside a double-quoted --text argument; PowerShell may consume a leading hex letter as escape. Do use plain full hashes and verify the created comment with CLI get before reviewers rely on it.
+
+## Improvement: separate content and evidence revisions
+
+Condition:
+- When a Git-bound acceptance manifest names a candidate commit while the manifest itself must be committed as evidence
+
+Action:
+- Do freeze a content commit before evidence publication and require it to be an ancestor of the evidence revision; don't make an artifact claim the commit that contains itself.
+- Do bind the full supplied skill tree and packet inventory across both revisions when reader results depend on that snapshot; changed bytes need a fresh packet and affected reader evidence.
+
+## Improvement: remediate closed design after new evidence gap
+
+Condition:
+- When a reviewed BA design WORK is Closed and later implementation exposes a narrow missing acceptance rule
+
+Action:
+- Do preserve the closed ticket and reviewed document hash; create a linked remediation WORK for the successor rule.
+- Do hold the docs successor and index until matched BA/SA, QA and Tech Lead exact-hash reviews; label old review hashes as historical, not approval of successor bytes.
+
+## Improvement: review private QA preflight without leaking answers
+
+Condition:
+- When QA stages private expectations and nonce commitments for changed candidate assets
+
+Action:
+- Do verify case ID, operation, historical meaning, candidate guide/example bytes and SHA-256(nonce || exact expectation bytes) per row; cite only opaque commitments in tracker comments.
+- Do verify each revised nonce is 32 bytes and fresh, original commitments and public packet hashes still match, and a shared-page change does not add another operation's decision criterion.
+- Do keep scoped preparation PASS separate from missing source, technical, reader, scorer and approval receipts; don't promote formal credit from a preflight.
+- When several operations share changed page, do compare frozen per-operation tasks and historical expectations against each private claim field; require scope override or revised commitments if shared-page sentence leaks create-only criterion into other scores.
 

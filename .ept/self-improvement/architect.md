@@ -1,5 +1,13 @@
 # Architect Improvement Memory
 
+## Improvement: verify staged reader root exists before dispatch
+
+Condition:
+- When predispatch packet binds archived skill bytes and allowlist read_roots
+
+Action:
+- Do verify archive file hashes against inventory and check allowlisted root materialized with those bytes before reader launch. Treat tar-only staging as packet-integrity PASS and dispatch HOLD; keep private fixture observations and formal receipts pending.
+
 ## Improvement: select formal operation rows by ID
 
 Condition:
@@ -67,6 +75,7 @@ Condition:
 
 Action:
 - Do compare qualified ID sets with matching symbol categories and exact operation consumers. Follow contract continuation links before model-only traversal; verify every linked target exists. Exclude shared core types consistently. For source carry-forward, bind each staged page hash, reviewed definition digest, pinned SDK source file hash, field rows and union alternatives. Keep source fidelity and reader semantic verdicts separate from set equality.
+- Do, when reviewing an offline reader page plan, check whether empty page and next token are independent conditions. If reader stops on empty while token remains, mark result incomplete and compare against supplied pagination and completion guidance before calling a guide gap. Keep Python REST pagination evidence separate from TypeScript OSDK runtime claims.
 
 ## Improvement: gate raw source snapshots on approved retention
 
@@ -91,6 +100,9 @@ Condition:
 
 Action:
 - Do compare each old contract path/hash with final candidate bytes; require one-to-one reviewed supplement and fresh case evidence for changed bytes. Keep old reports immutable and source review separate from reader acceptance.
+- Do verify reviewed content commit is ancestor of candidate even when parallel reviewed branch has identical bytes. Compare formal manifest nested objects against exact verifier equality; strip review-only draft metadata before publication.
+- Do name frozen content candidate as ancestor of evidence revision, never evidence commit containing its own hash. Git-bind nested packet, task, answer, score and claimed host input paths with SHA-256. If reader received full skill tree, require exact tree and inventory continuity candidate-to-evidence; don't infer per-case materiality from unlisted pages.
+- Do compare frozen case asset hashes with immutable acceptance-era ledger, then current register pointers with candidate Git bytes. Compute exact changed accepted behavior/example IDs; require Git-bound, candidate-specific source, technical, reader and independent approval for every delta. Bind actual editor of each changed asset from reviewed Git/ticket evidence, not unchanged register author; require a source claim for each changed kind, including example-only. Test unapproved non-Build blob plus matching current pointer rejects. Keep historical PASS frozen; don't infer current acceptance from pointer equality.
 
 ## Improvement: verify reader projection before leak verdict
 
@@ -98,7 +110,7 @@ Condition:
 - When private QA fixture stores expected results and runner projects reader input
 
 Action:
-- Do execute projector on every exact QA case and stage actual edge cases; check source, packet, and runner hashes. Inspect packet bytes and file-access boundary, and distinguish safe rejection from successful reader coverage before calling private fields a leak. Bind caller-selected source to canonical candidate before formal acceptance; basename and copy hashes alone do not prove source identity. Run pytest with an existing `.ept/tmp` basetemp path, including when tests use `tmp_path`.
+- Do execute projector on every exact QA case and stage actual edge cases; check source, packet, and runner hashes. Inspect packet bytes and file-access boundary, and distinguish safe rejection from successful reader coverage before calling private fields a leak. Test neutral-name, non-JSON prepared files carrying synthetic private content; bind each caller-selected source to approved public path/hash, since basename filters and copy hashes do not prove publicity. Run pytest with an existing `.ept/tmp` basetemp path, including when tests use `tmp_path`.
 
 ## Improvement: use own tracker author on delegated review
 
@@ -106,7 +118,7 @@ Condition:
 - When posting independent review to shared ticket from another role's delegation
 
 Action:
-- Do set CLI `--author` to own reviewer role; don't inherit parent agent's role.
+- Do set CLI `--author` to own reviewer role; don't inherit parent agent's role. If misattributed, add own-role correction because CLI cannot change comment author. Bind review to selected candidate commit; don't treat unrelated shared-checkout movement as selected-candidate drift.
 
 ## Improvement: preflight mandatory closure fields before unlinking
 
@@ -114,7 +126,7 @@ Condition:
 - When a resolved question requires a resolution field and parent unblock before closure
 
 Action:
-- Do compare Resolved instructions with current `type-info` fields and Closed DoD. If `resolution` field absent, don't attempt unsupported update. Verify answer comment, remove Blocks link, then read parent status and links. Link removal may leave parent Blocked; hand restoration to parent status owner and hold QUESTION Resolved until parent returns prior status. Close only when executable DoD criteria pass.
+- Do compare Resolved instructions with current `type-info` fields and Closed DoD. If `resolution` field absent, don't attempt unsupported update. Verify answer comment, remove only the narrow Blocks link, then read parent status and all links. Link removal may leave parent Blocked; hand restoration to parent status owner unless explicitly delegated to restore its recorded prior status. Verify restored status and unrelated blockers before closing QUESTION.
 
 ## Improvement: process partial owner approval without inventing reviewer authorization
 
@@ -133,6 +145,7 @@ Condition:
 Action:
 - Do compare each claimed correction and the complete numbered lifecycle against current source; flag premature post-merge steps and assumed release paths. Hash exact candidate files, distinguish current observations from historical version evidence, and retain separate QA and provenance gates.
 - Do inspect related checks and recovery sections for inherited universal claims; localized fixes and string-order tests can leave contradictory guidance elsewhere. Compare prior working-tree hashes only as Git objects if actually available; otherwise cite the recorded review and report the failed object lookup.
+- Do compare rejection outcome across each configured review policy. A group approval can supersede one group member rejection when no-rejections is absent, while an explicit no-rejections rule blocks merge. If QA asks this counterfactual, verify local guide teaches it and private rubric does not demand unprompted individual requirements.
 
 ## Improvement: preserve user-required parent state when question resolution auto-restores
 
@@ -162,6 +175,7 @@ Action:
 - Do, after owner approves current-host tests because no VM exists, drop VM resource requirement but keep observed fixture DNS/socket/HTTP rejection and equivalent controls for every child/browser path used. State cooperative guard and shared-file limits; bind packet, reader identity, frozen outputs and independent scoring. Remove answered question Blocks links, then verify each target restores prior status before closing.
 - Do test model-tool containment separately from a process jail: WSL mount/network canaries cannot revoke agent web/search/browser/MCP/outer exec. Require an orchestrator-enforced per-reader allowlist, exact jailed entrypoint, negative forbidden-tool and positive host-call canaries; if absent, route one owner decision for restricted service or approved contract revision and keep formal reader PASS blocked.
 - Do, after owner approves an exact host-scoped exception, read its BA/SA/QA wording before imposing an in-jail agent launcher. If amendment accepts unobserved outer tools, treat host canaries as pre-dispatch process evidence, launch a fresh blind reader under the stated packet and conduct controls, and label outer activity unobserved. Never present canary PASS as reader execution or local-only proof; require separate scoring and independent review before gate credit.
+- Do compare formal verifier field names and required values with current BA/SA/QA reader method. If legacy reader-observation fields require file/network denial but reader runs outside the process host, hold formal credit and route a versioned schema review or a genuinely host-contained reader. Never copy host-scoped canary PASS into reader-wide fields.
 
 ## Improvement History
 
@@ -293,8 +307,7 @@ Condition:
 
 Action:
 
-- Do use the `comment create` subcommand (not `comment <ticket_id>`); required flags are `--subject` and `--text` (the CLI decodes literal two-character `\n` sequences into newlines, so pass `\n` not actual line breaks inside `--text`). Don't use `--text-file` for comments — it is NOT a documented option and `ticket-helper` will abort at validation. For long Markdown comment bodies on Windows PowerShell: (1) replace backticks with plain text or single-quotes because PowerShell treats backtick as its escape char inside double quotes; (2) pass the whole body as a single `--text` value with `\n` escapes; (3) single-quoted inner text (e.g. quoted ticket titles) needs no escaping inside the double-quoted `--text` value — confirmed on DEV-STORY-013 comments 20260809-193823/195044/195048/195052. If the body is truly large, split it or put the artifact in the ticket body via `update --description-file` (which IS documented and reads a file) and post a short pointer comment. `update --description-file` replaces the ticket body; it does not append, so reserve it for body updates not for audit-trail comments.
-- Do read back any comment containing hashes or ticket IDs with `comment get` before others cite it. PowerShell double-quoted backticks can turn hash prefixes such as `ba` or `ef` into escaped control text; use single-quoted `--text` with plain hashes when possible, and correct corrupted comments before handoff.
+- Do use documented `comment create` with `--subject`, `--text`, and `--author`; never invent `--text-file`. In Windows PowerShell, put multiline Markdown in a single-quoted here-string variable and pass that variable to `--text`. Don't put Markdown backticks or literal `\n` escapes inside a double-quoted body: PowerShell can turn `\r`, `\a`, `\e`, and backtick-prefixed hashes into control characters before the CLI receives them. Use `comment get` to read back hash-bearing comments; correct corruption with documented `comment update` before handoff. Keep long audit evidence in comments; `update --description-file` replaces the ticket body and is not an append path.
 
 ## Improvement: groom a DEV-STORY end-to-end in one handoff
 
@@ -757,6 +770,7 @@ Condition:
 Action:
 - Do label new BA/SA/QA text provisional, preserve current approved method, bind exact residual and candidate hashes, then seek independent review and a separate owner approval before reader dispatch or gate credit. Compare prompt prohibitions and failure predicates across BA, SA and QA, including reader admissions when telemetry is absent. Don't treat route choice or process preflight as acceptance.
 - Do scope any later extension of a single-packet variance by named reader packet and case-specific semantic, fixture and negative controls. Preserve closed results and the prior method for every unapproved packet; don't carry one packet's host-scoped PASS into another case or aggregate gate.
+- Do, when an explicit AC demands a test the owner now forbids, keep AC unmet. Map fixed defensive controls and benign observations to a scoped replacement with residual arbitrary-code risk, obtain QA exact-wording review, then seek separate owner approval before changing AC or closing. Don't relabel safe canaries as the prohibited test.
 
 ## Improvement: read back isolated commit before reviewer handoff
 
@@ -789,6 +803,7 @@ Condition:
 
 Action:
 - Do rehash and name every false-state ancestor, bind reviewed supersession order, exact public prompt and reviewer refs, and live distinct reader/scorer IDs. Recheck ticket blockers, all input hashes and absent answer immediately before handoff. Inspect runner entrypoint: it must execute the fresh reader under the exact reviewed policy, not only host canaries. Don't infer dispatch from passed canary metadata, another packet's handoff or completed agent reservation.
+- Do, for a retry or formal packet reusing a shared skill snapshot, require staged public root, allowed output path and named fresh reader before isolation PASS. Verify every allowlist read root and task path exists or has a reviewed, hash-bound trusted extraction; a matching tar alone does not make an absent extracted root readable. Verify manifest path/SHA rows, candidate Git blobs, public-only inventory, private and prior-attempt separation, absent output, and fresh identity at launch. For formal denial claims, bind actual same-policy positive reads and negative file/network/process observations before PASS. Keep packet PASS separate from reader or case credit.
 
 ## Improvement: review access prerequisites by mode
 
@@ -804,7 +819,7 @@ Condition:
 - When QA narrows a source-derived atomic claim after independent review
 
 Action:
-- Do reread its parent dimension expected assertion for the same condition. Keep both PENDING until broad summary no longer overstates the source, even if focused guard tests pass.
+- Do reread its parent dimension expected assertion for the same condition. Check synthetic/recorded facts against the public prompt and separate planned checks from observed tenant results. Keep both PENDING until broad summary no longer overstates source or outcome, even if focused guard tests pass.
 
 ## Improvement: keep historical review hashes on original candidate
 
@@ -812,7 +827,7 @@ Condition:
 - When QA carries historical source, guide, or reader evidence to new candidate
 
 Action:
-- Do compare old/new per-operation register rows and cited Git asset hashes, rehash retained logs, and keep historical review commit paired with its bytes. Record changed rows for fresh QA; don't relabel old review with new bytes or promote from provenance continuity alone.
+- Do compare old/new per-operation register rows, cited Git asset hashes and shared transitive dependencies; rehash retained logs and keep historical review commit paired with its bytes. If one shared guide changes, classify its fact against every linked operation and record bounded source carry per ID. Record changed rows for fresh QA; don't relabel old review with new bytes or promote from provenance continuity alone.
 
 ## Improvement: review CI diagnostic output as public data
 
@@ -893,7 +908,7 @@ Condition:
 - When a fixture caller adds PID namespace, timeout or cleanup around a reviewed host
 
 Action:
-- Do run ordinary controls under same outer supervisor and bind command, exit, descendant cleanup and pipe-unblocking evidence. On timeout, retain bounded partial stdout/stderr and phase markers before classifying root cause; absent partial streams leave startup latency versus control failure unresolved. Don't transfer inner host PASS or accept a receipt boolean as proof.
+- Do run ordinary controls under same outer supervisor and bind command, exit, descendant cleanup and pipe-unblocking evidence. Check supervisor, outer Linux and inner worker deadline order with startup and cleanup margin. On timeout, retain bounded partial stdout/stderr and nonce-bound phase markers before classifying root cause; a namespace entry marker alone cannot locate a pre-request stall. Treat a later no-process snapshot as limited evidence, not a cleanup receipt. If scoped current-state scans show no remnant, allow QA to consider operational hold clearance for a separately approved fresh preflight while retaining immutable failure and hold evidence and historical cleanup UNPROVED. Don't transfer inner host PASS or accept a receipt boolean as proof.
 
 ## Improvement: inspect every host entry path
 
@@ -911,4 +926,70 @@ Condition:
 
 Action:
 - Do trace SDK call order through exceptions. If revoke or close raises before state reset, qualify success-only behavior and state the residual before source PASS.
+
+
+## Improvement: resolve candidate in its isolated worktree
+
+Condition:
+- When packet cites commits absent from shared root checkout
+
+Action:
+- Do locate candidate worktree and run Git blob/diff checks there before declaring continuity blocked. Compare cited source and candidate blobs with staged manifest and actual bytes.
+
+## Improvement: bind benign preflight receipt without broad isolation credit
+
+Condition:
+- When QA reports same-policy confinement control PASS from a captured receipt
+
+Action:
+- Do independently hash approval, candidate inventory, runtime manifest, task, command and receipt; decode stdout/stderr and inspect each control's actual denial, row digest, EOF, exit and cleanup. Keep reader execution, adversarial isolation and formal acceptance as separate gates.
+- Do, for a later approved benign worker result, compare frozen private fixture and scorer against observed request/response frames and output; recompute frame/body hashes. Match approval command digest to fixed argv and result digest to argv plus captured nonce. Verify approved file inventory, EOF, stderr, nonce cleanup and unchanged historical hold before scoped PASS.
+
+## Improvement: quote tracker Markdown safely in PowerShell
+
+Condition:
+- When posting tracker comments with Markdown backticks through PowerShell
+
+Action:
+- Do use a single-quoted CLI text argument or omit inline code ticks; read the created comment back. Double-quoted PowerShell turns backtick-r into carriage return and corrupts paths.
+
+## Improvement: review repeated reader miss against explicit local guidance
+
+Condition:
+- When two fresh readers make same recovery error against unchanged public task and private rubric
+
+Action:
+- Do verify exact error semantics in pinned SDK, contract and guide; keep each failed score frozen. Treat repeat miss as wording concern only until source or guidance gap proven. For bounded clarity edit, independently bind commit, parent, changed path, Git blob and byte hash; check adjacent recovery guidance for unsupported behavior or private rubric leak. Require QA reanchor and fresh blind score. Don't relax task silently.
+
+## Improvement: keep safe-stop task separate from branch source closure
+
+Condition:
+- When approved API variance covers one state but another state has only source-backed safe-stop guidance
+
+Action:
+- Do credit safe-stop only to bounded reader task; keep operation/G7 pending until target, effects, errors and post-read meet original BA/SA contract or owner approves explicit new variance. Ask route on existing owner QUESTION before creating another.
+
+## Improvement: inspect accepted artifact variants before delta schema
+
+Condition:
+- When designing verifier contract over historical accepted evidence from several partitions
+
+Action:
+- Do inspect each accepted artifact map shape, binding digest, operation/case ID field and named author source at frozen revision before defining exact JSON selection. Use accepted digest to disambiguate attempts; require fresh reviewed case provenance only for changed IDs without bound author.
+
+## Improvement: bind provider inquiry to real channel
+
+Condition:
+- When approved API clarification needs vendor answer but agent lacks authenticated support access
+
+Action:
+- Do draft exact version/state/effect/error/post-read questions, cite source hashes, check supported authenticated route, and record no case when absent. Route submission to enrollment owner; keep source gate pending until written provider reply independently reviewed.
+
+## Improvement: bind tracker author to assigned role
+
+Condition:
+- When posting independent review comments as subagent
+
+Action:
+- Do confirm assigned reviewer role before CLI `--author`; don't infer role from parent task name or nearby memory file.
 

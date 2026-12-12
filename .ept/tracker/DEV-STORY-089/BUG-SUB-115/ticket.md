@@ -2,13 +2,13 @@
 id: BUG-SUB-115
 type: bug_subtask
 title: REST089 V19 reader mode exposes QA oracle in shared interpreter
-status: In Progress
+status: Closed
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 priority: High
 assignee: python-developer
 reporter: qa-engineer
-time_spent_hours: 1.2
+time_spent_hours: 1.7
 ---
 
 # REST089 V19 reader mode exposes QA oracle in shared interpreter
@@ -29,7 +29,7 @@ Expected: blind submission sees only published public task and permitted reader 
 
 - [ ] Version separate public-only worker and QA coordinator processes with bounded IPC; worker receives no expected trace, synthetic response queue or private scorer fields.
 - [ ] Bind both process hashes, public packet, input/response inventory, request/result/error/closure trace and exact output hashes.
-- [ ] Independent adversarial submission fails to read expected data through frames/globals/private files, cannot exceed call budget, and cannot use DNS/socket/HTTP/child egress; approved fake-transport calls and closure still work.
+- [ ] Independent QA and reviewer bind exact V2 source, public-only mount, IPC fields, candidate and policy hashes; verify private fixture/scorer remain coordinator-only. A changed reader hash must fail before WSL in an isolated nonexecuting check. Same-policy fixed controls must show a positive fake SDK call and denials for private/sibling file, DNS, socket, HTTP and child egress. In-memory protocol tests must reject malformed requests, a second call, over-budget frames, surplus output, missing EOF and missing cleanup. One approved benign worker run must retain exact request, selected response, result, exit, EOF, stderr and nonce cleanup with distinct QA/reviewer identities. This criterion proves only the reviewed fixed worker and process-scoped controls. It does not claim arbitrary-code isolation, historical cleanup proof, 40-operation acceptance or G7.
 - [ ] Tech Lead or Architect reviews exact correction and QA verifies it. Preserve QA-only probe evidence and frozen submissions. Reader dispatch still requires existing Q225 approval and trusted activity capture; no formal acceptance follows from this fix alone.
 
 ## Related documentation

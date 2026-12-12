@@ -145,8 +145,8 @@ Action:
 ## Improvement: Check blind reader process boundary
 
 Condition:
-- When QA host runs submitted reader code with private expected traces
+- When QA stages a blind reader packet with private expectations and public allowlist declarations
 
 Action:
-- Do require independent review of process isolation and public-only worker inputs before reader dispatch. Same-interpreter file guards cannot hide private frames or globals; keep QA-only probe success separate from reader acceptance.
+- Do verify the actual separate reader host enforces the declared task, skill, output and offline boundaries before dispatch. Same-interpreter guards and QA-only canaries prove only that process; keep outer tool activity and per-case technical receipts separate from reader acceptance.
 

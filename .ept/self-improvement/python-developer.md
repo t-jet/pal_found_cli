@@ -177,7 +177,7 @@ Condition:
 
 Action:
 
-- Do keep exact SDK source in fenced blocks where allowed, add complete local meaning in reader prose, and record per-symbol source/page hashes with independent review pending. When raw upstream bytes cannot be retained, fetch a pinned URL in memory, record retrieval method, response metadata, byte SHA-256, and source location; keep formal source PASS pending approved protocol and independent review. When a Python alias is `Any`, inspect nested upstream types and builder code for field shape and generated-key semantics, then emit source-backed valid JSON examples. Check source fidelity separately from prose tests that normalize optional attribution links.
+- Do keep exact SDK source in fenced blocks where allowed, add complete local meaning in reader prose, and record per-symbol source/page hashes with independent review pending. When raw upstream bytes cannot be retained, fetch a pinned URL in memory, record retrieval method, response metadata, byte SHA-256, and source location; keep formal source PASS pending approved protocol and independent review. When a Python alias is `Any`, inspect nested upstream types and builder code for field shape and generated-key semantics, then emit source-backed valid JSON examples. When type allows fields a concrete builder omits, describe builder output separately from type capability. Check source fidelity separately from prose tests that normalize optional attribution links.
 
 ## Improvement: root SDK mock transport must cover lazy clients
 
@@ -300,7 +300,7 @@ Condition:
 
 Action:
 
-- Do `link list <BUG-SUB>` to get the LINK id, remove only its own `Blocks` link, then read back links on bug and target plus bug status. Link removal can auto-restore Resolved to In Progress; if so, developer documents existing fix DoD and transitions In Progress to Resolved before QA closes. Don't attempt Closed from In Progress or remove a sibling bug's link.
+- Do verify parent `Contains`, question and defect links before Resolved. Use `link list <BUG-SUB>` to get the exact outbound `Blocks` ID. When QA has verified the fix and manager has not explicitly retained the block, remove only this bug's `Blocks` link, then read back bug, target and status. If manager explicitly retains it for QA reconciliation, document that closure hold. Link removal can auto-restore Resolved to In Progress; if so, document existing fix DoD and transition back before QA closes. Don't remove a sibling bug's link.
 
 ## Improvement: development Resolved -> Closed batch closure
 
@@ -716,10 +716,10 @@ Action:
 ## Improvement: cold reader inventory can exceed probe timeout
 
 Condition:
-- When guarded reader host hashes thousands of staged files before executing a probe.
+- When guarded reader host verifies a large staged inventory or starts a nested Linux worker before observing first request.
 
 Action:
-- Do time one cold inventory validation on target OS, then set host and control subprocess deadlines above that measured setup plus bounded probe time. Keep inventory verification inside each process and report setup time separately from probe latency.
+- Do time one cold setup on target OS; order inner worker, outer namespace, first-request and Windows supervisor deadlines with cleanup margin. Record nonce-bound setup/worker/cleanup phases; on early protocol failure, wait for Linux cleanup before Windows kill. Keep unproved historical hold bytes immutable. If QA clears only operational incident, require exact hash-bound disposition and fresh independent approval before another preflight; write each later failure to exclusive nonce-named hold so old evidence cannot be overwritten.
 
 ## Improvement: cross-branch audit row integration
 
@@ -745,7 +745,7 @@ Condition:
 - When staging public reader prompts from QA-owned cases with private expected results.
 
 Action:
-- Do copy fixed public fields into one-case packet, reject nested result keys, bind matching owning skill, and test private canaries. Require QA prose review; key checks cannot detect answers written inside ordinary prompt text.
+- Do copy fixed public fields into one-case packet, reject nested result keys, bind matching owning skill, and test private canaries. For copied fixture files, require an externally reviewed public source path and content hash before copying; a neutral filename or JSON-key filter cannot establish public provenance. Require QA prose review; key checks cannot detect answers written inside ordinary prompt text.
 - Do test every frozen public case before reader handoff; project nested public fields explicitly when QA cases mix input and expected keys. Accept exact approved skill identities, including any root name without namespace suffix. Hash source before and after staging, then compare staged bytes; bind public prompt digest in tests and review comment.
 
 ## Improvement: Windows asyncio self-pipe audit binding
@@ -780,7 +780,7 @@ Condition:
 - When acceptance tests run skills worktree nested inside workspace `.ept/tmp`.
 
 Action:
-- Do resolve actual workspace `.ept/tmp` ancestor for staged runner; don't assume `ROOT.parent` is temp root. Test same fixture in nested candidate worktree before committing.
+- Do resolve actual workspace `.ept/tmp` ancestor for staged runner and give pytest `--basetemp` an absolute path under it; a relative `.ept/tmp` path can fail inside a nested worktree. Test same fixture in nested candidate worktree before committing.
 
 ## Improvement: revalidate every bound control after comparator scope change
 
@@ -833,10 +833,10 @@ Action:
 ## Improvement: Bind frozen QA stage before register carry-forward
 
 Condition:
-- When archiving accepted reader evidence while operation register still points at older candidate.
+- When archiving accepted reader evidence or rebinding a current register pointer after a guide change while historical evidence remains frozen.
 
 Action:
-- Do compare each source, behavior, example and cited page hash with exact frozen stage Git blob and public projection; record stale register hashes as separate prior values. Do not copy stale hashes into archive acceptance bindings or promote QA statuses.
+- Do compare each source, behavior, example and cited page hash with exact frozen stage Git blob and public projection; record stale register hashes as separate prior values. Do not copy stale hashes into archive acceptance bindings or promote QA statuses. Run current-candidate asset and historical case-provenance checks separately; require scoped, machine-bound independent QA approval for any changed current asset before retaining formal PASS. Keep frozen manifests and nested historical review digests unchanged when current top-level pointers advance; never replace every matching digest globally.
 
 ## Improvement: Preserve CRLF evidence in Git checks
 
@@ -885,4 +885,143 @@ Condition:
 
 Action:
 - Do preserve old packet, answer, score and failure; get QA concurrence and manager disposition; cancel obsolete remediation, remove only its Blocks link, retain RelatesTo, and state execution remains pending until fresh independently frozen packet is scored.
+
+## Improvement: Close scoped defect on exact adopted candidate
+
+Condition:
+- When defect AC asks final candidate bytes and QA has reviewed earlier identical bytes while release head is still behind.
+
+Action:
+- Do verify adopted candidate guide, contract, packet and audit byte continuity, run focused regression, then hand scoped Resolved status to QA. Keep later merged-release continuity with release owner; don't invent remote-head condition for defect closure.
+
+## Improvement: Match worker entrypoint to frozen reader code
+
+Condition:
+- When building a public worker before QA freezes a fresh reader's code.
+
+Action:
+- Do leave execution held; after QA supplies the public code hash, inspect only that code's function signature and SDK client route, then bind worker adapter to exact source and rehash it. Keep private oracle outside developer view.
+
+## Improvement: Hold host code until candidate policy approved
+
+Condition:
+- When QA host contract marks executable policy or review PENDING.
+
+Action:
+- Do log exact missing runtime, confinement, output and control bindings; request independent design approval before coding or reusing historical host.
+
+## Improvement: Avoid evidence hash circularity
+
+Condition:
+- When a tracker comment must bind an immutable QA evidence file by SHA-256.
+
+Action:
+- Do create and hash the evidence file first, then post its SHA-256 in the comment. Put the resulting comment ID in a later approval receipt, never inside the evidence file being hashed.
+
+## Improvement: Bind exact claim inventory and nonempty anchors
+
+Condition:
+- When validating QA-owned atomic claims against a release candidate.
+
+Action:
+- Do require nonempty record and claim anchors before link resolution. Bind sorted claim IDs to independently reviewed inventory SHA; unique IDs plus count cannot detect substitution. Test empty anchors and same-count replacement with copied claim content.
+
+## Improvement: Reuse reviewed historical archives by Git tree
+
+Condition:
+- When a requested QA archive already has immutable commit and independent exact-byte reviews.
+
+Action:
+- Do verify indexed original/archive hashes and exact case IDs, compare archive subtree Git tree across adopted candidates, then comment continuity and pending formal gates. Do not copy same evidence or promote historical synthetic PASS.
+
+## Improvement: Check shared links after direct evidence matches
+
+Condition:
+- When a candidate matches frozen operation behavior, example and contract bindings but shared reference pages changed.
+
+Action:
+- Do compare referenced shared pages across candidate commits and count affected operation links. Do keep direct-byte continuity separate from transitive review; route shared changes to independent reviewer before QA credit.
+
+## Improvement: Scope skill distribution prose checks
+
+Condition:
+- When distributed skill tests ban installation or copy instructions.
+
+Action:
+- Do match direct skill install/copy directions, including article-free `Install skill.` and `Install skills.` and `Copy the skill to your agent workspace.`; do not ban bare `install`, since application `npm install` can be valid. Test these exact negatives alongside allowed package dependency commands.
+
+## Improvement: Inspect durable formal gate before copying temp adapter
+
+Condition:
+- When prior ticket comments cite temporary formal verifier for candidate evidence
+
+Action:
+- Do inventory current candidate fixture tree and existing acceptance test first; run durable verifier before proposing helper. If it already rejects expected missing QA artifacts, document exact blocker map and keep gate unchanged.
+
+## Improvement: Confirm frozen role provenance across partitions
+
+Condition:
+- When one evidence schema applies across historical partitions with different artifact layouts.
+
+Action:
+- Do inspect each partition's accepted manifest for named author and reviewer provenance before coding a common identity check. If a partition lacks an authoritative binding, hold that delta and seek reviewed schema clarification; don't infer identity from current register fields.
+
+## Improvement: Prove defensive boundaries without running untrusted code
+
+Condition:
+- When owner approves bounded fixed-worker checks and forbids exploit reproduction.
+
+Action:
+- Do test changed reviewed bytes on an isolated public copy with process launch mocked to fail, then test frame caps and missing EOF in memory. For missing EOF, use valid prior frames and a future bounded deadline on an empty observation queue; assert pipe-stalled rejection and no success, then pair with an observed empty EOF positive. An already expired deadline proves only deadline handling. Compare original approval, source and run receipts byte-for-byte; leave actual worker execution and independent scoring to QA.
+
+
+## Improvement: Shared fresh-case task is one artifact
+
+Condition:
+- When fresh QA case receipt and semantic reader receipt intentionally cross-bind same public task path and digest.
+
+Action:
+- Do hash task at both references, then register path once in global uniqueness set during semantic artifact traversal; reject reuse across different rows. Do not mark it used during fresh-case receipt parsing or valid cross-binding fails.
+
+
+## Improvement: Exercise whole Git-bound evidence manifest
+
+Condition:
+- When verifier has receipt-level positive tests but no complete manifest acceptance test.
+
+Action:
+- Do build one tiny immutable historical commit, changed candidate, and evidence commit in a synthetic Git repo; pass through top-level verifier, then mutate manifest ID set, ancestry, tree, author, role, source claim and receipt bindings. Label synthetic QA receipts shape controls, never actual acceptance.
+
+
+## Improvement: Normalize frozen SDK case through response type
+
+Condition:
+- When independently frozen JSON success oracle is compared with SDK decoded models and paged iterators.
+
+Action:
+- Do validate oracle through the pinned response model, compare normalized model values and exact schema, and materialize iterator first-page data/token explicitly. Keep request/error oracle from accepted case, not example constants; record raw request body hash separately from semantic JSON equality.
+
+## Improvement: Evidence guards survive optimized Python
+
+Condition:
+- When runner records security, source, request, response, denial or child-process PASS evidence.
+
+Action:
+- Do use explicit runtime failures, never Python assert. Test malformed inputs with python -O and PYTHONOPTIMIZE=1 supervised children before claiming PASS.
+
+## Improvement: Short Windows worktree paths for large skill trees
+
+Condition:
+- When creating isolated Git worktree for skill tree with long model filenames on Windows.
+
+Action:
+- Do choose short absolute path under .ept/tmp and run git with core.longpaths=true. Verify worktree creation exit before cherry-pick; relative path from nested worktree may place it in wrong directory.
+
+## Improvement: Separate wire and decoded types in SDK guides
+
+Condition:
+- When a SDK model field uses an annotated serializer that changes its JSON representation.
+
+Action:
+- Do state JSON and decoded Python types separately in guide prose; check the pinned alias/model definition before writing a comparison example. Rehash every current register row sharing the guide and preserve historical evidence bytes.
 

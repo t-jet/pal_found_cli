@@ -1,0 +1,8 @@
+Subject: 2026-12-12 integrated REST delta verifier candidate
+Created: 2026-12-12T22:10:36
+Updated: 2026-12-12T22:10:36
+---
+## Integration evidence
+- Integrated exact reviewed register 17c7f1de0c4dd6da10de47015d2c8ef642895cc7 with reviewed verifier 630048bf0ae86e91c801f2b2e568dc9dbb100323 in clean isolated skills commit 26489cd6f4ada4e4cdb2c7b8d64684b1bf250112. Modified only tests/fixtures/offline/rest-acceptance/formal_domains.py and tests/test_offline_rest_acceptance_guards.py from 17c7; both exist. Verifier blob e4e638200c4241d423a97fff2b3e57d248223b5e exactly equals 630048. Added one targeted unsorted two-row negative to tests. Register blob ab8ee5ed59ae5f4565ece25f0d661d753aee2015 and complete skill tree f49ec62d2174be1237df11e2f453222a609b3c58 exactly equal 17c7. Historical formal report/acceptance files unchanged.
+- Register has 425 IDs. Six Build and two Widget pointer rows reference 10 distinct guide/example assets; all current pointers match Git blobs. Formal adapter on 26489cd exits 1 after all 261 historical formal rows and 337 accepted current assets verify: Missing current asset delta evidence for the six Build IDs. This is the intended fail-closed admission hold, after the stale pointer blocker. Widget rows are not in the 261 accepted set and keep separate QA gates.
+- Full guard suite 114 passed; targeted current-delta controls 28 passed; Ruff, py_compile and git diff --check exit 0. No QA receipt was created. Synthetic test receipts are structure controls only. Tracker review IDs and any private QA expectation commitment still need independent QA and Tech Lead CLI readback. Request independent exact-commit Tech Lead and QA review. No 425-operation, 76-row or G7 credit.

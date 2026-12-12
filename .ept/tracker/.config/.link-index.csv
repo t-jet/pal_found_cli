@@ -1964,7 +1964,6 @@ LINK-02564,WORK-017,TESTEXEC-083,RelatesTo,Relates To,Relates To,2026-12-11T17:4
 LINK-02565,WORK-017,BUG-SUB-107,RelatesTo,Relates To,Relates To,2026-12-11T17:47:03.724956,qa-engineer,
 LINK-02566,BUG-SUB-113,BUG-SUB-106,RelatesTo,Relates To,Relates To,2026-12-11T18:12:06.803505,python-developer,BUG113 guide bytes require BUG106 current-page and URL audit continuity at exact integrated candidate; both retain separate acceptance limits.
 LINK-02568,BUG-SUB-114,BUG-SUB-090,RelatesTo,Relates To,Relates To,2026-12-11T18:59:12.564900,qa-engineer,
-LINK-02569,BUG-SUB-115,TESTEXEC-083,Blocks,Blocks,Is Blocked By,2026-12-11T18:59:13.948256,qa-engineer,
 LINK-02570,BUG-SUB-115,BUG-SUB-090,RelatesTo,Relates To,Relates To,2026-12-11T18:59:15.307426,qa-engineer,
 LINK-02571,BUG-054,TASK-025,RelatesTo,Relates To,Relates To,2026-12-11T19:14:28.956078,devops-engineer,
 LINK-02572,BUG-054,QUESTION-248,RelatesTo,Relates To,Relates To,2026-12-11T19:14:30.257123,devops-engineer,
@@ -1980,7 +1979,6 @@ LINK-02582,BUG-SUB-117,TESTEXEC-061,RelatesTo,Relates To,Relates To,2026-12-12T0
 LINK-02583,DEV-STORY-069,BUG-SUB-118,Contains,Contains,Contained In,2026-12-12T01:54:35.678536,qa-engineer,
 LINK-02584,BUG-SUB-118,TESTEXEC-063,RelatesTo,Relates To,Relates To,2026-12-12T01:54:40.592489,qa-engineer,
 LINK-02586,BUG-SUB-119,TESTEXEC-072,RelatesTo,Relates To,Relates To,2026-12-12T13:12:29.354358,qa-engineer,
-LINK-02587,BUG-SUB-119,TESTEXEC-072,Blocks,Blocks,Is Blocked By,2026-12-12T13:12:34.471053,qa-engineer,
 LINK-02588,DEV-STORY-067,BUG-SUB-119,Contains,Contains,Contained In,2026-12-12T13:12:39.433663,qa-engineer,
 LINK-02589,DEV-STORY-091,BUG-SUB-120,Contains,Contains,Contained In,2026-12-12T13:27:41.167925,qa-engineer,
 LINK-02591,BUG-SUB-120,TESTEXEC-084,RelatesTo,Relates To,Relates To,2026-12-12T13:27:50.895934,qa-engineer,
@@ -2005,3 +2003,55 @@ LINK-02609,WORK-019,TESTEXEC-070,RelatesTo,Relates To,Relates To,2026-12-12T16:1
 LINK-02610,WORK-019,TESTEXEC-072,RelatesTo,Relates To,Relates To,2026-12-12T16:19:37.621497,qa-engineer,
 LINK-02611,WORK-019,TESTEXEC-083,RelatesTo,Relates To,Relates To,2026-12-12T16:19:40.367023,qa-engineer,
 LINK-02612,WORK-019,BUG-SUB-107,RelatesTo,Relates To,Relates To,2026-12-12T16:19:43.165579,qa-engineer,
+LINK-02613,DEV-STORY-067,BUG-SUB-122,Contains,Contains,Contained In,2026-12-12T16:50:13.476439,qa-engineer,T27 distributed guide defect under Branching story
+LINK-02614,BUG-SUB-122,TESTEXEC-072,RelatesTo,Relates To,Relates To,2026-12-12T16:50:18.390485,qa-engineer,T27 case-level hold only; T28 and other TESTEXEC-072 work can proceed
+LINK-02615,FEATURE-015,WORK-021,Contains,Contains,Contained In,2026-12-12T19:49:48.219277,architect,SA formal supplement verification amendment
+LINK-02616,WORK-021,TESTEXEC-063,RelatesTo,Relates To,Relates To,2026-12-12T19:49:53.498819,architect,Fourteen Purpose formal supplement evidence contract
+LINK-02617,WORK-021,DEV-065,RelatesTo,Relates To,Relates To,2026-12-12T19:49:57.823389,architect,Versioned formal verifier contract for developer handoff
+LINK-02618,WORK-021,WORK-019,RelatesTo,Relates To,Relates To,2026-12-12T19:50:03.208658,architect,Current owner-approved reader procedure
+LINK-02619,FEATURE-015,WORK-022,Contains,Contains,Contained In,2026-12-12T19:50:41.047396,ba,
+LINK-02620,WORK-022,WORK-021,RelatesTo,Relates To,Relates To,2026-12-12T19:50:45.797416,ba,
+LINK-02621,WORK-022,TESTEXEC-063,RelatesTo,Relates To,Relates To,2026-12-12T19:50:50.799019,ba,
+LINK-02622,WORK-022,DEV-065,RelatesTo,Relates To,Relates To,2026-12-12T19:50:55.295040,ba,
+LINK-02623,DEV-STORY-069,BUG-SUB-123,Contains,Contains,Contained In,2026-12-12T20:17:47.974604,qa-engineer,QA defect under shared REST catalog story
+LINK-02624,BUG-SUB-123,TESTEXEC-063,RelatesTo,Relates To,Relates To,2026-12-12T20:17:52.581545,qa-engineer,QA reproduction and source binding evidence
+LINK-02625,BUG-SUB-123,DEV-065,RelatesTo,Relates To,Relates To,2026-12-12T20:17:57.697204,qa-engineer,Formal candidate asset verifier exposes stale Build behavior hash
+LINK-02626,BUG-SUB-123,DEV-STORY-075,RelatesTo,Relates To,Relates To,2026-12-12T20:18:04.267302,qa-engineer,Reviewed Build guide is domain-owned by REST075; register pointer is shared catalog scope
+LINK-02627,FEATURE-015,WORK-023,Contains,Contains,Contained In,2026-12-12T20:52:53.570208,architect,
+LINK-02628,WORK-023,DEV-065,RelatesTo,Relates To,Relates To,2026-12-12T20:52:56.199375,architect,
+LINK-02629,WORK-023,BUG-SUB-123,RelatesTo,Relates To,Relates To,2026-12-12T20:52:57.883434,architect,
+LINK-02630,WORK-023,TESTEXEC-065,RelatesTo,Relates To,Relates To,2026-12-12T20:53:00.396644,architect,
+LINK-02631,WORK-023,WORK-021,RelatesTo,Relates To,Relates To,2026-12-12T20:53:02.720862,architect,
+LINK-02632,WORK-023,WORK-022,RelatesTo,Relates To,Relates To,2026-12-12T20:53:04.301427,architect,
+LINK-02633,FEATURE-015,WORK-024,Contains,Contains,Contained In,2026-12-12T20:54:08.093232,ba,
+LINK-02634,WORK-024,WORK-023,RelatesTo,Relates To,Relates To,2026-12-12T20:54:13.213806,ba,
+LINK-02635,WORK-024,DEV-065,RelatesTo,Relates To,Relates To,2026-12-12T20:54:18.040660,ba,
+LINK-02636,WORK-024,BUG-SUB-123,RelatesTo,Relates To,Relates To,2026-12-12T20:54:22.772984,ba,
+LINK-02637,WORK-024,TESTEXEC-065,RelatesTo,Relates To,Relates To,2026-12-12T20:54:28.407859,ba,
+LINK-02638,FEATURE-015,WORK-025,Contains,Contains,Contained In,2026-12-12T21:11:24.918232,ba,
+LINK-02639,WORK-025,WORK-024,RelatesTo,Relates To,Relates To,2026-12-12T21:11:30.475969,ba,
+LINK-02640,WORK-025,WORK-023,RelatesTo,Relates To,Relates To,2026-12-12T21:11:36.778524,ba,
+LINK-02641,WORK-025,DEV-065,RelatesTo,Relates To,Relates To,2026-12-12T21:11:41.565064,ba,
+LINK-02642,WORK-025,BUG-SUB-123,RelatesTo,Relates To,Relates To,2026-12-12T21:11:46.003873,ba,
+LINK-02643,FEATURE-015,WORK-026,Contains,Contains,Contained In,2026-12-12T21:14:35.752833,architect,
+LINK-02644,WORK-026,WORK-023,RelatesTo,Relates To,Relates To,2026-12-12T21:14:38.221189,architect,
+LINK-02645,WORK-026,WORK-025,RelatesTo,Relates To,Relates To,2026-12-12T21:14:39.853733,architect,
+LINK-02646,WORK-026,DEV-065,RelatesTo,Relates To,Relates To,2026-12-12T21:14:42.334106,architect,
+LINK-02647,WORK-026,BUG-SUB-123,RelatesTo,Relates To,Relates To,2026-12-12T21:14:44.031313,architect,
+LINK-02648,WORK-026,TESTEXEC-065,RelatesTo,Relates To,Relates To,2026-12-12T21:14:46.506636,architect,
+LINK-02649,DEV-STORY-091,BUG-SUB-124,Contains,Contains,Contained In,2026-12-12T21:14:53.015806,qa-engineer,
+LINK-02651,BUG-SUB-124,DEV-065,RelatesTo,Relates To,Relates To,2026-12-12T21:15:04.055263,qa-engineer,
+LINK-02652,WORK-025,WORK-026,RelatesTo,Relates To,Relates To,2026-12-12T21:16:12.923329,ba,
+LINK-02653,QUESTION-250,BUG-SUB-115,Question,Asks About,Has Question,2026-12-12T21:25:07.831252,architect,Scoped OP04 AC3 owner decision under BUG-SUB-115
+LINK-02655,QUESTION-250,TESTEXEC-083,RelatesTo,Relates To,Relates To,2026-12-12T21:25:20.100451,architect,"OP04 AC3 resolution affects TESTEXEC083 blocker, without removing BUG115 LINK02569"
+LINK-02656,DEV-STORY-069,BUG-SUB-125,Contains,Contains,Contained In,2026-12-12T21:30:30.366747,qa-engineer,
+LINK-02658,BUG-SUB-125,DEV-065,RelatesTo,Relates To,Relates To,2026-12-12T21:30:39.973143,qa-engineer,
+LINK-02659,BUG-SUB-125,BUG-SUB-124,RelatesTo,Relates To,Relates To,2026-12-12T21:30:44.100298,qa-engineer,
+LINK-02660,DEV-STORY-091,BUG-SUB-126,Contains,Contains,Contained In,2026-12-12T21:40:27.460600,qa-engineer,
+LINK-02662,BUG-SUB-126,BUG-SUB-124,RelatesTo,Relates To,Relates To,2026-12-12T21:40:35.328948,qa-engineer,
+LINK-02663,BUG-SUB-126,BUG-SUB-125,RelatesTo,Relates To,Relates To,2026-12-12T21:40:39.750665,qa-engineer,
+LINK-02664,BUG-SUB-126,DEV-065,RelatesTo,Relates To,Relates To,2026-12-12T21:40:44.186037,qa-engineer,
+LINK-02665,DEV-STORY-089,BUG-SUB-115,Contains,Contains,Contained In,2026-12-12T21:47:33.863246,python-developer,Register BUG115 under owning REST089 developer story for full defect DoD.
+LINK-02666,BUG-SUB-127,TESTEXEC-065,RelatesTo,Relates To,Relates To,2026-12-12T23:04:46.312793,qa-engineer,Fresh Attachment.get reader and source wording defect; case-level hold only
+LINK-02667,BUG-SUB-127,DEV-065,RelatesTo,Relates To,Relates To,2026-12-12T23:04:51.841084,qa-engineer,Current candidate guide correction; formal adapter remains separately pending
+LINK-02668,DEV-STORY-083,BUG-SUB-127,Contains,Contains,Contained In,2026-12-12T23:05:38.813648,qa-engineer,Scoped Attachment decoded-size guide defect under owned REST083 story

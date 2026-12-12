@@ -2,9 +2,9 @@
 id: BUG-SUB-063
 type: bug_subtask
 title: Filesystem project creation omits space role prerequisite
-status: Resolved
+status: Closed
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-12
 priority: High
 assignee: python-developer
 reporter: qa-engineer

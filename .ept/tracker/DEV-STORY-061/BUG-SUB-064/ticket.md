@@ -2,9 +2,9 @@
 id: BUG-SUB-064
 type: bug_subtask
 title: Functions Query guide promises prerelease default and omits preview/OAuth requirements
-status: Resolved
+status: Closed
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-12
 priority: High
 assignee: python-developer
 reporter: qa-engineer

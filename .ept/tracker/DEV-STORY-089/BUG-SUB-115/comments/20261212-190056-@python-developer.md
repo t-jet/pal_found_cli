@@ -1,0 +1,13 @@
+Subject: Source-only OP04 timeout ordering and cleanup diagnostics
+Created: 2026-12-12T19:00:56
+Updated: 2026-12-12T19:00:56
+---
+## Developer correction after blocked run, 2026-12-12
+
+Read exact QA failure comment 20261212-185324-@qa-engineer and Architect verdict 20261212-185645-@architect. Failure JSON SHA 77d3a0a7 and cleanup_hold.json SHA 0150f82e show timeout in protocol state start, no request or result, zero stdout bytes, one namespace-distinct stderr marker, process exit 1 and no cleanup marker. This does not identify whether mount setup, Python startup, reader import or pipe wait stalled. The prior 20-second Windows deadline was shorter than the 25-second outer Linux timeout plus cleanup; early Windows kill could prevent the cleanup receipt. That ordering is a concrete defect; the exact stall cause remains unknown.
+
+Source-only changes in .ept/tmp/rest089_safe_worker_v1: launch_op04.sh SHA-256 3d701f946b69d13f3db4deb6a5295d7f1f63f568ab351eaf8fad8ed75200cb20; supervisor.py bb972fed2024bbca2e859ef5fc22ddb4140a296554c5faeff897b872e946918d; verify_stage.py 91ada9a3f1c104a38b76b75bd697768aead3cc9732646c4522274eae49a4bdd1; test_static_launch.py 736fac4891b7bc2bb622aa5d8411dc2e0d467cffba7d9a05ee904fbbdfbdbcbb. Other reviewed source/public bytes remain unchanged.
+
+New ordering: inner worker timeout 30 seconds; outer Linux namespace timeout 60 seconds; first-request observation limit 75 seconds; Windows supervisor limit 90 seconds. On a first-request failure, supervisor closes stdin and waits through the remaining Windows limit for the Linux wrapper before any Windows kill. Nonce-bound outer/inner phase records show approval, namespace, mount, read-only binds, worker start/exit and jail cleanup stages with shell elapsed seconds. Cleanup receipt now requires jail_cleanup_done plus namespace_returned and matching outer cleanup marker; a namespace marker alone cannot clear it. A failed run still writes cleanup_hold.json before termination and blocks later dispatch even if a cleanup marker appears, pending QA review. Failure capture keeps bounded stdout/stderr bytes, EOF, exit, phases and cleanup status. These records diagnose a later approved attempt; they do not prove the cause of the historical stall.
+
+Verification: twelve in-memory/static tests PASS using workspace .venv; Ruff PASS. No WSL, worker, reader, control, SDK request or retry executed. Historical failure receipt and active cleanup_hold.json remain byte-identical. Old approval and same-policy records bind earlier source hashes and cannot authorize changed bytes. Request independent Tech Lead/Architect static review, then separate QA Linux cleanup disposition and newly approved same-policy controls before any new reader run. BUG115 and LINK02569 remain open.

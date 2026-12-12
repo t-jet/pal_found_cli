@@ -1,5 +1,55 @@
 # QA Engineer Improvement Memory
 
+## Improvement: shared guide delta is not shared operation behavior
+
+Condition:
+
+- When one changed guide page maps to several accepted operations but the changed sentence describes only one method
+
+Action:
+
+- Do bind every changed asset pointer for continuity, then scope private expectations and reader scoring to each operation's own source contract. Version nonmatching private expectations and nonce commitments; don't score a sibling method's recovery claim or rewrite historical evidence.
+
+## Improvement: separate semantic reader trial from host claim
+
+Condition:
+
+- When a reader packet has policy flags but no proven outer tool or OS enforcement
+
+Action:
+
+- Do version a semantic-only packet with `host_control_claim: NONE`, keep private oracle outside its public root, and obtain fresh predispatch review. Score observable task under WORK-019 with telemetry optional; don't transfer Python-process denial to outer reader or formal admission.
+
+## Improvement: archive root includes ancestor directories
+
+Condition:
+
+- When materializing a Git archive of a nested skill path into a reviewed reader root
+
+Action:
+
+- Do allow only the target prefix and its directory ancestors, reject links and traversal, hash every extracted file against the frozen inventory, and rehash after marking files read-only. Don't mistake the archive's `.agents` and `.agents/skills` entries for escaped paths.
+
+## Improvement: hash Git skill inventory from one archive
+
+Condition:
+
+- When freezing a large candidate skill tree for offline reader packet inventory
+
+Action:
+
+- Do make one `git archive` and hash members in memory, then verify archive and inventory digests. Don't spawn one `git show` process per file; thousands of subprocesses waste predispatch time.
+
+## Improvement: quote tracker Markdown safely in PowerShell
+
+Condition:
+
+- When passing Markdown with backticks or `\n` to tracker CLI `comment create` or `comment update` on PowerShell
+
+Action:
+
+- Do wrap escaped body in PowerShell single quotes and double embedded apostrophes. Then read comment through CLI to verify exact Markdown and digests; don't use JSON double quotes, since PowerShell treats backticks as escapes.
+
 ## Improvement: account for import-time fixture output
 
 Condition:
@@ -893,7 +943,7 @@ Condition:
 - When QA JSON has CRLF and must enter Git on Windows
 
 Action:
-- Do choose evidence contract first. For readable sanitized copies, normalize LF, redact local paths, bind original/published SHA, then run `git diff --cached --check`. For required byte-exact archives, keep original bytes, use scoped `*.json -diff`, verify staged Git blobs against original SHA, then run plain diff check. Review embedded paths before public publication.
+- Do choose evidence contract first. For readable sanitized copies, normalize LF, redact local paths, bind original/published SHA, then run `git diff --cached --check`. For required byte-exact CRLF fixtures, keep reviewed bytes, run scoped `git -c core.whitespace=cr-at-eol diff --check`, stage only owned path, and verify committed Git blob SHA equals reviewed SHA. Don't rewrite line endings after exact-byte review. Review embedded paths before public publication.
 
 ## Improvement: reconcile every oracle with reader-visible inputs
 
@@ -903,7 +953,7 @@ Condition:
 Action:
 - Do map every scored decision and adverse case to facts, observed states, and tasks visible to reader; don't score unstated fixture facts as reader failures. Use synthetic cases distinct from answers already printed in the complete reader-visible skill. Keep fixture checks and private oracle separate from reader inputs; record whether exact cases were frozen before authoring. Preserve historical oracle and source-support revisions.
 - Do score supported and unsupported resources separately in mixed-resource cases; don't let a single-resource fixture suppress required conflict recovery for another resource.
-- Do compare each private scored configuration, invocation mode and required observed guard to public task before freeze; name required probes without expected SDK outcomes. Freeze a new packet version after a gap, retain original hashes, and get independent pre-review before reader launch. Don't require private-rubric outputs reader was never asked to provide.
+- Do compare each private scored configuration, invocation mode, citation granularity and required observed guard to public task before freeze; name required probes without expected SDK outcomes. Freeze a new packet version after a gap, retain original hashes, and get independent pre-review before reader launch. Don't fail an answer for private-only output or direct-citation format the public task never required.
 
 ## Improvement: normalize Git inventory line endings
 
@@ -1221,6 +1271,7 @@ Condition:
 Action:
 - Do freeze original answer and score, prove guide passage exists, then use a new reader with a public prompt focused on the same topic and no private expected answer or failure hint. Keep first FAIL historical; don't file a guide defect for reader omission.
 - Do score adverse-state recovery against frozen case wording, not a stronger guide sentence absent from the prompt. If a reader names derived-export risk and safe controls but omits a literal incident-response phrase, request independent adjudication before adding that phrase as a failure criterion.
+- Do test operationally equivalent wording against the public task before failing a frozen dimension for a missing literal phrase. Preserve the provisional mask, show exact guide and answer lines, then get independent review before correcting the score.
 
 ## Improvement: distinguish missing guide fact from reader omission
 
@@ -1388,10 +1439,10 @@ Action:
 ## Improvement: bind audit cases to current candidate
 
 Condition:
-- When QA audit JSON has global candidate_commit plus per-case inventory_candidate_commit
+- When QA audit fixture has global candidate pointer plus per-case rows from newer guide fixes
 
 Action:
-- Do compare all per-case pointers with global current candidate after integration. If stale, change only those pointers in versioned QA successor; preserve historical review rows and CRLF bytes, verify parsed diff, full inventory and tests before review.
+- Do rehash every inventory row against proposed current candidate before changing global pointer. If unrelated rows differ, leave historical global pointer unchanged; freeze exact case-specific candidate, public file hashes and private oracle in separate QA packet. Preserve old review rows. Promote global pointer only after all rows match and focused tests pass.
 
 ## Improvement: separate process jail from agent tool policy
 
@@ -1931,6 +1982,14 @@ Condition:
 Action:
 - Do check each cited guide URL against its same-byte body and each export against versioned type and runtime members. Correct unsupported URL pointers without treating package proof or synthetic fixture output as live behavior proof.
 
+## Improvement: hash exact reader dispatch text
+
+Condition:
+- When freezing a role-neutral reader prompt as a file before agent dispatch
+
+Action:
+- Do hash the exact message bytes sent, including or excluding final newline consistently. Bind reader ID, public root and output path before launch; correct a mismatched prompt hash in the tracker immediately.
+
 ## Improvement: enumerate policy exceptions in adoption text
 
 Condition:
@@ -1961,7 +2020,7 @@ Condition:
 - When a supervised preflight or offline reader can time out, exit nonzero, or fail response parsing
 
 Action:
-- Do retain per-case bounded stdout/stderr bytes, SHA-256, exit/status, parse error and cleanup observations before scoring. Emit partial batch evidence with null answers for failed cases; check inner and outer deadlines before approving a retry.
+- Do retain per-case bounded stdout/stderr bytes, SHA-256, exit/status, parse error and cleanup observations before scoring. Emit partial batch evidence with null answers for failed cases. If namespace marker appears without cleanup marker, preserve cleanup hold, inspect Linux processes read-only, stop dispatch, and seek independent exact failure review before any retry. Check inner and outer deadlines before approving retry.
 
 ## Improvement: distinguish current URL text from audit history
 
@@ -1969,4 +2028,195 @@ Condition:
 - When audit JSON retains URL occurrences after page bytes change
 
 Action:
-- Do count current URLs from exact Git page bytes and verify their lines. Label ledger occurrences historical until each URL and line matches the current page; don't report historical counts as current.
+- Do rehash every bound page from exact Git bytes and verify each URL at its recorded line. Rebind stale hashes and shifted lines separately; retain semantic verdicts as PENDING until independent review. Label ledger occurrences historical until each URL and line matches current page.
+
+## Improvement: verify prepared fixture runtimes before reader freeze
+
+Condition:
+- When a role-neutral reader case asks for local fixtures with optional packages
+
+Action:
+- Do test available approved interpreters and package versions before packet freeze; run each required fixture under a matching runtime. Name exact tool paths and limits in each public task, including when reusing one immutable skill snapshot, so reader can run optional checks without guessing its interpreter. Keep separate task, answer and private oracle hashes; recheck changed bytes at current candidate.
+
+## Improvement: freeze exact reader final before ambiguous scoring
+
+Condition:
+- When reader sends substantive interim message then a pointer or narrower final answer
+
+Action:
+- Do retain and hash both outputs, request a format-only final restatement without private feedback if final is only a pointer, and compare meaning. If restatement omits material steps, label second submission and score final alone. Mark ambiguous dimensions PENDING for independent review; don't import proof from interim message.
+
+## Improvement: post-reader packet verification stays read-only
+
+Condition:
+- When a packet preparation script asserts that reader output does not exist before dispatch
+
+Action:
+- Do verify task, oracle, manifest and shared-skill hashes with a separate read-only command after reader completion. If reader extracted archive inside public root, hash original top-level files and extracted files separately against archive; don't treat expected extraction as packet drift. Don't rerun preparation script against frozen output.
+
+## Improvement: bind example paths from archive cases
+
+Condition:
+- When building an operation-to-asset QA crosswalk from frozen case bindings
+
+Action:
+- Do read each example path from its case binding and hash that exact candidate Git blob. Don't derive example path from operation ID; several operations share a grouped example file.
+
+## Improvement: treat later cleanup snapshots as limited evidence
+
+Condition:
+- When failed confined worker emits namespace marker but no nonce-bound cleanup receipt
+
+Action:
+- Do rehash failure and hold at their actual paths, inspect visible Linux processes and per-process mountinfo plus host processes read-only, and record snapshot time and scope. Keep historical failure/hold bytes when teardown remains unproved. After independent Architect readback, QA may separately clear incident-based operational hold for a newly approved preflight while keeping runtime fail-closed file and historical result intact. Don't promote empty later snapshots to cleanup receipts or reuse old approval.
+
+## Improvement: keep formal contract prep nonadmissible
+
+Condition:
+- When drafting supplements for changed formally accepted REST contract pages
+
+Action:
+- Do derive old/current contract and asset hashes from immutable Git blobs, map each operation to historical case and SDK source, and read exact verifier schema. Bind a byte-identical reviewed ancestor; project formal source to exactly verifier keys. Keep public task and private technical oracle in separate hashed packets. Freeze per-case allowlist and packet hashes; verify allowed skill root physically exists and matches archive/Git inventory. Bind exact answer path. If claiming host-scoped controls, bind denial and cleanup paths plus a candidate-specific executable host policy and actual same-policy receipts; never infer outer-reader file/network denial from process canaries. For WORK-019 role-neutral semantic scoring, keep optional host scope separate from mandatory SDK example network-denial proof. Mark distinct identities, technical, reader denial and approval artifacts PENDING until independently reviewed; keep draft in .ept/tmp and preserve historical failures. Don't register formal PASS from a preflight packet.
+
+
+## Improvement: scope file searches away from tracker storage
+
+Condition:
+- When locating skill or reference files under .ept during tracker work
+
+Action:
+- Do search only known non-tracker roots such as .ept/resources, .ept/skills and .ept/tools. Don't run broad rg --files .ept, which enumerates forbidden .ept/tracker paths.
+
+## Improvement: reconcile shared guide hashes by path
+
+Condition:
+- When a reviewed REST behavior page changes after operation register acceptance
+
+Action:
+- Do enumerate every register row pointing to that page, compare current guide and each example Git blob, and file one scoped owner defect for stale behavior pointers. Keep historical reports and reader verdicts frozen; treat global candidate anchor separately from narrow row repair.
+
+## Improvement: separate semantic reader from process denial
+
+Condition:
+- When formal verifier demands reader-wide file/network PASS while current role-neutral reader runs outside a process host
+
+Action:
+- Do reconcile schema with approved reader procedure before dispatch. Keep mandatory SDK fake-transport/network-denial evidence technical, semantic task/answer/score evidence separate, and host controls optional with exact tested process scope. Don't copy process canaries into outer reader PASS or infer undisclosed non-use. Preserve historical schema and failed attempts.
+
+
+## Improvement: require resolvable evidence hashes
+
+Condition:
+- When formal schema lists answer, score, packet, task, host policy, allowlist or implementation SHA-256 without a path
+
+Action:
+- Do require a Git-bound path or deterministic unique manifest lookup for each digest before approving verifier design. For host claims, bind executable and every loaded helper plus policy/allowlist/packet paths; reject temp-only inputs. Keep private score path outside reader packet. Don't call hash-only fields independently verifiable.
+
+
+## Improvement: rebind full skill tree before formal reader
+
+Condition:
+- When formal reader evidence binds a frozen content candidate and later evidence commit
+
+Action:
+- Do compare full distributed skill Git trees and hash inventory candidate to evidence revision. If any guide changes, refreeze all reader packets and fresh scores under one current content commit; also compare actual changed asset SHA with authoring register before technical evidence. Don't inherit case PASS from an older skill tree.
+
+
+## Improvement: keep fixture plan separate from observations
+
+Condition:
+- When preparing technical QA from developer-authored SDK examples before execution
+
+Action:
+- Do extract method/path/body/success/error constants as candidate fixture inputs and compare them independently with frozen SDK source. Freeze per-case receipt templates with all actual checks, timestamps, exit, identity and cleanup PENDING. If a public task supplies recorded UI status or declared output schema, cite that exact field as supplied evidence; local Python value types do not prove a published tenant schema. Don't label supplied facts a local fixture result or newly observed tenant outcome, and don't convert example constants or a runner plan into observed PASS.
+
+## Improvement: inspect whole guide before filing claim gap
+
+Condition:
+- When source review marks QA claim unsupported on cited local page
+
+Action:
+- Do compare claim with public task, chosen API and linked local guides at exact candidate bytes. Mark guide-backed but unasked paths optional in private scoring, and remove false public-fixture provenance before treating reader omission as failure. If another guide covers fact or claim names unused API, correct QA scope/citation first; file guide defect only for confirmed missing required guidance.
+
+## Improvement: verify role after compacted handoff
+
+Condition:
+- When resumed context names parent manager while incoming messages target a child reviewer
+
+Action:
+- Do verify own canonical task path before comments, delegations or status changes. Follow assigned reviewer scope; notify parent of mismatched summary. Don't act as parent from inherited context.
+
+## Improvement: bind fresh case author to task and oracle
+
+Condition:
+- When accepted formal evidence lacks named case author and current changed asset needs fresh QA case receipt
+
+Action:
+- Do bind accepted operation/case ID, candidate, author, exact public task hash and QA-only expectation commitment; cross-check task with reader packet and commitment with score. Require independent private-byte review. Don't infer author from register or publish private oracle.
+
+## Improvement: approve fixture source, not display name
+
+Condition:
+- When runner copies prepared fixture into public reader packet under a neutral filename
+
+Action:
+- Do approve exact resolved public source path and Git-equal byte hash in external QA manifest, then replay a neutral-name private sentinel substitution before packet write. Verify candidate pin independently if runner checks only path and bytes; keep private expected outside public root. Don't treat technical copy as semantic case credit.
+
+## Improvement: cite each path in composite QA claims
+
+Condition:
+- When one atomic claim compares two mechanisms, such as a direct API commit and a transform job commit
+
+Action:
+- Do bind both local sections and both source URLs in that claim. State which input or output each mechanism governs. Keep source and reader verdicts PENDING until separate review; don't infer one path from citation for the other.
+
+
+## Improvement: publish runner entry point before reader dispatch
+
+Condition:
+- When fixed QA worker requires a named reader function and public task asks only for runnable code
+
+Action:
+- Do check worker entry point against exact public task before dispatch. If task omitted name, keep valid reader answer frozen, version public task with function name and return shape, rebind private rubric, and seek independent predispatch review. Don't call valid reader output a defect or adapt frozen code silently.
+
+
+## Improvement: score reader checks from submitted evidence
+
+Condition:
+- When public reader task asks to show bounded local checks and answer reports they passed
+
+Action:
+- Do inspect frozen submitted files for runnable assertions or captured check output before success-check PASS. Treat bare reader self-report as evidence gap; compare task and local guide before classifying reader versus guidance defect, then preserve final score and give public-safe feedback without private oracle.
+
+## Improvement: assert SDK error boundary in transport probes
+
+Condition:
+- When fake transport raises an httpx error through the Foundry SDK
+
+Action:
+- Do verify the SDK-facing exception after its wrapper, then capture request and result hashes. Don't assume the raw httpx exception reaches the caller.
+
+## Improvement: keep reader packet sealed during QA imports
+
+Condition:
+- When QA imports a helper from a frozen public skill packet
+
+Action:
+- Do run Python with `-B` or disable bytecode before import, then rehash the full public inventory and remove only verified generated extras. Don't treat a pre-reader seal as proof after QA execution.
+
+## Improvement: sync mirrored expected claims
+
+Condition:
+- When a QA expected dimension has a separate source-record expected assertion
+
+Action:
+- Do compare both fields after every narrow wording edit, verify other claim IDs and prompts unchanged, then seek independent exact-byte review.
+
+## Improvement: replay frozen reader code at original relative path
+
+Condition:
+- When reader code locates supplied task files relative to `__file__` and QA freezes a copy elsewhere
+
+Action:
+- Do review code first, then execute the original hash-verified public path under guarded runtime with bytecode disabled and post-run hashes. Keep frozen copy as evidence; don't run it from a new path that changes fixture resolution.
+

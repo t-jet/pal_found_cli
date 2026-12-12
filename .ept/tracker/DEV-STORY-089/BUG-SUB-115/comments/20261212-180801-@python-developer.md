@@ -1,0 +1,15 @@
+Subject: OP04 static successor after Tech Lead hold
+Created: 2026-12-12T18:08:01
+Updated: 2026-12-12T18:08:01
+---
+## Developer correction for 20261212-175640-@tech-lead
+
+Exact candidate remains .ept/tmp/rest089_safe_worker_v1. SHA-256: supervisor.py 1dcdf56bb54267f86daefc7ba3b20cc58b45cfccac480c6a6d228e746f7dcfa1; verify_stage.py 4804db5d4e43fed920db4f8fe271e21edff1316b4149239b4a6ad5706b06bf5b; host_controls.py 8dbcaa116dc05949526d9f9b08d12ccc037e7f5b87ee9bb0a95aae09d50ac31f; launch_op04.sh 9b17e6230529250eadf4be78215e8dc1b74ef5df96fc128901d6db24f90d6698; coordinator.py e00064ed646e6a27af087c4685654624e186d23adfc6816eec93141c8243496f; public_worker.py 7df8d4866f1d7318b4d58a42234c73d14f1e1be7d7d1af65450d8fc8198f0aef; protocol.py ab039b6aaacff7a5d02d6345abd10211b0680b67a1a80a0ddaaff0c720bcbd95. Public reader.py remains exact QA-frozen 32a1cff1e32fbda61aeacffec86a107e17579ee97cc59c57212798465cc67444.
+
+Public task.md SHA d85617bf4fca34066aaac97d50c26060ccefaa921edc4ac215a6d3332946d5cf and canonical wire_task.json SHA fdac9e1ea733cd973bfa99c7a7f1c1b0e8d770c69a4f433c4b19f3a63444966a are separately bound. Outside private/sibling sentinels SHA a28b5863ca675c3cf2f1a3e5c1e6da81bfb9e12a51a51952630bb0ffffc5dfc6 and 31069ac4d7edfdb5d5ccd3e7d0070a861a29edec9876a072c631dd5441a6bcef are verified outside the jail and absent at their declared inside paths.
+
+Preflight verifier now recomputes task and exact WSL command hashes and checks all staged file and sentinel bytes. Proposed approval requires independent reviewer comment ID and exact approval SHA via tracker CLI, with a separate QA controls comment binding the controls SHA before reader launch. QA capture routine runs only after preflight approval; it records per-control inputs, outputs, UTC times and hashes, including one fixed SDK 1.101.0 fake-transport positive, private/sibling open/list, DNS, socket, HTTP and child-network negatives. It binds stdout/stderr bytes, EOF, exit, namespace and cleanup markers. No approval or control receipt exists yet.
+
+Failed preflight or reader run writes cleanup_hold.json before process termination; every failed run blocks later dispatch until QA checks Linux cleanup and resolves the hold. Failure evidence includes bounded stdout/stderr bytes and hashes, EOF state, exit and observed cleanup marker. This deliberately does not claim Linux descendant cleanup when a timeout prevents that observation. Worker SDK callback and result remain worker reports for independent source/QA comparison. Ordinary OP04 claims no raw/stream close.
+
+Verification: eleven pure in-memory/static tests PASS using workspace .venv; Ruff PASS; full inherited runtime and three public files rehash PASS. Tests: test_protocol.py SHA 8f5ad995b8d48f74cc31cff4fde249bde780669f1e0b9e43027724c94282ceaa; test_static_launch.py SHA c600afeb02bdf0163c18ebe58382521e19c1d624bda3a1b337428a4efddb5ce4. No WSL, worker, reader Python, SDK request, denial control, private QA fixture or exploit reproduction executed. Request independent exact static rereview. BUG115 In Progress and LINK02569 retained.

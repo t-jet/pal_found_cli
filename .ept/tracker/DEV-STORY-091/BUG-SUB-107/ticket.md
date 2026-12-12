@@ -2,9 +2,9 @@
 id: BUG-SUB-107
 type: bug_subtask
 title: Widget dev-mode manifest relies on external source for nested fields
-status: In Progress
+status: Closed
 created: 2026-12-05
-updated: 2026-12-11
+updated: 2026-12-12
 priority: High
 assignee: python-developer
 reporter: qa-engineer

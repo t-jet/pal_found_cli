@@ -2,7 +2,7 @@
 id: BUG-SUB-119
 type: bug_subtask
 title: Branching reader omits case decisions and asserts unsafe policy
-status: In Progress
+status: Canceled
 created: 2026-12-12
 updated: 2026-12-12
 priority: High

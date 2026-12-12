@@ -420,3 +420,13 @@ Action:
 
 - Do verify case results and defect closure separately from log retention. Keep TESTEXEC In Progress until exact frozen answer/control/guard bytes have approved durable attachment or publication with per-case hash binding; ticket comments with only hashes and outcome summaries do not retain the logs. When archiving, copy frozen bytes unchanged, add fresh guarded stdout/stderr/exit logs and a manifest binding original/archive hashes, case, time, candidate, reader identity, and review comments; check the committed tree independently before asking a peer to review.
 
+## Improvement: adversarial reader result check
+
+Condition:
+
+- When scoring a reader's SDK procedure that maps response objects by requested ID
+
+Action:
+
+- Do test normal return and omitted ID, then inject map key with mismatched object ID through fake transport. Check reader verifies object identity and status; freeze answer before scoring and keep probe evidence private.
+
