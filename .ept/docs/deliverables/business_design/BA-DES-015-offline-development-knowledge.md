@@ -331,7 +331,7 @@ S9 freezes the SDK source identity, OpenAPI document version, API versions and p
 
 ### 8.1 DEV-STORY-068 pilot release
 
-The Project Owner approved one early Production operations release in FEATURE-015 comment `20261216-144829-@project-manager`. This exception applies only to DEV-STORY-068. It narrows the sequence for BD-015-12 (AC-015-10..12; BR-06,07,12) while retaining its remote revision, parent pin and recovery outcome. Section 8.2 defines the separately approved Compute pilot; the integrated G1–G7 release remains the route for other stories. DEVOPS-047 records the Production deployment decision in comment `20261216-144836-@project-manager`.
+The Project Owner approved one early Production operations release in FEATURE-015 comment `20261216-144829-@project-manager`. This exception applies only to DEV-STORY-068. It narrows the sequence for BD-015-12 (AC-015-10..12; BR-06,07,12) while retaining its remote revision, parent pin and recovery outcome. Sections 8.2 and 8.3 define the separately approved Compute and Ontology pilots; the integrated G1–G7 release remains the route for other stories. DEVOPS-047 records the Production deployment decision in comment `20261216-144836-@project-manager`.
 
 | ID | Given | When | Then |
 | --- | --- | --- | --- |
@@ -354,6 +354,19 @@ The Project Owner approved the Compute pilot after verification of the Productio
 | BD-015-54 | The Compute pilot passes its own source, offline QA, CI and pin checks. | Release status is reported. | Only DEV-STORY-065 receives this pilot deployment credit. DEVOPS-047, FEATURE-015 and other stories retain their remaining acceptance work. |
 
 The Compute ref remains separate from skills `main`. Independent technical review precedes publication. If the candidate, archive or ref changes, repeat affected checks before claiming the result. User merge applies to the parent pin pull request; any GitHub approval follows actual branch rules.
+
+### 8.3 DEV-STORY-064 Ontology pilot release
+
+The Project Owner approved the bounded Ontology pilot in QUESTION-252, comment `20261216-160658-@project-manager`. This release applies only to DEV-STORY-064 under BD-015-12 (AC-015-10..12; BR-06,07,12). The existing G1–G7 release remains with DEVOPS-047.
+
+| ID | Given | When | Then |
+| --- | --- | --- | --- |
+| BD-015-55 | The candidate descends from the verified Compute pin `becf1e0`; accepted Ontology guide and example bytes are unchanged, and its two public QA inputs and manifest match the reviewed TESTEXEC-066 receipts. Private assessor and reader receipts remain in local QA custody under `.ept/tmp`. | QA reviews the exact candidate and historical J4/J5 evidence. | QA confirms the public hashes, guide continuity, 6/6 topic and 36/36 dimension results, and bounded local fixture and navigation checks. The private receipts may not be replayable after `.ept/tmp` cleanup; this pilot makes no live Foundry claim. |
+| BD-015-56 | Independent source and QA review accepts the four-path public candidate and its dedicated CI trigger. | DevOps publishes `feature015/release-ontology-064` through normal Git history and reads the full existing validation run. | The run succeeds for the exact ref and commit SHA with the reviewed jobs and dependencies. A failed or mismatched run blocks deployment credit. Private receipt bytes never enter the public ref or its Git ancestry. |
+| BD-015-57 | The ref, CI result, candidate SHA and prior parent pin `becf1e0` are recorded. | The user merges a reviewed parent gitlink pull request. | Parent main pins the validated Ontology SHA and remote readback matches. The prior pin remains the rollback target for a reviewed corrective pull request. |
+| BD-015-58 | The Ontology pilot passes its own evidence, offline QA, CI and pin checks. | Release status is reported. | Only DEV-STORY-064 receives bounded deployment credit. DEVOPS-047, FEATURE-015 and other stories retain their remaining integrated acceptance work. |
+
+The dedicated ref stays separate from skills `main`. Candidate `0742318` is the reviewed local starting point; any changed bytes require affected checks again. Private receipts are local and transient. The user merges the parent pin pull request after exact-ref CI; any GitHub approval follows actual branch rules.
 
 ## 9. Approval and completion
 
