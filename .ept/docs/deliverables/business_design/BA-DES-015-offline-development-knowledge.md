@@ -329,6 +329,19 @@ S9 freezes the SDK source identity, OpenAPI document version, API versions and p
 6. Publish only accepted skills content to existing GitHub repository through ticketed deployment work; verify remote revision and parent pin. Add no packaging or installation work.
 7. If publication contains a failed knowledge contract, restore the prior verified content revision through recorded corrective work, verify the remote content and rerun affected acceptance before republishing. No data or CLI migration is required.
 
+### 8.1 DEV-STORY-068 pilot release
+
+The Project Owner approved one early Production operations release in FEATURE-015 comment `20261216-144829-@project-manager`. This exception applies only to DEV-STORY-068. It narrows the sequence for BD-015-12 (AC-015-10..12; BR-06,07,12) while retaining its remote revision, parent pin and recovery outcome. The integrated G1–G7 release remains the route for every other story. DEVOPS-047 records the matching deployment decision in comment `20261216-144836-@project-manager`.
+
+| ID | Given | When | Then |
+| --- | --- | --- | --- |
+| BD-015-47 | The release candidate descends from the current parent-pinned skills revision `70494ee` and contains the reviewed Production operations page, monitoring page, incident script and its JSON fixture, plus independently reviewed support metadata and CI trigger. | QA compares the candidate with the accepted DEV-STORY-068 evidence. | QA verifies exact asset bytes, source and archive bindings, and all P01–P06 offline results on that candidate. Other story results remain pending. |
+| BD-015-48 | The dedicated release ref names the reviewed candidate and runs the existing full validation jobs. | DevOps publishes the ref through normal Git history and reads the GitHub result. | The run succeeds for the exact ref and commit SHA; its jobs, permissions and action pins match the reviewed workflow. A failed or mismatched run blocks the pilot. |
+| BD-015-49 | The skills ref is reachable and its exact SHA, CI run and prior parent pin `70494ee` are recorded. | The user merges a reviewed parent gitlink pull request. | The parent revision pins that verified skills SHA, the remote readback matches, and the recorded prior pin supports a reviewed rollback pull request if validation fails. |
+| BD-015-50 | The pilot has passed its scoped checks. | Release status is reported. | Only DEV-STORY-068 receives pilot deployment credit. DEVOPS-047 and FEATURE-015 retain all remaining integrated G1–G7 obligations; no other story is marked deployed from this pilot. |
+
+The dedicated ref does not enter skills `main`. An independent review of its exact candidate and workflow precedes publication. User merge applies to the parent pin pull request. The deployment record contains remote ref, SHA, CI run, parent merge SHA and rollback target. Failure stops credit and uses a ticketed corrective or rollback change with affected QA repeated.
+
 ## 9. Approval and completion
 
 SA-DES-014 owns technical organization, complete SDK operation/model contracts, version verification and test mechanisms. BA-DES-015 owns task coverage, reader outcomes and acceptance. Required revised design approvals are architect, Lead Developer and Project Owner. Analysis approval authorizes design work only; the owner's scope correction authorizes this design revision, not implementation.
