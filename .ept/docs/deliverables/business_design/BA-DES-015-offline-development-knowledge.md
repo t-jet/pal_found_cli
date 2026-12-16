@@ -331,7 +331,7 @@ S9 freezes the SDK source identity, OpenAPI document version, API versions and p
 
 ### 8.1 DEV-STORY-068 pilot release
 
-The Project Owner approved one early Production operations release in FEATURE-015 comment `20261216-144829-@project-manager`. This exception applies only to DEV-STORY-068. It narrows the sequence for BD-015-12 (AC-015-10..12; BR-06,07,12) while retaining its remote revision, parent pin and recovery outcome. Sections 8.2 and 8.3 define the separately approved Compute and Ontology pilots; the integrated G1–G7 release remains the route for other stories. DEVOPS-047 records the Production deployment decision in comment `20261216-144836-@project-manager`.
+The Project Owner approved one early Production operations release in FEATURE-015 comment `20261216-144829-@project-manager`. This exception applies only to DEV-STORY-068. It narrows the sequence for BD-015-12 (AC-015-10..12; BR-06,07,12) while retaining its remote revision, parent pin and recovery outcome. Sections 8.2 through 8.4 define the separately approved Compute, Ontology and Pipeline pilots; the integrated G1–G7 release remains the route for other stories. DEVOPS-047 records the Production deployment decision in comment `20261216-144836-@project-manager`.
 
 | ID | Given | When | Then |
 | --- | --- | --- | --- |
@@ -367,6 +367,19 @@ The Project Owner approved the bounded Ontology pilot in QUESTION-252, comment `
 | BD-015-58 | The Ontology pilot passes its own evidence, offline QA, CI and pin checks. | Release status is reported. | Only DEV-STORY-064 receives bounded deployment credit. DEVOPS-047, FEATURE-015 and other stories retain their remaining integrated acceptance work. |
 
 The dedicated ref stays separate from skills `main`. Candidate `0742318` is the reviewed local starting point; any changed bytes require affected checks again. Private receipts are local and transient. The user merges the parent pin pull request after exact-ref CI; any GitHub approval follows actual branch rules.
+
+### 8.4 DEV-STORY-062 Pipeline pilot release
+
+The Project Owner approved the bounded Pipeline pilot in QUESTION-253, comment `20261216-163159-@project-manager`, after the Ontology pin is verified. This release applies only to DEV-STORY-062 under BD-015-12 (AC-015-10..12; BR-06,07,12). The integrated G1–G7 release remains with DEVOPS-047.
+
+| ID | Given | When | Then |
+| --- | --- | --- | --- |
+| BD-015-59 | Parent main pins verified Ontology skills revision `0742318`; Pipeline candidate `6bb3a884` descends from it and changes only the two reviewed Pipeline guides, T05 author evidence, offline audit and dedicated CI trigger. TESTEXEC-062 has nine accepted offline cases and BUG-SUB-131 is Closed. | QA compares the candidate with the accepted source and offline test evidence. | QA confirms guide and evidence hashes, local navigation and fixture checks, and absence of the private Q202 fixture from public Git history. `T05.procedure.C05` remains PENDING until an authorized enrolled-tenant build shows failed expectation details in Builds or dataset History and Job timeline. This pilot grants no live Foundry claim. |
+| BD-015-60 | Independent source and QA review accepts the five-path public candidate and its dedicated CI trigger. | DevOps publishes `feature015/release-pipeline-062` through normal Git history and reads the full existing validation run. | The run succeeds for the exact ref and commit SHA with the reviewed jobs and dependencies. A missing, failed or mismatched run blocks deployment credit. |
+| BD-015-61 | The ref, CI result, candidate SHA and prior parent pin `0742318` are recorded. | The user merges a reviewed parent gitlink pull request. | Parent main pins the validated Pipeline SHA and remote readback matches. The prior pin remains the rollback target for a reviewed corrective pull request. |
+| BD-015-62 | The Pipeline pilot passes its own source, offline QA, CI and pin checks. | Release status is reported. | Only DEV-STORY-062 receives bounded deployment credit. TESTCASE-065, full 425-operation acceptance, DEVOPS-047, FEATURE-015 and other stories retain their remaining work. |
+
+The dedicated ref stays separate from skills `main`. Candidate `6bb3a884` is the reviewed local starting point; changed bytes require affected checks again. Private Q202 fixture bytes stay outside public Git history. User merge applies to the parent pin pull request after exact-ref CI; any GitHub approval follows actual branch rules.
 
 ## 9. Approval and completion
 
