@@ -331,7 +331,7 @@ S9 freezes the SDK source identity, OpenAPI document version, API versions and p
 
 ### 8.1 DEV-STORY-068 pilot release
 
-The Project Owner approved one early Production operations release in FEATURE-015 comment `20261216-144829-@project-manager`. This exception applies only to DEV-STORY-068. It narrows the sequence for BD-015-12 (AC-015-10..12; BR-06,07,12) while retaining its remote revision, parent pin and recovery outcome. The integrated G1–G7 release remains the route for every other story. DEVOPS-047 records the matching deployment decision in comment `20261216-144836-@project-manager`.
+The Project Owner approved one early Production operations release in FEATURE-015 comment `20261216-144829-@project-manager`. This exception applies only to DEV-STORY-068. It narrows the sequence for BD-015-12 (AC-015-10..12; BR-06,07,12) while retaining its remote revision, parent pin and recovery outcome. Section 8.2 defines the separately approved Compute pilot; the integrated G1–G7 release remains the route for other stories. DEVOPS-047 records the Production deployment decision in comment `20261216-144836-@project-manager`.
 
 | ID | Given | When | Then |
 | --- | --- | --- | --- |
@@ -341,6 +341,19 @@ The Project Owner approved one early Production operations release in FEATURE-01
 | BD-015-50 | The pilot has passed its scoped checks. | Release status is reported. | Only DEV-STORY-068 receives pilot deployment credit. DEVOPS-047 and FEATURE-015 retain all remaining integrated G1–G7 obligations; no other story is marked deployed from this pilot. |
 
 The dedicated ref does not enter skills `main`. An independent review of its exact candidate and workflow precedes publication. User merge applies to the parent pin pull request. The deployment record contains remote ref, SHA, CI run, parent merge SHA and rollback target. Failure stops credit and uses a ticketed corrective or rollback change with affected QA repeated.
+
+### 8.2 DEV-STORY-065 Compute pilot release
+
+The Project Owner approved the Compute pilot after verification of the Production pin in QUESTION-251, comment `20261216-151752-@project-manager`. Parent main merge `96bda006` pins skills revision `8680027`. This second exception applies only to DEV-STORY-065 and the BD-015-12 release outcome (AC-015-10..12; BR-06,07,12). The other G1–G7 obligations remain with the integrated release.
+
+| ID | Given | When | Then |
+| --- | --- | --- | --- |
+| BD-015-51 | The candidate descends from the verified `8680027` pin, its nine Compute guide and example files retain accepted bytes, and its three added QA archive files match the reviewed `0be15a6` evidence. | QA compares the candidate with DEV-STORY-065 and TESTEXEC-071 evidence. | QA binds C01–C08 source, reader, result and reviewer records to the exact candidate. Fresh offline probe receipts cover the runnable cases. Synthetic results do not imply a live Foundry deployment. |
+| BD-015-52 | Independent source and QA review accepts the bounded candidate and its dedicated CI trigger. | DevOps publishes a protected, reachable Compute release ref through normal Git history and reads the full existing validation run. | The run succeeds for the exact ref and commit SHA with the reviewed jobs and dependencies. A missing, failed or mismatched run blocks deployment credit. |
+| BD-015-53 | The ref, CI result, candidate SHA and prior parent pin `8680027` are recorded. | The user merges a reviewed parent gitlink pull request. | Parent main pins the validated Compute SHA and the remote readback matches. The prior pin remains the rollback target for a reviewed corrective pull request. |
+| BD-015-54 | The Compute pilot passes its own source, offline QA, CI and pin checks. | Release status is reported. | Only DEV-STORY-065 receives this pilot deployment credit. DEVOPS-047, FEATURE-015 and other stories retain their remaining acceptance work. |
+
+The Compute ref remains separate from skills `main`. Independent technical review precedes publication. If the candidate, archive or ref changes, repeat affected checks before claiming the result. User merge applies to the parent pin pull request; any GitHub approval follows actual branch rules.
 
 ## 9. Approval and completion
 
