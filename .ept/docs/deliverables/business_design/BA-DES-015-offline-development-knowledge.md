@@ -331,7 +331,7 @@ S9 freezes the SDK source identity, OpenAPI document version, API versions and p
 
 ### 8.1 DEV-STORY-068 pilot release
 
-The Project Owner approved one early Production operations release in FEATURE-015 comment `20261216-144829-@project-manager`. This exception applies only to DEV-STORY-068. It narrows the sequence for BD-015-12 (AC-015-10..12; BR-06,07,12) while retaining its remote revision, parent pin and recovery outcome. The integrated G1–G7 release remains the route for every other story. DEVOPS-047 records the matching deployment decision in comment `20261216-144836-@project-manager`.
+The Project Owner approved one early Production operations release in FEATURE-015 comment `20261216-144829-@project-manager`. This exception applies only to DEV-STORY-068. It narrows the sequence for BD-015-12 (AC-015-10..12; BR-06,07,12) while retaining its remote revision, parent pin and recovery outcome. Section 8.2 defines the separately approved Compute pilot; the integrated G1–G7 release remains the route for other stories. DEVOPS-047 records the Production deployment decision in comment `20261216-144836-@project-manager`.
 
 | ID | Given | When | Then |
 | --- | --- | --- | --- |
