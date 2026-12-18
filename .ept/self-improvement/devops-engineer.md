@@ -1,5 +1,45 @@
 # DevOps Engineer Improvement Memory
 
+## Improvement: wait for full Git worktree checkout
+
+Condition:
+- When `git worktree add` yields session before file checkout finishes
+
+Action:
+- Do poll session to exit 0, then verify clean `git status` and required test paths before lint or pytest. Don't treat registered worktree/HEAD as completed checkout.
+
+## Improvement: remove generated ticket placeholders at creation
+
+Condition:
+- When creating a DEVOPS ticket with authored acceptance criteria
+
+Action:
+- Do CLI get after create and replace generated TODO sections via documented update --description; verify readback before advancing status or publication.
+
+## Improvement: inspect public ref ancestry for private evidence
+
+Condition:
+- When publishing a scoped evidence ref with private QA receipts held locally
+
+Action:
+- Do verify every commit from protected base to candidate and exact changed paths before push; keep private assessor and expected bytes out of all pushed ancestry. Record local custody and replay limit separately from public hash commitments.
+
+## Improvement: Quote tracker comments safely in PowerShell
+
+Condition:
+- When CLI comment text contains Markdown backticks in a PowerShell command
+
+Action:
+- Do wrap entire comment text in PowerShell single quotes or omit backticks; verify `--author` survives argument parsing. Don't use double-quoted Markdown backticks, which PowerShell consumes.
+
+## Improvement: fetch rollback ref in fresh submodule
+
+Condition:
+- When verifying rollback ancestry from fresh exact-pin submodule checkout
+
+Action:
+- Do fetch prior protected release ref before `merge-base --is-ancestor`; fresh clone may have target commit only. Verify clean checkout and remote ref separately.
+
 ## Improvement: bind scanner subprocess interpreter and provider
 
 Condition:
@@ -238,7 +278,7 @@ Condition:
 
 Action:
 
-- Do build and test a clean `git archive` of final commit, confirm required precursor commits are ancestors, and use parent before first feature commit as rollback baseline. Don't copy dirty worktree files into candidate unless scope explicitly names them as release artifacts.
+- Do test clean final commit, confirm precursor ancestry, and use prior protected pin as rollback. For authorized push, send explicit `<sha>:refs/heads/<ref>` so dirty shared checkout cannot enter release. Don't stage or copy unrelated worktree files.
 
 ## Improvement: handle parent story auto-transition on DEVOPS close
 
@@ -669,4 +709,45 @@ Condition:
 
 Action:
 - Do preserve failing exact head and job log, add location-class and approved-basename diagnostics in isolated successor, and test secret-like path segments before independent review. Don't print raw metadata paths, infer hosted cause from different local OS, or relax duplicate rejection without evidence.
+
+
+## Improvement: restore stale Blocked deployment tickets
+
+Condition:
+- When release ticket is Blocked but its recorded QUESTION reached Closed and no Blocks link remains
+
+Action:
+- Do read prior-status comment and current link list, verify transition map, then restore prior status with a comment preserving remaining acceptance DoD. Don't create a new blocker for unfinished release gates when triage can continue in Open.
+
+## Improvement: inspect evidence anchors before scoped release
+
+Condition:
+- When old pinned skill content matches accepted assets but QA evidence was added later
+
+Action:
+- Do compare per-ID ledger status, whole-register candidate anchor, hash-bound artifact inventory, and verifier availability at both revisions. Scope row promotion and runner compatibility separately; don't infer release readiness from equal guide blobs.
+
+## Improvement: reanchor scoped page audit against release base
+
+Condition:
+- When a reviewed page correction comes from a branch with broader audit changes
+
+Action:
+- Do copy only the exact reviewed page blob into an isolated release descendant, recompute its URL row and whole-tree audit digest against that descendant, preserve historical rows, and require independent readback. Don't transplant the source branch's whole audit file.
+
+## Improvement: check release docs against exact candidate paths
+
+Condition:
+- When reviewed deployment docs name files in immutable release candidate
+
+Action:
+- Do compare every named artifact path with `git ls-tree` on exact candidate before parent PR. Route factual filename fixes to doc owners and re-review changed hashes; keep green skills ref unchanged.
+
+## Improvement: stage parser beside isolated skills checkout
+
+Condition:
+- When full skills tests resolve CLI parser source relative to skills worktree
+
+Action:
+- Do stage exact pinned tool worktree at test-expected sibling path and provision missing pinned parser dependencies under `.ept/tmp`; rerun full suite after host import failure. Don't report missing host package as candidate defect.
 

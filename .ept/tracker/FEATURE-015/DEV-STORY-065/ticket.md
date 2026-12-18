@@ -2,12 +2,13 @@
 id: DEV-STORY-065
 type: dev_story
 title: Author complete local Compute Module development procedures
-status: Deployment
+status: Closed
 feature_request: FEATURE-015
 epic: EPIC-015
 created: 2026-10-06
-updated: 2026-11-30
+updated: 2026-12-16
 priority: High
+resolution: Done
 assignee: python-developer
 reporter: ba
 component: skills

@@ -1,5 +1,21 @@
 # QA Engineer Improvement Memory
 
+## Improvement: expose topic meanings in public journey task
+
+Condition:
+- When one reader task covers several numbered topic IDs with private per-topic expectations
+
+Action:
+- Do put each ID and its plain topic meaning in public task before dispatch. If omitted, score frozen answer by semantic content across response and seek independent fairness review; don't fail solely on reader heading labels.
+
+## Improvement: rebind companion scope on candidate packet refresh
+
+Condition:
+- When cloning old semantic reader packet onto new full skill candidate
+
+Action:
+- Do rehash shared skill tree once, then rewrite task, packet, input-scope path/hash, output path, and selected private rubric path/hash/version for each case. Version bad draft; don't edit frozen packet in place.
+
 ## Improvement: shared guide delta is not shared operation behavior
 
 Condition:
@@ -18,7 +34,7 @@ Condition:
 
 Action:
 
-- Do version a semantic-only packet with `host_control_claim: NONE`, keep private oracle outside its public root, and obtain fresh predispatch review. Score observable task under WORK-019 with telemetry optional; don't transfer Python-process denial to outer reader or formal admission.
+- Do version a semantic-only packet with `host_control_claim: NONE`, freeze private expected outcome outside public root, and obtain fresh predispatch review. If aggregate TESTEXEC is Open, run only a scoped WORK-019 diagnostic when its own reviewed case/source prerequisites hold; keep formal status and credit pending. Score observable task with telemetry optional; don't transfer Python-process denial to outer reader.
 
 ## Improvement: archive root includes ancestor directories
 
@@ -1074,7 +1090,7 @@ Condition:
 - When current audit marks URL rows pending after inventory regeneration
 
 Action:
-- Do match path plus normalized URL against old register, then report prior illustrative or endpoint rows separately from genuinely new citations. Check actual line and context prefix; do not infer semantic acceptance from file hash equality.
+- Do match path plus normalized URL against old register, then report prior illustrative or endpoint rows separately from genuinely new citations. Check local line/context and exact upstream fragment range against claimed fields. Keep provenance PENDING when fragment omits decisive lines, even if target page works and local guidance is sufficient offline. Don't infer semantic acceptance from file hash equality.
 
 ## Improvement: separate stale audit bindings from guide failures
 
@@ -1496,7 +1512,7 @@ Condition:
 - When generated topic map matches six local guide sections and oracle decisions, but candidate or official source review remains open
 
 Action:
-- Do verify local bytes, anchors and text against one immutable current candidate. Before transient official retrieval, arrange distinct reviewer and capture full request/response representation metadata (headers, redirects, Vary, encoding, UTC time, client version, length and SHA) on first GET. Both reviewers inspect and hash same bytes; record scoped findings, then delete temporary bytes and verify absence. Keep claims PENDING when candidate differs or same-byte review cannot happen. Do not treat URL lists or local matches as official semantic PASS.
+- Do verify local bytes, anchors and text against one immutable current candidate. Before transient official retrieval, reuse any frozen ticket retrieval recipe exactly and arrange distinct reviewer. Capture full request/response representation metadata (headers, redirects, Vary, encoding, UTC time, client version, length and SHA) on first GET. Both reviewers inspect and hash same bytes; record scoped findings, then discard in-memory bytes or delete temporary bytes and verify absence. Keep claims PENDING when candidate differs or same-byte review cannot happen. Do not treat URL lists or local matches as official semantic PASS.
 
 ## Improvement: normalize formal REST evidence by domain
 
@@ -1807,7 +1823,7 @@ Condition:
 - When reviewing a repository URL audit or current-local page audit after guide bytes change
 
 Action:
-- Do compare a duplicate-aware raw-token inventory from every Git-tracked Markdown page with audit rows, preserving fence and punctuation policy. Recompute each named tree digest and current-local file hash by its own method. Keep historical source-review hashes separate from current page hashes. Keep source meaning and reader approval separate from inventory mechanics.
+- Do compare a duplicate-aware raw-token inventory from every Git-tracked Markdown page with audit rows, preserving fence and punctuation policy. Recompute each named tree digest and current-local file hash by its own method; sort serialized POSIX path/hash lines, not platform Path objects, before hashing. Keep historical source-review hashes separate from current page hashes. Keep source meaning and reader approval separate from inventory mechanics.
 - Do compare old PASS review fields with `review_history` projection after reanchor; mark changed current bytes UNCERTAIN until same-byte semantic review. Run current-page guard and full URL gate separately, reporting unrelated expected failures by ticket.
 
 ## Improvement: review immutable commit during shared worktree edits
@@ -2169,6 +2185,7 @@ Condition:
 
 Action:
 - Do bind both local sections and both source URLs in that claim. State which input or output each mechanism governs. Keep source and reader verdicts PENDING until separate review; don't infer one path from citation for the other.
+- When bounded Tech Lead source comments cover many atomic IDs, bind exact comment IDs and unchanged candidate page hashes per claim. Keep `verdict` PENDING if reviewer withheld response-byte, reader, or full-case approval; verify parsed fixture differs only by new review metadata and candidate pointers.
 
 
 ## Improvement: publish runner entry point before reader dispatch
@@ -2219,4 +2236,284 @@ Condition:
 
 Action:
 - Do review code first, then execute the original hash-verified public path under guarded runtime with bytecode disabled and post-run hashes. Keep frozen copy as evidence; don't run it from a new path that changes fixture resolution.
+
+## Improvement: read back PowerShell tracker comments
+
+Condition:
+- When posting Markdown through tracker CLI under PowerShell
+
+Action:
+- Do avoid literal backticks in a double-quoted command argument or use shell-safe quoting. Read back the comment and correct escaped control characters before citing it as evidence.
+
+## Improvement: separate failed reader causes
+
+Condition:
+- When a reader answer fails source accuracy and optional local fixtures lack dependencies
+
+Action:
+- Do preserve both observations, check rubric against exact public task and SDK model, and route task-facing lookup guidance without revealing private selector answers. Don't relabel source failure as environment blockage.
+
+## Improvement: seal shared Git skill snapshot
+
+Condition:
+- When several fresh reader packets use one candidate skill tree
+
+Action:
+- Do archive immutable commit once, verify exact file set and each Git blob before and after HEAD check, and bind one inventory digest into separate per-case public tasks and private rubrics. Don't carry an older full-tree reader packet across a changed skill tree.
+
+## Improvement: capture reader thread identity at dispatch
+
+Condition:
+- When launching fresh role-neutral reader children for evidence-bound QA
+
+Action:
+- Do capture child thread UUID from parent activity and exact UTC start/end from `read_thread` before moving to next case. If unavailable, record missing fields instead of inferring timing from tracker comments.
+
+## Improvement: preserve supplied and formal skill inventories
+
+Condition:
+- When formal Git verifier expects repository-relative skill paths but reader packet inventory uses skill-root-relative paths
+
+Action:
+- Do retain supplied inventory byte-for-byte, derive separate repository-prefixed map, and prove 1:1 path/hash equality against candidate Git blobs. If packet metadata is created after reader run, check exact governing schema before admission: current-asset-delta locator may bind original task and inventory bytes when labeled archival; Purpose supplement requires its literal supplied packet. Don't claim derived index was supplied to reader or retroactively fill pending predispatch fields.
+
+## Improvement: project private score before public receipt
+
+Condition:
+- When archiving a semantic reader score for public Git evidence
+
+Action:
+- Do retain original private score unchanged and create a separate public score with required formal keys, identical reviewed dimension names/evidence, and nonce-plus-rubric commitment. Check for pending fields and text revealing private rubric limits; don't copy provisional private score into public receipt or relabel PENDING as PASS.
+
+## Improvement: reconcile fixture identity before workflow batch
+
+Condition:
+- When combining separately passing operation fixtures into one reader workflow
+
+Action:
+- Do compare returned IDs, object types and selected fields across methods before dispatch. Freeze a new QA-owned coherent fixture when they differ; preserve isolated fixture PASS and don't claim workflow continuity.
+
+
+## Improvement: expose per-ID checks before batch review
+
+Condition:
+- When one public reader task covers several operation IDs with private per-ID rubrics
+
+Action:
+- Do map every per-ID required check and adverse-path count to exact public wording; use approved six dimension keys before sealing. Don't hide stricter per-ID cardinality in private scoring.
+
+## Improvement: preserve fixture timestamp strings in projections
+
+Condition:
+- When selecting JSON response objects from frozen fixtures for a new reader packet
+
+Action:
+- Do project with a string-preserving JSON parser, then deep-compare each selected object with source before sealing. Don't use PowerShell `ConvertFrom-Json` and `ConvertTo-Json` roundtrip; it can rewrite timestamp offsets.
+
+## Improvement: bind source review by exact URL
+
+Condition:
+- When attaching official retrieval metadata and reviewer comments to many atomic claims
+
+Action:
+- Do map each exact requested URL to its metadata SHA and exact same-body reviewer comment before fan-out to claims. Don't infer review comment from topic prefix or batch name; count and independently check every affected claim pointer.
+
+## Improvement: resolve every public task dependency before reader dispatch
+
+Condition:
+- When a reader task asks for a helper, fixture, runtime, or output path
+
+Action:
+- Do verify each named dependency exists inside supplied public roots or is explicitly reader-authored. Record unavailable runtimes in task, reseal changed bytes, and obtain predispatch rereview. Don't imply private QA code is supplied.
+
+
+## Improvement: seal original task and extracted skill inventory
+
+Condition:
+- When refreezing prior reader task for new candidate
+
+Action:
+- Do bind original supplied task digest, new public task/fixture digests, exact extracted skill file inventory, candidate and current contract digests in public manifest before predispatch review. Keep old answer/score private; verify pinned SDK fixture and empty output.
+
+
+## Improvement: SDK hostname excludes API prefix
+
+Condition:
+- When preflighting Foundry SDK 1.101.0 requests with local MockTransport
+
+Action:
+- Do configure hostname as origin only; SDK appends /api. Assert exact observed path and fail if prefix doubles.
+
+
+## Improvement: compare frozen Windows output without rewriting
+
+Condition:
+- When guarded in-process replay stdout differs from frozen reader output only by CRLF versus LF
+
+Action:
+- Do preserve both raw byte hashes, compare after CRLF-to-LF normalization, and record exact normalization. Don't edit frozen reader output or claim byte-identical replay.
+
+
+## Improvement: check formal packet schema before combined reader dispatch
+
+Condition:
+- When one fresh reader task covers several operation IDs but formal verifier later consumes per-ID supplement receipts
+
+Action:
+- Do replay verifier against each exact original packet/task/inventory shape, including list and ID-to-operation map case_ids. Check exact public file set excludes private paths and shared answer has per-ID content binding. Get reviewer approval before dispatch; preserve frozen answers if schema differs and don't invent per-ID supplied tasks afterward.
+
+## Improvement: adversarially rebind declared public paths
+
+Condition:
+- When verifier computes allowed public files from packet-declared task, inventory, or fixture paths
+
+Action:
+- Do mutate declared paths to private/rubric and private/expected, then mutate fixture digests without fixture bytes. Require packet paths equal bound observed paths, public roots stay restricted, and every declared fixture hash matches actual supplied bytes. Don't count exact-set equality alone as public/private isolation.
+
+## Improvement: test method word boundaries in shared answer excerpts
+
+Condition:
+- When multi-operation evidence verifier binds each ID to an answer excerpt by operation name
+
+Action:
+- Do test incidental substrings such as `address` for `add`, plus copied spans, before accepting method binding. Require a method token or exact API name; length and word-count thresholds alone cannot prove operation-specific content.
+
+
+## Improvement: write public JSON bytes explicitly on Windows
+
+Condition:
+- When generating Git-bound JSON evidence from Python on Windows
+
+Action:
+- Do serialize to UTF-8 bytes with one LF using Path.write_bytes, then stage and run git diff --cached --check. Path.write_text may produce CRLF and Git flags every added line.
+
+## Improvement: pin SDK overlay for offline fixture preflight
+
+Condition:
+- When workspace virtual environment SDK version differs from frozen QA source version
+
+Action:
+- Do verify package version in the exact preflight process and set a task-local PYTHONPATH to the approved cached SDK overlay. Run with `-B`, keep the public packet immutable, and record the interpreter, overlay and output hash.
+
+## Improvement: preflight typed read results with distinct selectors
+
+Condition:
+- When preparing SDK-backed reader packet for operation whose selector RID and returned RIDs have same string shape
+
+Action:
+- Do use distinct synthetic selector and result RIDs, assert serialized path and decoded typed result with pinned SDK fake transport, then assert empty result, typed denial and network-denied request through the same SDK method. Don't let one reused RID or bare socket probe hide selector/result or method-path gaps.
+
+## Improvement: review exact citations before semantic credit
+
+Condition:
+- When public reader task requests exact local paths for material SDK facts
+
+Action:
+- Do compare every cited path and heading with supplied skill bytes before scoring verification. Record shorthand paths as a scoped reader gap and seek independent fairness review; don't rewrite frozen answer.
+
+
+## Improvement: separate verifier syntax from semantic credit
+
+Condition:
+- When exact-commit replay proves packet, method-token, and score-hash checks
+
+Action:
+- Do probe irrelevant long excerpt with whole method word; report syntax result separately from human semantic relevance and immutable receipt archive. Don't grant formal credit from verifier PASS alone.
+
+## Improvement: reconcile per-claim origin before verdict promotion
+
+Condition:
+- When reviewer lists eligible claim IDs but fixture stores different evidence origins
+
+Action:
+- Do test each ID against verifier origin and required reader fields. Keep source-byte-pending or planned-unobserved rows PENDING until genuine evidence supports them; preserve reviewed map separately.
+
+## Improvement: retain fresh replay bytes separately
+
+Condition:
+- When replaying archived test commands on a new candidate
+
+Action:
+- Do save fresh command, cwd, UTC, stdout, stderr and exit bytes with hashes in a new receipt directory. Keep archived logs untouched; don't cite old logs as proof of the new run.
+
+## Improvement: rebind archived probe through exact input bytes
+
+Condition:
+- When archived QA probe uses historical temporary input path on new candidate
+
+Action:
+- Do compare every historical input file byte-for-byte with new candidate first, then execute unchanged archived probe and retain fresh receipts. Don't rewrite archived probe or count its old log as new replay.
+
+## Improvement: check actual PR approval rule
+
+Condition:
+- When writing QA release criteria for a user-merged pull request
+
+Action:
+- Do require independent technical review and apply GitHub approval only if current branch rule requires it. Don't invent another approval step.
+
+## Improvement: review inherited release wording
+
+Condition:
+- When adding a scoped pilot procedure beside an earlier pilot in the same document
+
+Action:
+- Do inspect adjacent inherited release claims against merged PR scope and new exception. Correct stale universal wording before independent hash review.
+
+
+## Improvement: keep unsupported source claims pending
+
+Condition:
+- When local guide cites an official page for a specific UI or result-inspection claim, but paired same-body review finds that page describes a different action
+
+Action:
+- Do keep the exact claim PENDING, route a scoped guide defect to its owner, and require frozen retrieval plus independent same-body review for any replacement source. Preserve historic test scores and unrelated runtime verdicts.
+
+## Improvement: rebind claim hashes by local path
+
+Condition:
+- When one topic fixture contains claims from more than one guide page
+
+Action:
+- Do update current candidate hashes only for claims whose local path names changed guide. Keep other page hashes and all frozen hashes intact; verify each per-claim path before bulk edit.
+
+## Improvement: archive original QA bytes through Git
+
+Condition:
+- When retaining frozen QA receipts with CRLF or other original byte conventions in a new Git evidence path
+
+Action:
+- Do compare every staged Git blob SHA-256 with its original receipt, use `core.whitespace=cr-at-eol` for diff check, and keep the original public packet separate from operator artifacts. Don't normalize original bytes to silence whitespace checks.
+
+## Improvement: keep private QA receipts out of public Git ancestry
+
+Condition:
+- When archiving or locally testing a frozen reader run whose assessor or expected files are private
+
+Action:
+- Do branch public projection from clean approved base and copy only reviewed public files plus hash commitments. For private fixture integration tests, copy bytes to an untracked ignored test worktree and run checks without committing. Don't commit private receipts even temporarily; a later deletion leaves them in Git history. Require controlled durable private storage before claiming reproducible archive.
+
+## Improvement: verify latest private fixture before rebinding
+
+Condition:
+- When release-readiness notes cite an old private fixture page hash
+
+Action:
+- Do inspect current reviewed fixture lineage and exact page-hash occurrences first. If current fixture already binds corrected bytes, preserve it and stage only candidate-bound public task/source checks; don't duplicate private edits from historical notes.
+
+## Improvement: report postmerge QA on active parent
+
+Condition:
+- When deployment subtask is Closed with archive-only instruction but parent story remains Resolved for independent target readback
+
+Action:
+- Do verify remote pin, clean checkout, CI and scoped evidence; record QA verdict on parent story. Don't edit closed deployment subtask or transition story outside Tech Lead/Project Owner role.
+
+## Improvement: scrub private rubric before tracker comment
+
+Condition:
+- When scoring frozen reader answer with private expected fixture
+
+Action:
+- Do write public score from task and answer evidence only; scan comment text for private expected facts before posting. Keep fairness disputes about private-only criteria in private review message.
 

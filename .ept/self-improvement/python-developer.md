@@ -828,7 +828,7 @@ Condition:
 - When a reviewed URL audit depends on tracked Markdown scan order and raw regex tokens.
 
 Action:
-- Do sort relative POSIX path parts by casefolded components with raw-part tie-breakers, then line and regex order; compare every previous occurrence object before adding rows. Rehash both raw-token scanner and sorted path:hash tree digests after any candidate merge, even when URL rows match. Check every current-page audit hash and line count too; preserve old independent reviews under history when page bytes change. Keep source review separate from QA URL disposition; leave unreviewed URLs blocking.
+- Do sort relative POSIX path parts by casefolded components with raw-part tie-breakers, then line and regex order; compare every previous occurrence object before adding rows. Rehash both raw-token scanner and sorted path:hash tree digests after any candidate merge, even when URL rows match. Recompute disposition and skill counts from exact current occurrence rows. Check every current-page audit hash and line count too; preserve old independent reviews under history when page bytes change. Keep source review separate from QA URL disposition; leave unreviewed URLs blocking.
 
 ## Improvement: Bind frozen QA stage before register carry-forward
 
@@ -836,7 +836,7 @@ Condition:
 - When archiving accepted reader evidence or rebinding a current register pointer after a guide change while historical evidence remains frozen.
 
 Action:
-- Do compare each source, behavior, example and cited page hash with exact frozen stage Git blob and public projection; record stale register hashes as separate prior values. Do not copy stale hashes into archive acceptance bindings or promote QA statuses. Run current-candidate asset and historical case-provenance checks separately; require scoped, machine-bound independent QA approval for any changed current asset before retaining formal PASS. Keep frozen manifests and nested historical review digests unchanged when current top-level pointers advance; never replace every matching digest globally.
+- Do read register from exact candidate commit with `git show <candidate>:maintainer/rest-domain-authoring-register.json` before reporting a pointer mismatch; current checkout may lag. Compare top-level current hashes with candidate blobs and nested prior review hashes with historical blobs separately. Do not copy stale hashes into archive acceptance bindings or promote QA statuses. Require scoped, machine-bound independent QA approval for changed current assets before formal PASS. Keep frozen manifests and nested historical review digests unchanged when current top-level pointers advance.
 
 ## Improvement: Preserve CRLF evidence in Git checks
 
@@ -1024,4 +1024,142 @@ Condition:
 
 Action:
 - Do state JSON and decoded Python types separately in guide prose; check the pinned alias/model definition before writing a comparison example. Rehash every current register row sharing the guide and preserve historical evidence bytes.
+
+## Improvement: Bind audit inventory to exact path set
+
+Condition:
+- When audit verifies page rows or URL rows by owner, byte hash, or local context.
+
+Action:
+- Do compare audited path set with complete current in-scope file set and raw unfenced URL occurrence Counter with current URL rows. Name any excluded page scope and inherited missing rows; never count a scoped reanchor as full audit acceptance. Test removal of final row for one owner.
+
+## Improvement: Separate source inventory from prior QA decisions
+
+Condition:
+- When a reviewed page gains source URLs while earlier URL rows retain valid QA decisions.
+
+Action:
+- Do bind every current URL to exact path, line, context and page hash; apply old QA assertions only to matching historical row identities. Keep new rows blocking until independent QA disposition, and test missing, duplicate and changed-context rows.
+
+## Improvement: Textual observed checks with structured raw run
+
+Condition:
+- When formal receipt validator requires each PASS check's `observed` field to be nonempty text, while SDK probe emits structured request/result/error objects.
+
+Action:
+- Do retain raw structured probe JSON separately, serialize each observed object deterministically into receipt text, and run validator on every receipt before Git commit.
+
+
+## Improvement: Capture process timing for technical receipts
+
+Condition:
+- When synthetic receipt records several SDK operations in one short process.
+
+Action:
+- Do capture subprocess exit/stdout, wrapper UTC start/end and monotonic elapsed; bind raw run hash. Do not rely on two in-process wall timestamps, which may share one Windows clock tick.
+
+
+## Improvement: Check batch packet verifier shape before reader dispatch
+
+Condition:
+- When approved QA task combines several operation IDs under one original public packet.
+
+Action:
+- Do test every approved packet shape (list or ID map), exact public-file set and path allowlist, actual supplied fixture bytes, candidate field names, substantive nonoverlapping per-ID answer spans and unique scores before launch. Reject private paths and copied sibling evidence. If verifier still requires unique per-ID packet, route schema decision before formal credit.
+
+
+## Improvement: Independent SDK technical oracle
+
+Condition:
+- When developer produces formal technical receipts for an operation with both distributed examples and frozen independent case literals.
+
+Action:
+- Do drive fake-transport requests and expected responses/errors from the frozen independent case; hash distributed example bytes for continuity only. Do not import its invoke, verify, or expected constants as the technical oracle.
+
+
+## Improvement: Bind tracker handoff to final committed capture
+
+Condition:
+- When a technical probe is rerun before commit and earlier output remains in conversation.
+
+Action:
+- Do read exact committed capture and receipt bytes after commit, then copy PID, UTC interval, elapsed time and hashes from that final capture into tracker comments. Label earlier overwritten attempts as exploratory, not retained evidence.
+
+## Improvement: Bind reviewed source scopes to evidence states
+
+Condition:
+- When QA-owned claims advance from source-only review to bounded reader design credit on a preserved candidate.
+
+Action:
+- Do keep QA fixture bytes fixed; validate each approved scope against verdict, source disposition, required response/reader evidence and exact reviewed claim IDs. Reject unknown or mismatched scopes in targeted tests, then run owned suite on exact descendant commit before independent review.
+
+## Improvement: Check QA score projection before formal packaging
+
+Condition:
+- When developer packages an approved multi-operation reader answer into per-ID semantic receipts.
+
+Action:
+- Do check each QA-owned public score has operation_id and unique answer_excerpt_sha256 required by current verifier before copying it into Git. If missing, ask QA for a reviewed successor; don't amend QA score or reconstruct reader packet.
+
+
+## Improvement: Use verifier evidence prefix before Git staging
+
+Condition:
+- When moving reviewed local QA or technical bytes into formal Git receipts.
+
+Action:
+- Do read verifier SUPPLEMENT_PREFIX and required nested path/hash fields before choosing archive path. Copy original bytes into that prefix, rehash, and check shared packet/score bindings; don't infer that tests/fixtures path is admissible.
+
+## Improvement: Test formal caller with operation IDs
+
+Condition:
+- When a multi-case verifier helper passes direct controls but formal rows use operation IDs
+
+Action:
+- Do call the full row verifier on a focused complete packet with operation-keyed rows. Check case-ID mapping at the caller boundary before claiming helper compatibility.
+
+
+## Improvement: Preserve QA evidence ownership during guard expansion
+
+Condition:
+- When a DEV-owned validator accepts newly reviewed QA claim IDs
+
+Action:
+- Do test the exact QA draft and keep required evidence fields fail closed. Commit only DEV-owned guard code; route missing QA bindings to QA without filling expected.json.
+
+
+## Improvement: keep operation and case IDs distinct
+
+Condition:
+- When formal verifier iterates operation-keyed rows but packet lists case IDs
+
+Action:
+- Do project approved case IDs once, bind each row's operation-to-case mapping, and test integrated multi-row path plus wrong-case rejection. Don't rely on standalone packet controls alone.
+
+
+## Improvement: Verify parent restoration after question closure
+
+Condition:
+- When a resolved QUESTION Blocks link is removed before the question reaches Closed
+
+Action:
+- Do read back parent status and incoming Blocks links. If no blocker remains but parent stays Blocked, document prior status and restore it through an allowed transition as the current assignee.
+
+
+## Improvement: Recompute audit tree with POSIX lexical order
+
+Condition:
+- When rebasing offline-knowledge-audit.json source_tree_sha256 on Windows
+
+Action:
+- Do hash every Markdown file under .agents/skills; sort relative POSIX paths lexically, then hash LF-joined path:raw-file-SHA lines with final LF. Don't use Windows Path object ordering or a pal-found-* glob; both yield wrong digest.
+
+
+## Improvement: Check current nested URL audit
+
+Condition:
+- When correcting guide URLs or line numbers in offline-knowledge-audit.json
+
+Action:
+- Do inspect both historical top-level url_occurrences and current_url_audit.occurrences. Rebind current path, URL, line and context, then verify exact inventory counts before review.
 

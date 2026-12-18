@@ -1,5 +1,45 @@
 # Architect Improvement Memory
 
+## Improvement: Bind Windows document review to Git bytes
+
+Condition:
+- When reviewed Markdown commit checks out with CRLF on Windows
+
+Action:
+- Do hash `git show <commit>:<path>` for review identity; use CRLF-aware diff check. Don't substitute worktree hash for committed blob hash.
+
+## Improvement: compare reviewed commit against parent
+
+Condition:
+- When QA validation script claims before/after scope after candidate commit
+
+Action:
+- Do inspect script's baseline ref. Compare immutable parent and candidate Git blobs; `HEAD` versus working tree after commit proves no delta.
+
+## Improvement: review scoped transplant against its parent
+
+Condition:
+- When reviewed fixes are cherry-picked onto an older release pin
+
+Action:
+- Do inspect changed paths and metadata relative to that pin, then compare selected blobs with accepted main. Don't call unrelated main-only audit history a scoped candidate change.
+
+## Improvement: review shared-page source deltas per operation
+
+Condition:
+- When one behavior page changes for several accepted operations
+
+Action:
+- Do compare historical/current register rows and exact Git bytes per operation. Check diff location and each receipt's claim IDs against its own SDK method and reviewer comment. Don't carry one method's new denial or execution claim into another method's receipt.
+
+## Improvement: distinguish supplied bytes from archive index
+
+Condition:
+- When formal reader evidence contains a post-run packet index
+
+Action:
+- Do read the exact schema section before imposing a pre-run metadata-file rule. Verify retained task and complete skill bytes equal original supplied inputs, keep post-run index labeled as locator, and require fresh run only if a required supplied artifact is absent or the schema demands it. Keep formal approval separate.
+
 ## Improvement: verify staged reader root exists before dispatch
 
 Condition:
@@ -84,6 +124,7 @@ Condition:
 
 Action:
 - Do separate existing immutable Git blobs from new captures. Verify bytes, hash, canonical URL, version, exact claim and independent reviewer before reusing historical blobs. Treat temp extracts, URLs, excerpts and hashes without bytes as discovery only. Do request one precise Project Owner policy decision for new raw evidence files. If owner declines and proposes manifest-only retention, specify exact retrieval and byte-hash convention, require contemporaneous independent semantic review, and state hash cannot replay page or prove claim meaning. Keep source PASS pending until Tech Lead accepts method against current gate or BA/Architect revise contract with owner approval.
+- Do group pending claims by exact requested URL plus effective request headers, representation and version. Reuse one transient full-body fetch across listed IDs only when two reviewers inspect and hash same bytes; retain claim-to-page IDs and metadata, not page bytes. Keep multi-page claims pending until every applicable page reviewed.
 
 ## Improvement: review Windows async guard paths separately
 
@@ -992,4 +1033,126 @@ Condition:
 
 Action:
 - Do confirm assigned reviewer role before CLI `--author`; don't infer role from parent task name or nearby memory file.
+
+
+## Improvement: review private-score ancestry
+
+Condition:
+- When public evidence replaces a provisional private score committed on an earlier branch
+
+Action:
+- Do check final branch ancestry and tree for private score bytes and rubric fields, recompute nonce commitment from retained private bytes, and compare public score dimensions with semantic receipt. Use clean ancestry before publication.
+
+
+## Improvement: compare public score keys to formal schema
+
+Condition:
+- When private semantic score becomes a public formal receipt
+
+Action:
+- Do check exact required dimension names and identical verdict/evidence values in score and semantic observation, besides hashes and nonce commitment. Mark privacy PASS and schema HOLD separately when keys differ.
+
+`n## Improvement: compare response fixtures before reader dispatch`n`nCondition:`n- When public QA packet projects selected cases from frozen response table`n`nAction:`n- Do deep-compare every selected success and error JSON object with frozen source; flag timestamp string normalization even when instants match. Rehash corrected packet and keep old packet immutable.`n
+## Improvement: review delta rows with shared receipt inventory
+
+Condition:
+- When several current-asset delta rows join one formal manifest
+
+Action:
+- Do verify each row against exact candidate Git bytes and prior tracker approvals, then pass one shared used-path set across all rows. Keep per-ID row PASS separate from aggregate manifest and formal credit.
+## Improvement: resolve every public task helper reference
+
+Condition:
+- When predispatch task asks reader to use a named local helper
+
+Action:
+- Do verify helper bytes exist in supplied public root and are hash-bound. If absent, hold dispatch until QA supplies helper or rewrites task for reader-authored work.
+
+## Improvement: bind original v2 public packet before reader
+
+Condition:
+- When a formal v2 supplement uses a fresh role-neutral reader
+
+Action:
+- Do verify original supplied public packet exists before dispatch and binds exact task, candidate, extracted skill inventory, contract digest and file set. A relative skill path or later archive index cannot replace packet bytes.
+
+## Improvement: seal private rubric before dispatch
+
+Condition:
+- When public reader packet passes hash and file-set preflight
+
+Action:
+- Do inspect private rubric status and per-ID oracle binding. Hold dispatch on `DRAFT_NOT_SEALED` even when public bytes and SDK fixture pass.
+
+## Improvement: trace network-denial preflight through named SDK call
+
+Condition:
+- When QA claims a predispatch SDK operation network-denial check
+
+Action:
+- Do verify the denied path invokes the named SDK operation through its fake transport. A bare socket denial proves only the socket guard. Keep that control preparatory and hold its operation-level claim until an exact request/error observation exists.
+
+
+## Improvement: compare run times with script order
+
+Condition:
+- When formal technical receipt records execution start and end
+
+Action:
+- Do compare timestamps with archived script sampling order and captured stdout. If start equals end despite observed multi-step work, hold timing provenance and request a fresh hash-bound run with actual UTC and monotonic elapsed; preserve old bytes.
+- Do compare tracker handoff PID, UTC interval and elapsed time with committed capture and receipt. If comment cites another run, hold approval until author binds exact preserved run; rerun only if committed capture itself fails.
+
+`n## Improvement: support reviewed shared reader packets in formal verifier`n`nCondition:`n- When approved workflow batches share original public packet, task, inventory or answer across operation IDs`n`nAction:`n- Do compare verifier singular-case fields with reviewed batch ruling before requiring reader reruns. Bind exact shared bytes and approved ID set, then require per-ID contract, result, score, receipt and role evidence. Keep single-case behavior and negative controls for missing, duplicate, extra or swapped IDs.`n
+
+## Improvement: review paired formal receipt drafts
+
+Condition:
+- When developer packages source and semantic receipts from reviewed QA scores
+
+Action:
+- Do rehash original public task, packet, answer and inventory; compare per-ID source assets with exact candidate Git blobs and register, semantic dimensions with QA score, and technical receipt with distinct roles. Recompute private nonce plus rubric commitment; confirm oracle bytes stay outside public packet and candidate Git. Test swapped IDs, missing dimensions, FAIL values and overstated execution scope in memory. Keep draft PASS separate from formal verifier and aggregate approval.
+`n## Improvement: keep Windows review worktrees shallow`n`nCondition:`n- When adding a worktree for a repository with deep REST evidence paths on Windows`n`nAction:`n- Do place it at shortest path under `.ept/tmp` and enable `core.longpaths` before checkout. If checkout fails, use existing clean worktree on a new branch; do not rely on partial checkout.`n
+## Improvement: separate technical PR review from GitHub approval
+
+Condition:
+- When a release procedure asks for independent PR review
+
+Action:
+- Do require independent technical diff review; require GitHub approval only when actual branch rules demand it. Preserve user's merge control.
+
+
+## Improvement: read full owned path scope before byte comparison
+
+Condition:
+- When deciding whether a deployed story's assets match a release pin
+
+Action:
+- Do read owning story and TESTEXEC path scopes, including sibling guide and example trees; compare every owned prefix before claiming byte continuity. Correct a scoped miss in tracker immediately.
+
+
+## Improvement: separate byte continuity from fresh fixture replay
+
+Condition:
+- When release candidate copies reviewed QA archive and unchanged guide/example bytes but archived probe embeds old transient path
+
+Action:
+- Do carry historical reader verdict only with exact source and evidence hash binding; keep old execution historical. For fresh probe claim, rematerialize identical inputs in isolated expected path, run unchanged probe with network denied, retain command/output/exit/UTC hashes. Don't require fresh reader solely for unchanged bytes.
+
+
+## Improvement: verify archived filenames in release docs
+
+Condition:
+- When release prose names reviewed evidence files copied from an archive
+
+Action:
+- Do compare every named relative path with exact candidate Git tree before approval. A correct directory and evidence hash cannot validate a wrong basename.
+
+
+## Improvement: treat publishable evidence paths as public
+
+Condition:
+- When an archive manifest labels operator or scorer files private but stages them in a public Git candidate
+
+Action:
+- Do inspect scorer scripts for expected outcomes and fixture assertions. Keep private bytes in controlled archive; require reviewed safe public projection before push. Don't infer confidentiality from directory label.
 

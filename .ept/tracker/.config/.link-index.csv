@@ -2055,3 +2055,63 @@ LINK-02665,DEV-STORY-089,BUG-SUB-115,Contains,Contains,Contained In,2026-12-12T2
 LINK-02666,BUG-SUB-127,TESTEXEC-065,RelatesTo,Relates To,Relates To,2026-12-12T23:04:46.312793,qa-engineer,Fresh Attachment.get reader and source wording defect; case-level hold only
 LINK-02667,BUG-SUB-127,DEV-065,RelatesTo,Relates To,Relates To,2026-12-12T23:04:51.841084,qa-engineer,Current candidate guide correction; formal adapter remains separately pending
 LINK-02668,DEV-STORY-083,BUG-SUB-127,Contains,Contains,Contained In,2026-12-12T23:05:38.813648,qa-engineer,Scoped Attachment decoded-size guide defect under owned REST083 story
+LINK-02670,BUG-SUB-128,TESTCASE-065,RelatesTo,Relates To,Relates To,2026-12-16T11:10:00.807142,qa-engineer,
+LINK-02671,BUG-SUB-128,TESTEXEC-065,RelatesTo,Relates To,Relates To,2026-12-16T11:10:04.644256,qa-engineer,
+LINK-02672,BUG-SUB-129,TESTEXEC-063,RelatesTo,Relates To,Relates To,2026-12-16T13:44:09.634510,qa-engineer,Independent replay at 4f82928; failed original Schedule packet and private-file negative controls.
+LINK-02674,BUG-SUB-130,DEV-065,RelatesTo,Relates To,Relates To,2026-12-16T14:36:07.930043,qa-engineer,
+LINK-02675,BUG-SUB-130,TESTEXEC-063,RelatesTo,Relates To,Relates To,2026-12-16T14:36:10.528288,qa-engineer,
+LINK-02676,DEV-STORY-068,DEVOPS-049,Contains,Contains,Contained In,2026-12-16T14:54:34.055943,devops-engineer,
+LINK-02677,DEVOPS-049,DEVOPS-047,RelatesTo,Relates To,Relates To,2026-12-16T14:54:36.379859,devops-engineer,
+LINK-02678,FEATURE-015,WORK-027,ParentChild,Is Parent Of,Is Child Of,2026-12-16T14:57:18.317871,ba,Scoped 068 business release design
+LINK-02679,WORK-027,DEVOPS-047,RelatesTo,Relates To,Relates To,2026-12-16T14:57:22.657314,ba,Owner-approved 068 release acceptance amendment
+LINK-02680,FEATURE-015,WORK-028,ParentChild,Is Parent Of,Is Child Of,2026-12-16T14:59:36.629574,architect,
+LINK-02681,WORK-028,DEVOPS-047,RelatesTo,Relates To,Relates To,2026-12-16T14:59:39.177036,architect,
+LINK-02683,FEATURE-015,WORK-030,ParentChild,Is Parent Of,Is Child Of,2026-12-16T15:20:41.713386,ba,
+LINK-02684,FEATURE-015,WORK-032,ParentChild,Is Parent Of,Is Child Of,2026-12-16T15:20:42.914774,qa-engineer,
+LINK-02685,WORK-030,DEV-STORY-065,RelatesTo,Relates To,Relates To,2026-12-16T15:20:44.108878,ba,
+LINK-02686,FEATURE-015,WORK-031,ParentChild,Is Parent Of,Is Child Of,2026-12-16T15:20:49.119911,architect,
+LINK-02687,WORK-031,DEV-STORY-065,RelatesTo,Relates To,Relates To,2026-12-16T15:20:54.830306,architect,
+LINK-02688,DEV-STORY-065,DEVOPS-050,Contains,Contains,Contained In,2026-12-16T15:29:22.180518,devops-engineer,
+LINK-02689,DEVOPS-050,DEVOPS-047,RelatesTo,Relates To,Relates To,2026-12-16T15:29:26.216502,devops-engineer,
+LINK-02690,DEVOPS-050,QUESTION-251,RelatesTo,Relates To,Relates To,2026-12-16T15:29:32.948665,devops-engineer,
+LINK-02691,DEVOPS-050,WORK-030,RelatesTo,Relates To,Relates To,2026-12-16T15:29:35.313967,devops-engineer,
+LINK-02692,DEVOPS-050,WORK-031,RelatesTo,Relates To,Relates To,2026-12-16T15:29:36.812677,devops-engineer,
+LINK-02693,DEVOPS-050,WORK-032,RelatesTo,Relates To,Relates To,2026-12-16T15:29:39.453282,devops-engineer,
+LINK-02694,FEATURE-015,WORK-033,ParentChild,Is Parent Of,Is Child Of,2026-12-16T15:36:20.500255,ba,
+LINK-02695,WORK-033,WORK-032,RelatesTo,Relates To,Relates To,2026-12-16T15:36:28.992182,ba,
+LINK-02696,DEV-STORY-062,BUG-SUB-131,Contains,Contains,Contained In,2026-12-16T15:36:32.299274,qa-engineer,
+LINK-02697,BUG-SUB-131,QUESTION-202,RelatesTo,Relates To,Relates To,2026-12-16T15:36:35.045402,qa-engineer,
+LINK-02698,BUG-SUB-131,TESTEXEC-062,RelatesTo,Relates To,Relates To,2026-12-16T15:36:38.320380,qa-engineer,
+LINK-02700,WORK-035,WORK-032,RelatesTo,Relates To,Relates To,2026-12-16T15:37:02.644629,qa-engineer,Successor correction to terminal WORK-032
+LINK-02701,WORK-035,DEVOPS-050,RelatesTo,Relates To,Relates To,2026-12-16T15:37:07.392838,qa-engineer,Prepublication parent documentation correction for bounded Compute pilot
+LINK-02702,FEATURE-015,WORK-034,ParentChild,Is Parent Of,Is Child Of,2026-12-16T15:37:07.736360,architect,
+LINK-02703,WORK-034,WORK-031,RelatesTo,Relates To,Relates To,2026-12-16T15:37:10.107228,architect,
+LINK-02704,WORK-034,DEVOPS-050,RelatesTo,Relates To,Relates To,2026-12-16T15:37:11.663548,architect,
+LINK-02705,WORK-033,WORK-031,RelatesTo,Relates To,Relates To,2026-12-16T15:37:26.000617,ba,
+LINK-02706,WORK-033,DEVOPS-050,RelatesTo,Relates To,Relates To,2026-12-16T15:37:32.045538,ba,
+LINK-02707,WORK-035,WORK-033,RelatesTo,Relates To,Relates To,2026-12-16T15:44:22.392618,qa-engineer,Index rebind and combined assembly for QA document correction
+LINK-02708,WORK-034,WORK-033,RelatesTo,Relates To,Relates To,2026-12-16T15:44:30.031541,architect,
+LINK-02710,DEV-STORY-064,DEVOPS-051,Contains,Contains,Contained In,2026-12-16T16:09:05.545300,devops-engineer,Bounded Ontology deployment child.
+LINK-02711,FEATURE-015,WORK-036,Contains,Contains,Contained In,2026-12-16T16:09:16.493066,ba,
+LINK-02712,FEATURE-015,WORK-037,Contains,Contains,Contained In,2026-12-16T16:09:21.174725,architect,
+LINK-02713,FEATURE-015,WORK-038,ParentChild,Is Parent Of,Is Child Of,2026-12-16T16:14:49.574651,qa-engineer,
+LINK-02714,DEVOPS-051,WORK-038,RelatesTo,Relates To,Relates To,2026-12-16T16:14:53.811694,qa-engineer,
+LINK-02716,DEV-STORY-062,DEVOPS-052,Contains,Contains,Contained In,2026-12-16T16:34:20.380625,devops-engineer,Bounded Pipeline deployment child under story062.
+LINK-02717,FEATURE-015,WORK-039,Contains,Contains,Contained In,2026-12-16T16:34:36.885767,ba,
+LINK-02718,DEVOPS-052,QUESTION-253,RelatesTo,Relates To,Relates To,2026-12-16T16:36:53.890547,devops-engineer,Owner approved bounded Pipeline pilot scope.
+LINK-02720,QUESTION-252,DEV-STORY-064,Question,Asks About,Has Question,2026-12-16T16:40:53.240485,tech-lead,Register resolved owner decision for scoped Ontology pilot closure.
+LINK-02721,FEATURE-015,WORK-040,Contains,Contains,Contained In,2026-12-16T16:41:04.005959,architect,
+LINK-02722,FEATURE-015,WORK-041,Contains,Contains,Contained In,2026-12-16T16:46:25.367368,qa-engineer,
+LINK-02723,FEATURE-015,WORK-042,Contains,Contains,Contained In,2026-12-16T16:49:38.196657,architect,
+LINK-02724,FEATURE-015,WORK-043,Contains,Contains,Contained In,2026-12-16T16:51:33.982969,qa-engineer,
+LINK-02726,FEATURE-015,DEV-STORY-094,Contains,Contains,Contained In,2026-12-16T16:59:43.743387,ba,
+LINK-02727,EPIC-015,DEV-STORY-094,EpicLink,Epic Link,Epic Link,2026-12-16T16:59:48.103561,ba,
+LINK-02728,FEATURE-015,DEV-STORY-095,Contains,Contains,Contained In,2026-12-16T17:00:07.245066,ba,
+LINK-02729,EPIC-015,DEV-STORY-095,EpicLink,Epic Link,Epic Link,2026-12-16T17:00:12.325638,ba,
+LINK-02730,FEATURE-015,DEV-STORY-096,Contains,Contains,Contained In,2026-12-16T17:00:28.964867,ba,
+LINK-02731,EPIC-015,DEV-STORY-096,EpicLink,Epic Link,Epic Link,2026-12-16T17:00:35.823904,ba,
+LINK-02732,WORK-044,DEV-STORY-094,RelatesTo,Relates To,Relates To,2026-12-16T17:01:35.936212,ba,
+LINK-02733,WORK-044,DEV-STORY-095,RelatesTo,Relates To,Relates To,2026-12-16T17:01:40.385647,ba,
+LINK-02734,WORK-044,DEV-STORY-096,RelatesTo,Relates To,Relates To,2026-12-16T17:01:45.068797,ba,
+LINK-02735,QUESTION-255,DEV-STORY-085,Question,Asks About,Has Question,2026-12-16T17:03:06.950232,tech-lead,Restore closed owner-decision trace for bounded Functions 085 closure
+LINK-02736,QUESTION-253,DEV-STORY-062,Question,Asks About,Has Question,2026-12-16T17:04:12.045616,tech-lead,Restore closed owner-decision trace for bounded Pipeline 062 closure

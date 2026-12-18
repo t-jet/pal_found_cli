@@ -773,13 +773,13 @@ QUESTION-177,question,Project Owner approval of offline development knowledge ar
 BA-DES-015,ba_subtask_design,Design offline development task coverage and acceptance,Closed,High,ba,project-manager,FEATURE-015,,FEATURE-015/BA-DES-015,2026-10-06,2026-10-06
 SA-DES-014,sa_subtask_design,Design local Foundry knowledge contracts and offline verification,Closed,High,architect,project-manager,FEATURE-015,,FEATURE-015/SA-DES-014,2026-10-06,2026-10-06
 DEV-STORY-061,dev_story,Route offline development tasks and audit all skill knowledge dependencies,QA,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-061,2026-10-06,2026-11-23
-DEV-STORY-062,dev_story,Author complete local Python pipeline development procedures,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-062,2026-10-06,2026-10-11
+DEV-STORY-062,dev_story,Author complete local Python pipeline development procedures,Closed,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-062,2026-10-06,2026-12-16
 DEV-STORY-063,dev_story,Author local SQL and Code Workspace development procedures,QA,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-063,2026-10-06,2026-10-11
-DEV-STORY-064,dev_story,Author local Ontology Actions and runtime Function procedures,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-064,2026-10-06,2026-12-01
-DEV-STORY-065,dev_story,Author complete local Compute Module development procedures,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-065,2026-10-06,2026-11-30
+DEV-STORY-064,dev_story,Author local Ontology Actions and runtime Function procedures,Closed,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-064,2026-10-06,2026-12-16
+DEV-STORY-065,dev_story,Author complete local Compute Module development procedures,Closed,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-065,2026-10-06,2026-12-16
 DEV-STORY-066,dev_story,Author local React OSDK and Workshop widget development procedures,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-066,2026-10-06,2026-10-11
 DEV-STORY-067,dev_story,Author local branch and cross-platform security decision procedures,QA,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-067,2026-10-06,2026-11-29
-DEV-STORY-068,dev_story,Author local production lineage monitoring and support procedures,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-068,2026-10-06,2026-12-11
+DEV-STORY-068,dev_story,Author local production lineage monitoring and support procedures,Closed,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-068,2026-10-06,2026-12-16
 DEV-STORY-069,dev_story,Author bounded local REST and SDK recipe contracts,QA,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-069,2026-10-06,2026-12-01
 DEV-STORY-070,dev_story,Verify offline semantic development completeness and publish reviewed skills,Development,High,qa-engineer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-070,2026-10-06,2026-11-21
 QUESTION-178,question,BA approval of SA-DES-014 offline development technical design,Closed,High,ba,architect,SA-DES-014,ba,SA-DES-014/QUESTION-178,2026-10-06,2026-10-06
@@ -792,7 +792,7 @@ WORK-004,workitem,Revise offline REST architecture for all SDK operations,Closed
 DEV-STORY-071,dev_story,Author offline REST SDK contracts: Admin identity and membership,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-071,2026-10-06,2026-10-28
 DEV-STORY-072,dev_story,Author offline REST SDK contracts: Admin organization authorization and markings,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-072,2026-10-06,2026-10-21
 DEV-STORY-073,dev_story,Author offline REST SDK contracts: Filesystem governance audit and application registration,Blocked,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-073,2026-10-06,2026-12-04
-DEV-STORY-074,dev_story,Author offline REST SDK contracts: Datasets across both API versions,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-074,2026-10-06,2026-10-21
+DEV-STORY-074,dev_story,Author offline REST SDK contracts: Datasets across both API versions,Closed,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-074,2026-10-06,2026-12-16
 DEV-STORY-075,dev_story,Author offline REST SDK contracts: Pipeline orchestration checkpoints and health,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-075,2026-10-06,2026-10-29
 DEV-STORY-076,dev_story,Author offline REST SDK contracts: Admin identity and membership,Duplicated,High,ba,ba,FEATURE-015,,FEATURE-015/DEV-STORY-076,2026-10-06,2026-10-06
 DEV-STORY-077,dev_story,Author offline REST SDK contracts: Legacy v1 Ontology contracts,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-077,2026-10-06,2026-11-17
@@ -803,7 +803,7 @@ DEV-STORY-081,dev_story,Author offline REST SDK contracts: v2 Ontology objects s
 DEV-STORY-082,dev_story,Author offline REST SDK contracts: Datasets across both API versions,Duplicated,High,ba,ba,FEATURE-015,,FEATURE-015/DEV-STORY-082,2026-10-06,2026-10-06
 DEV-STORY-083,dev_story,Author offline REST SDK contracts: v2 Ontology actions query attachments and typed properties,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-083,2026-10-06,2026-11-29
 DEV-STORY-084,dev_story,Author offline REST SDK contracts: Pipeline orchestration checkpoints and health,Duplicated,High,ba,ba,FEATURE-015,,FEATURE-015/DEV-STORY-084,2026-10-06,2026-10-06
-DEV-STORY-085,dev_story,Author offline REST SDK contracts: Functions REST invocation and metadata,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-085,2026-10-06,2026-10-20
+DEV-STORY-085,dev_story,Author offline REST SDK contracts: Functions REST invocation and metadata,Closed,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-085,2026-10-06,2026-12-16
 DEV-STORY-086,dev_story,Author offline REST SDK contracts: Legacy v1 Ontology contracts,Duplicated,High,ba,ba,FEATURE-015,,FEATURE-015/DEV-STORY-086,2026-10-06,2026-10-06
 DEV-STORY-087,dev_story,Author offline REST SDK contracts: AIP agents language and model operations,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-087,2026-10-06,2026-10-29
 DEV-STORY-088,dev_story,Author offline REST SDK contracts: v2 Ontology schema and interface contracts,Duplicated,High,ba,ba,FEATURE-015,,FEATURE-015/DEV-STORY-088,2026-10-06,2026-10-06
@@ -849,7 +849,7 @@ UNITTEST-065,unittest,Verify topic integration checks detect actual omissions,In
 CODEREVIEW-066,codereview,Review topic integration harness and preservation,New,High,architect,qa-engineer,DEV-STORY-070,,DEV-STORY-070/CODEREVIEW-066,2026-10-06,2026-10-06
 TESTCASE-065,testcase,Prepare source-derived topic and twenty-skill acceptance cases,Blocked,High,qa-engineer,qa-engineer,DEV-STORY-070,,DEV-STORY-070/TESTCASE-065,2026-10-06,2026-11-29
 TESTEXEC-065,testexec,Execute integrated offline topic and skills acceptance,Open,High,qa-engineer,qa-engineer,DEV-STORY-070,,DEV-STORY-070/TESTEXEC-065,2026-10-06,2026-12-12
-DEVOPS-047,devops,Publish accepted offline skills to existing GitHub repository,Blocked,High,devops-engineer,qa-engineer,DEV-STORY-070,,DEV-STORY-070/DEVOPS-047,2026-10-06,2026-12-04
+DEVOPS-047,devops,Publish accepted offline skills to existing GitHub repository,Open,High,devops-engineer,qa-engineer,DEV-STORY-070,,DEV-STORY-070/DEVOPS-047,2026-10-06,2026-12-16
 BUG-SUB-022,bug_subtask,Provide complete local Data Health configuration contracts,Closed,High,python-developer,tech-lead,DEV-STORY-048,,DEV-STORY-048/BUG-SUB-022,2026-10-06,2026-10-07
 DESIGN-067,design,DEV-STORY-064: Finalize technical grooming,Closed,High,tech-lead,tech-lead,DEV-STORY-064,,DEV-STORY-064/DESIGN-067,2026-10-06,2026-10-06
 DEV-067,development,DEV-STORY-064: Author offline Ontology and runtime Functions,Closed,High,python-developer,tech-lead,DEV-STORY-064,,DEV-STORY-064/DEV-067,2026-10-06,2026-11-29
@@ -1232,3 +1232,37 @@ QUESTION-250,question,Approve bounded OP04 AC3 verification route,Closed,High,pr
 BUG-SUB-125,bug_subtask,Widget authoring register retains two stale guide digests,Closed,High,python-developer,qa-engineer,DEV-STORY-069,,DEV-STORY-069/BUG-SUB-125,2026-12-12,2026-12-12
 BUG-SUB-126,bug_subtask,Widget dev manifest guide leaves discovered authorization nesting implicit,Closed,High,python-developer,qa-engineer,DEV-STORY-091,,DEV-STORY-091/BUG-SUB-126,2026-12-12,2026-12-12
 BUG-SUB-127,bug_subtask,Attachment sizeBytes guide conflates wire string and decoded integer,Closed,High,python-developer,qa-engineer,DEV-STORY-083,,DEV-STORY-083/BUG-SUB-127,2026-12-12,2026-12-12
+BUG-SUB-128,bug_subtask,Widget pinned source fragments omit authorization lines,Closed,High,python-developer,qa-engineer,DEV-STORY-091,,DEV-STORY-091/BUG-SUB-128,2026-12-16,2026-12-16
+BUG-SUB-129,bug_subtask,Multi-ID verifier rejects approved Schedule packet and permits private public files,Closed,High,python-developer,qa-engineer,DEV-STORY-093,,DEV-STORY-093/BUG-SUB-129,2026-12-16,2026-12-16
+BUG-SUB-130,bug_subtask,Formal supplement integration passes operation ID to case-ID batch verifier,Closed,High,python-developer,qa-engineer,DEV-STORY-093,,DEV-STORY-093/BUG-SUB-130,2026-12-16,2026-12-16
+WORK-027,workitem,Define 068 scoped pilot business release acceptance,Closed,High,ba,ba,FEATURE-015,,FEATURE-015/WORK-027,2026-12-16,2026-12-16
+WORK-028,workitem,Amend 068 dedicated-ref technical release design,Closed,High,architect,architect,FEATURE-015,,FEATURE-015/WORK-028,2026-12-16,2026-12-16
+WORK-029,workitem,Define 068 scoped pilot QA release checks,Closed,High,qa-engineer,qa-engineer,FEATURE-015,,FEATURE-015/WORK-029,2026-12-16,2026-12-16
+DEVOPS-049,devops,Publish bounded Production guidance pilot on dedicated skills ref,Closed,High,devops-engineer,devops-engineer,DEV-STORY-068,,DEV-STORY-068/DEVOPS-049,2026-12-16,2026-12-16
+QUESTION-251,question,Approve bounded Compute 065 pilot after Production 068 pin,Closed,High,project-manager,project-manager,DEV-STORY-065,project-owner,DEV-STORY-065/QUESTION-251,2026-12-16,2026-12-16
+WORK-030,workitem,Define Compute 065 scoped pilot business release acceptance,Closed,High,ba,ba,FEATURE-015,,FEATURE-015/WORK-030,2026-12-16,2026-12-16
+WORK-031,workitem,Amend Compute 065 scoped technical release design,Closed,High,architect,architect,FEATURE-015,,FEATURE-015/WORK-031,2026-12-16,2026-12-16
+WORK-032,workitem,Define Compute 065 scoped pilot QA release checks,Closed,High,qa-engineer,qa-engineer,FEATURE-015,,FEATURE-015/WORK-032,2026-12-16,2026-12-16
+DEVOPS-050,devops,Publish bounded Compute 065 pilot on dedicated skills ref,Closed,High,devops-engineer,devops-engineer,DEV-STORY-065,,DEV-STORY-065/DEVOPS-050,2026-12-16,2026-12-16
+WORK-033,workitem,Rebind Compute QA document index after probe path correction,Closed,High,ba,ba,FEATURE-015,,FEATURE-015/WORK-033,2026-12-16,2026-12-16
+BUG-SUB-131,bug_subtask,T05 testing guide cites preview for build expectation report,Closed,High,python-developer,qa-engineer,DEV-STORY-062,,DEV-STORY-062/BUG-SUB-131,2026-12-16,2026-12-16
+WORK-034,workitem,Correct Compute pilot probe archive path in SA design,Closed,High,architect,architect,FEATURE-015,,FEATURE-015/WORK-034,2026-12-16,2026-12-16
+WORK-035,workitem,Correct Compute 065 QA archive filename in release procedure,Closed,High,qa-engineer,qa-engineer,FEATURE-015,,FEATURE-015/WORK-035,2026-12-16,2026-12-16
+QUESTION-252,question,Approve bounded Ontology 064 dedicated-ref pilot,Closed,High,project-manager,project-manager,DEV-STORY-064,project-owner,DEV-STORY-064/QUESTION-252,2026-12-16,2026-12-16
+DEVOPS-051,devops,Publish bounded Ontology 064 pilot on dedicated skills ref,Closed,High,devops-engineer,devops-engineer,DEV-STORY-064,,DEV-STORY-064/DEVOPS-051,2026-12-16,2026-12-16
+WORK-036,workitem,Document bounded Ontology 064 pilot acceptance,Closed,High,ba,ba,FEATURE-015,,FEATURE-015/WORK-036,2026-12-16,2026-12-16
+WORK-037,workitem,Document Ontology 064 bounded pilot technical release,Closed,High,architect,architect,FEATURE-015,,FEATURE-015/WORK-037,2026-12-16,2026-12-16
+WORK-038,workitem,Define Ontology 064 scoped pilot QA release checks,Closed,High,qa-engineer,qa-engineer,FEATURE-015,,FEATURE-015/WORK-038,2026-12-16,2026-12-16
+QUESTION-253,question,Approve bounded Pipeline 062 dedicated-ref pilot after Ontology pin,Closed,High,project-manager,project-manager,DEV-STORY-062,project-owner,DEV-STORY-062/QUESTION-253,2026-12-16,2026-12-16
+DEVOPS-052,devops,Publish bounded Pipeline 062 pilot on dedicated skills ref,Closed,High,devops-engineer,devops-engineer,DEV-STORY-062,,DEV-STORY-062/DEVOPS-052,2026-12-16,2026-12-16
+WORK-039,workitem,Document bounded Pipeline 062 pilot business release acceptance,Closed,High,ba,ba,FEATURE-015,,FEATURE-015/WORK-039,2026-12-16,2026-12-16
+QUESTION-254,question,Approve bounded same-pin Dataset 074 deployment closure,Closed,High,project-manager,project-manager,DEV-STORY-074,project-owner,DEV-STORY-074/QUESTION-254,2026-12-16,2026-12-16
+WORK-040,workitem,Document bounded Pipeline 062 technical release procedure,Closed,High,architect,architect,FEATURE-015,,FEATURE-015/WORK-040,2026-12-16,2026-12-16
+WORK-041,workitem,Document bounded Pipeline 062 QA release procedure,Closed,High,qa-engineer,qa-engineer,FEATURE-015,,FEATURE-015/WORK-041,2026-12-16,2026-12-16
+WORK-042,workitem,Design added Python transform and Virtual Tables workflows,In Progress,High,architect,architect,FEATURE-015,,FEATURE-015/WORK-042,2026-12-16,2026-12-16
+WORK-043,workitem,Design offline QA acceptance for added Python transform and Virtual Tables workflows,In Progress,High,qa-engineer,qa-engineer,FEATURE-015,,FEATURE-015/WORK-043,2026-12-16,2026-12-16
+WORK-044,workitem,Add Python transform and Virtual Tables business scope,In Progress,High,ba,ba,FEATURE-015,,FEATURE-015/WORK-044,2026-12-16,2026-12-18
+QUESTION-255,question,Approve bounded same-pin Functions 085 deployment closure,Closed,High,project-manager,project-manager,DEV-STORY-085,project-owner,DEV-STORY-085/QUESTION-255,2026-12-16,2026-12-16
+DEV-STORY-094,dev_story,Document offline Python library discovery and sharing,Open,High,architect,ba,FEATURE-015,,FEATURE-015/DEV-STORY-094,2026-12-16,2026-12-16
+DEV-STORY-095,dev_story,Document advanced Python transforms and Spark metadata offline,Open,High,architect,ba,FEATURE-015,,FEATURE-015/DEV-STORY-095,2026-12-16,2026-12-16
+DEV-STORY-096,dev_story,Document Transforms Virtual Tables and provider pushdown offline,Open,High,architect,ba,FEATURE-015,,FEATURE-015/DEV-STORY-096,2026-12-16,2026-12-16

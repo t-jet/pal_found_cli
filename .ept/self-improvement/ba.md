@@ -422,3 +422,20 @@ Action:
 - Do keep scoped preparation PASS separate from missing source, technical, reader, scorer and approval receipts; don't promote formal credit from a preflight.
 - When several operations share changed page, do compare frozen per-operation tasks and historical expectations against each private claim field; require scope override or revised commitments if shared-page sentence leaks create-only criterion into other scores.
 
+
+## Improvement: assemble reviewed design files without pin
+
+Condition:
+- When BA owns index for independently reviewed BA, SA and QA release amendments
+
+Action:
+- Do restore only owned reviewed file paths from exact commits into clean parent-based docs branch; verify each SHA-256, index link and review ID. Check cumulative four-file diff, clean worktree and unchanged gitlink before handing release owner the candidate.
+
+## Improvement: name manifest hash indirection exactly
+
+Condition:
+- When public release prose describes commitments to private QA receipts
+
+Action:
+- Do inspect actual public manifest fields and state whether it hashes private files directly or hashes a private archive manifest. Keep private bytes and scores out of public Git history; rebind review and index hashes after any wording correction.
+

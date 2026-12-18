@@ -1,5 +1,13 @@
 # Tech Lead — Improvement Memory
 
+## Improvement: validate digest syntax and bytes
+
+Condition:
+- When predispatch manifest repeats a shared inventory digest across packet, rubric and comments
+
+Action:
+- Do recompute digest from exact inventory file and check 64-hex syntax; matching copied fields can all share one malformed value. Hold dispatch until versioned seal is rebound.
+
 ## Improvement: distinguish wire serialization from decoded SDK types
 
 Condition:
@@ -1622,7 +1630,7 @@ Condition:
 - When reviewing isolated skills candidate while shared checkout HEAD differs
 
 Action:
-- Do verify adopted candidate from owner or manager record, then compare exact relevant Git blobs against frozen packet. For multi-case packet preflight, rehash each public task, private rubric, contract, SDK source and manifest; recompute shared skill inventory and tree digest, and check output absence before a scoped PASS. Run inventory checks at bound revision. Shared checkout HEAD may be another branch; don't call its drift a candidate blocker or infer release readiness. If tracker verdict names wrong candidate, correct same comment in place and read back.
+- Do verify adopted candidate from owner or manager record, then compare exact relevant Git blobs against frozen packet. For multi-case packet preflight, rehash each public task, private rubric, contract, SDK source and manifest; recompute shared skill inventory and tree digest, and check output absence before a scoped PASS. Run inventory checks at bound revision. For QA-only verdict promotion, run focused ancestry gate; if fixture branch lacks candidate ancestor or skill tree differs, hold and transplant reviewed fixture bytes onto candidate descendant before rerun. Shared checkout HEAD may be another branch; don't call its drift a candidate blocker or infer release readiness. If tracker verdict names wrong candidate, correct same comment in place and read back.
 
 ## Improvement: treat WSL wrapper exit separately from Linux cleanup
 
@@ -1714,7 +1722,7 @@ Condition:
 - When private rubric requires a fact, citation or future prerequisite during reader predispatch or scoring
 
 Action:
-- Do compare each mandatory rubric statement with exact public task and local guide. Make unasked facts advisory or amend public task before dispatch; rehash packet. At scoring, don't fail omitted detail that task never requested; preserve frozen answer and prior score.
+- Do compare each mandatory rubric statement with exact public task and local guide. Make unasked facts advisory or amend public task before dispatch. When old and new rubric coexist, bind selected path and hash in private manifest before reader launch. At scoring, don't fail omitted detail task never requested; preserve frozen answer and prior score.
 
 ## Improvement: gate historical and current asset deltas separately
 
@@ -1857,3 +1865,130 @@ Condition:
 Action:
 - Do review frozen copy by hash, then run original exact-hash public path read-only under QA guard. Rehash afterward. Do not execute relocated copy when path changes fixture resolution.
 
+## Improvement: check complete audit path inventory
+
+Condition:
+- When a provenance guard validates many files across a fixed owner set
+
+Action:
+- Do compare exact recorded path set with actual or approved path set; owner equality and unique paths alone permit missing rows. Seed one deleted-row control from an owner with multiple files.
+
+## Improvement: review parallel audit registers after page reanchor
+
+Condition:
+- When QA reanchors candidate page hashes and URL rows in one fixture while another audit register tracks same pages
+
+Action:
+- Do verify both registers against exact candidate path, line and URL; run focused fixture checks plus broad audit test. Keep scoped reanchor PASS separate from stale sibling register HOLD.
+
+## Improvement: verify audit ancestor tree before reanchor
+
+Condition:
+- When audit metadata names an ancestor commit while QA fixture binds a newer candidate
+
+Action:
+- Do compare exact relevant Git subtree IDs and audit row inventory first; don't rewrite ancestor field when subtree bytes match. Rebind QA fixture separately, then review changed audit rows and formal projection before verdict promotion.
+
+## Improvement: distinguish supplied packet from archive index
+
+Condition:
+- When Git evidence packages a reader task and skill inventory after reader dispatch
+
+Action:
+- Do compare archived task and every skill blob with frozen supplied bytes, then check whether packet index itself was reader input. Keep scoped receipt integrity PASS separate from formal packet admission when approved schema requires supplied packet bytes; route exact interpretation to Architect and QA.
+
+
+## Improvement: score undisclosed topic IDs by meaning
+
+Condition:
+- When public multi-topic task lists IDs without mapping them to topics but private rubric has a mapping
+
+Action:
+- Do score frozen response by semantic content across all sections with per-topic citations; don't penalize heading IDs the reader could not know. Require explicit public ID mapping in future packets before dispatch.
+
+
+## Improvement: keep static review scope narrow
+
+Condition:
+- When frozen offline reader answer contains live SDK call snippets but no executable module
+
+Action:
+- Do inspect snippets for unsafe effects and private references, then approve only static scoring handoff. Don't execute snippets against tenant or infer runnable, semantic or formal credit from prose.
+
+
+## Improvement: scope verification plans to supplied fixtures
+
+Condition:
+- When public task requests verification read but supplies no read response and reviewed rubric accepts authored plan
+
+Action:
+- Do score plan against exact requested wording and rubric; state no GET or tenant state observed. Don't transfer plan PASS into executed verification or formal credit.
+
+
+## Improvement: review shared-packet verifier at full evidence boundary
+
+Condition:
+- When formal verifier adds multi-ID shared reader packet support
+
+Action:
+- Do replay original packet shapes and tamper task, inventory, fixture digests and public paths. Require exact supplied-file inventory, including task and synthetic fixture bytes; reject private paths even when declared in public set. Probe method-token boundaries with longer unrelated words (`address` for `add`) and long irrelevant spans; length plus substring is not substantive evidence. Bind each per-ID score to a distinct original answer span and require independent semantic review. Helper-only PASS does not prove full receipt admission.
+## Improvement: validate scorer candidate identity
+
+Condition:
+- When independent semantic score repeats a candidate commit from packet and task
+
+Action:
+- Do check exact 40-character candidate SHA against Git, packet, task and rubric before formal admission; semantic PASS can remain scoped when score metadata alone is wrong. Preserve original score digest and request metadata-only correction plus independent rebind.
+
+## Improvement: review complete story asset closure before scoped release
+
+Condition:
+- When proposing release from a pinned ancestor using one accepted guide correction
+
+Action:
+- Do diff all story-owned contracts, guides and examples plus shared model/navigation trees against accepted revision; follow local links and fixture reads. Check QA manifest and ledger presence at pinned commit. One page blob match cannot carry full story QA.
+
+## Improvement: review exact committed candidate
+
+Condition:
+- When QA staging checkout remains at ancestor with uncommitted fixture while a reviewed candidate commit exists
+
+Action:
+- Do test a clean detached worktree at the exact candidate SHA; don't treat dirty staging checkout results as candidate evidence.
+
+
+## Improvement: review exact release-ref CI trigger
+
+Condition:
+- When scoped release uses dedicated branch outside default-branch PR flow
+
+Action:
+- Do compare committed workflow to reviewed parent, confirm exact branch filter and unchanged jobs/pins, then require push event/ref/head SHA and green full job readback before release. Keep local suite and trigger design separate from actual CI.
+
+## Improvement: distinguish dependency milestone from story closure
+
+Condition:
+- When scoped deployment has a `DependsOn` edge to a nonterminal shared-navigation story
+
+Action:
+- Do read original dependency comments and approved release amendment, verify exact prerequisite milestone and current pinned bytes, then request independent workflow interpretation before changing the edge or closing the story. Keep integrated acceptance open.
+
+
+## Improvement: review assembled release docs by blob
+
+Condition:
+- When independently reviewing multi-owner release docs assembled on parent main
+
+Action:
+- Do compare each deliverable Git blob and SHA-256 with exact reviewed successor, verify index links and review IDs, inspect cumulative changed paths and inherited scope wording, then confirm unchanged gitlink and clean diff. Keep docs PASS separate from remote CI and deployment credit.
+- Do also CLI-read owning DEVOPS ticket body before final GO; generated TODO sections can remain after the Git candidate passes. Have assignee remove placeholders, then read back exact ticket before release handoff.
+
+## Improvement: reconcile audit aggregates after URL edit
+
+Condition:
+- When guide edit changes URL occurrence inventory in audit JSON
+
+Action:
+- Do recount disposition and skill totals from occurrence rows and recompute declared current source-tree digest; hold metadata review if rows and aggregates diverge. Preserve historical scan fields only with explicit historical labeling.
+- Do also recheck candidate/source-ancestor and reanchor-scope labels after combining reviewed corrections; accurate counters can coexist with stale provenance prose.
+- Do inspect URL occurrence rows for every changed guide. Compare each saved line and context to exact committed page even when URL count and source-tree digest pass; guide insertions can leave location rows stale.

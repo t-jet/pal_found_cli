@@ -2,12 +2,13 @@
 id: DEV-STORY-074
 type: dev_story
 title: 'Author offline REST SDK contracts: Datasets across both API versions'
-status: Deployment
+status: Closed
 feature_request: FEATURE-015
 epic: EPIC-015
 created: 2026-10-06
-updated: 2026-10-21
+updated: 2026-12-16
 priority: High
+resolution: Done
 assignee: python-developer
 reporter: ba
 component: skills

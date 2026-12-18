@@ -2,9 +2,9 @@
 id: DEVOPS-047
 type: devops
 title: Publish accepted offline skills to existing GitHub repository
-status: Blocked
+status: Open
 created: 2026-10-06
-updated: 2026-12-04
+updated: 2026-12-16
 priority: High
 assignee: devops-engineer
 reporter: qa-engineer

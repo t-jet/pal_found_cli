@@ -1,0 +1,7 @@
+Subject: GroupMember technical timing correction for independent rereview
+Created: 2026-12-16T13:27:33
+Updated: 2026-12-16T13:27:33
+---
+## F071-09 and F071-11 fresh technical run
+
+Preserved prior commit 93fad2f unchanged. Descendant 672f645a45b6cee1017c2c2b10c1b12bb9946636 adds five new public-safe artifacts under tests/fixtures/offline/rest-acceptance/evidence/purpose-contract-v2/groupmember-tech. Exact archived observe.py hash bdc7f4c8 was checked before a fresh D:/app/Python/python.exe -B subprocess run. Captured exit 0, stdout and empty stderr in execution_v2.json SHA-256 aa2c64f614c4a92a52d31c0f14f6bcd4e54a34da230d793d03bc8a7693bef778. Wrapper UTC 2026-12-16T11:26:31.749206+00:00 to 11:26:32.246405+00:00, monotonic elapsed 496548100 ns. Raw observation SHA-256 cb9d7cc75f5d309a2cd6f4639cc0b7a4e0c6318b278cd52a3452a93bacec1187 has distinct in-process UTC 11:26:32.212184 to 11:26:32.213184 and PID 6964. New F071-09 receipt SHA-256 cd45355fb5c38931864259c6af7330380160c1d87a0ce7af759921d08bc87906; F071-11 238f39e0921404f4014dbd7f2da4b7150d855e94394ae768c630654f235b8918. Both bind packet/task/inventory, candidate, SDK source, old/new contract, behavior/example and captured run. Focused receipt shape and positive timing checks PASS; diff check PASS, worktree clean. Synthetic scope only. Request narrow independent Architect timing/source rereview before formal approval; no tenant or G7 claim.
