@@ -131,6 +131,28 @@ def test_recovery_denies_repeat(recovery_context):
     assert path.read_bytes() == b"original ticket bytes"
 
 
+@pytest.mark.parametrize("mutation", ["status", "prior", "link", "qa", "question"])
+def test_recovery_rechecks_after_attempt_comment(recovery_context, monkeypatch, mutation):
+    state, rows, links, tickets, path = recovery_context
+
+    def mutate_after_audit(*args):
+        if mutation == "status":
+            tickets["DEV-STORY-099"]["status"] = "Deployment"
+        elif mutation == "prior":
+            state["prior_status"] = "QA"
+        elif mutation == "link":
+            links.pop()
+        elif mutation == "qa":
+            tickets["TESTEXEC-089"]["status"] = "Open"
+        else:
+            tickets["QUESTION-256"]["status"] = "Closed"
+
+    monkeypatch.setattr(recovery, "create_comment", mutate_after_audit)
+    with pytest.raises(ValidationError, match="state changed"):
+        _recover()
+    assert path.read_bytes() == b"original ticket bytes"
+
+
 def test_recovery_rolls_back_comment_failure(recovery_context, monkeypatch):
     _, _, _, _, path = recovery_context
     monkeypatch.setattr(recovery, "create_comment", lambda *args: (_ for _ in ()).throw(OSError("injected")))

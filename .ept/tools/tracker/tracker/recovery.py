@@ -59,6 +59,7 @@ def recover_dev_story_099(ticket_id: str, expected: str, target: str, reason: st
         if any(row["type"] == "devops" and get_ticket(row["id"])["status"] == "Closed" for row in children):
             raise ValidationError("Recovery denied after completed deployment")
         links = read_link_index()
+        links_snapshot = [dict(link) for link in links]
         if not any(
             link.get("link_type") == "Question"
             and link.get("source_ticket") == "QUESTION-256"
@@ -81,6 +82,17 @@ def recover_dev_story_099(ticket_id: str, expected: str, target: str, reason: st
             raise ValidationError("Recovery requires active QUESTION-256 blocker")
 
         create_comment(ticket_id, author, "Stage recovery attempt", f"Attempting to change saved prior status {expected} to {target} while Blocked and QUESTION-256 remain. Reason: {reason.strip()}. Verify result with CLI get before closing the question.")
+        fresh = get_ticket(ticket_id)
+        fresh_metadata, _ = parse_ticket_file(fresh)
+        if (
+            fresh["status"] != "Blocked"
+            or fresh_metadata.get("prior_status") != expected
+            or read_link_index() != links_snapshot
+            or any(get_ticket(row["id"])["status"] != "Closed" for row in qa)
+            or any(row["type"] == "devops" and get_ticket(row["id"])["status"] == "Closed" for row in children)
+            or get_ticket("QUESTION-256")["status"] in {"Closed", "Done", "Canceled", "Rejected", "Duplicated"}
+        ):
+            raise ValidationError("Recovery state changed after audit attempt; no replacement made")
         metadata["prior_status"] = target
         _write_pending_atomically(ticket, metadata, body)
         persisted, _ = parse_ticket_file(get_ticket(ticket_id))

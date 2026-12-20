@@ -178,6 +178,10 @@ question only after the saved status reads `Deployment`. The command records an
 attempt comment before replacing the ticket file; a failed invocation can leave
 that attempt comment without a state change. A second invocation after successful
 replacement is rejected and reports the stored prior status.
+The command rereads ticket, QA, Question and link state after its attempt comment
+and rejects changes detected before replacement. The final reread-to-replace
+interval still relies on the serialized maintenance window; this is not a
+general concurrency guarantee or a power-loss durability claim.
 
 **Repeatable options**: `--field` can be specified multiple times to update multiple optional fields in a single command.
 
