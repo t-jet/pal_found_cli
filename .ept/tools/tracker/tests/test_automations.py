@@ -64,6 +64,27 @@ def _prior_status_from_file(ticket_id: str) -> str:
 
 
 class TestAllChildrenReachStatus:
+    def test_child_completion_advances_only_one_stage(self, auto_tracker_env):
+        """A closed child cannot consume two consecutive parent stages."""
+        cfg = get_runtime_config()
+        rules = cfg["ticket_specs"]["task"]["automatic_transitions"]
+        rules.append({
+            "rule": "all_children_reach_status",
+            "child_filter": {"types": ["workitem"]},
+            "child_statuses": ["Closed"],
+            "source_status": "Resolved",
+            "target_status": "Closed",
+        })
+        parent_id = _make_task("Two stages")
+        update_ticket(parent_id, "tester", status="Open")
+        update_ticket(parent_id, "tester", status="In Progress")
+        child_id = _make_workitem(parent_id)
+        update_ticket(child_id, "tester", status="Open")
+        update_ticket(child_id, "tester", status="In Progress")
+        update_ticket(child_id, "tester", status="Resolved")
+        update_ticket(child_id, "tester", status="Closed")
+        assert _status(parent_id) == "Resolved"
+
     def test_all_children_terminal_fires(self, auto_tracker_env):
         parent_id = _make_task()
         update_ticket(parent_id, "tester", status="Open")

@@ -71,6 +71,7 @@ def evaluate_automatic_transitions(
 
     transitions: list[str] = []
     links = read_link_index()
+    initial_status = ticket["status"]
 
     for rule in rules:
         if not isinstance(rule, dict):
@@ -78,6 +79,11 @@ def evaluate_automatic_transitions(
         rule_type = rule.get("rule")
         if rule_type not in _RULE_TYPES:
             continue  # silently skip unknown rules
+        if rule_type == "all_children_reach_status":
+            # A child completion can advance one stage. Later stage rules need
+            # their own child event; closed older children cannot skip a stage.
+            if event != "child_status_changed" or get_ticket(ticket_id)["status"] != initial_status:
+                continue
 
         try:
             _process_rule(
@@ -204,8 +210,9 @@ def _process_rule(
     transitions.append(transition_desc)
 
     # Recursive chaining
-    chained = evaluate_automatic_transitions(ticket_id, "ticket_updated", _depth=depth + 1)
-    transitions.extend(chained)
+    if rule_type != "all_children_reach_status":
+        chained = evaluate_automatic_transitions(ticket_id, "ticket_updated", _depth=depth + 1)
+        transitions.extend(chained)
 
 
 # ── Rule evaluators ──────────────────────────────────────────────────────────
