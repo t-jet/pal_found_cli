@@ -1,0 +1,101 @@
+"""Tests for the bounded DEV-STORY-099 recovery command."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from tracker import recovery
+from tracker.exceptions import ValidationError
+
+
+@pytest.fixture()
+def recovery_context(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    """Provide isolated ticket state without reading production tracker data."""
+    from contextlib import nullcontext
+
+    state = {"prior_status": "Resolved", "status": "Blocked"}
+    path = tmp_path / "ticket.md"
+    path.write_bytes(b"original ticket bytes")
+    rows = [
+        {"id": "TESTCASE-099", "parent": "DEV-STORY-099", "type": "testcase", "status": "Closed"},
+        {"id": "TESTEXEC-089", "parent": "DEV-STORY-099", "type": "testexec", "status": "Closed"},
+        {"id": "DEVOPS-056", "parent": "DEV-STORY-099", "type": "devops", "status": "Canceled"},
+    ]
+    links = [{"link_type": "Blocks", "source_ticket": "QUESTION-256", "target_ticket": "DEV-STORY-099"}]
+    tickets = {
+        "DEV-STORY-099": {"id": "DEV-STORY-099", "type": "dev_story", "status": "Blocked"},
+        "QUESTION-256": {"id": "QUESTION-256", "type": "question", "status": "In Progress", "parent": "DEV-STORY-099"},
+    }
+    tickets.update({row["id"]: row for row in rows})
+    monkeypatch.setattr(recovery, "interprocess_lock", lambda _: nullcontext())
+    monkeypatch.setattr(recovery, "get_ticket", tickets.__getitem__)
+    monkeypatch.setattr(recovery, "read_index", lambda: rows)
+    monkeypatch.setattr(recovery, "read_link_index", lambda: links)
+    monkeypatch.setattr(recovery, "ticket_file_path", lambda _: path)
+    monkeypatch.setattr(recovery, "parse_ticket_file", lambda _: (dict(state), "body"))
+    monkeypatch.setattr(recovery, "write_ticket_file", lambda _, metadata, __: path.write_bytes(str(metadata).encode()))
+    monkeypatch.setattr(recovery, "create_comment", lambda *args: None)
+    return state, rows, links, tickets, path
+
+
+def _recover() -> None:
+    recovery.recover_dev_story_099("DEV-STORY-099", "Resolved", "Deployment", "QA closed before release", "python-developer")
+
+
+def test_recovery_keeps_blocked_and_rebases_prior_status(recovery_context):
+    _, _, links, tickets, path = recovery_context
+    _recover()
+    assert tickets["DEV-STORY-099"]["status"] == "Blocked"
+    assert links[0]["source_ticket"] == "QUESTION-256"
+    assert b"'prior_status': 'Deployment'" in path.read_bytes()
+
+
+def test_recovery_allows_no_devops_child(recovery_context):
+    _, rows, _, _, path = recovery_context
+    rows[:] = [row for row in rows if row["type"] != "devops"]
+    _recover()
+    assert b"'prior_status': 'Deployment'" in path.read_bytes()
+
+
+@pytest.mark.parametrize("expected,target", [("QA", "Deployment"), ("Resolved", "Closed")])
+def test_recovery_denies_wrong_transition(recovery_context, expected, target):
+    _, _, _, _, path = recovery_context
+    with pytest.raises(ValidationError):
+        recovery.recover_dev_story_099("DEV-STORY-099", expected, target, "reason", "tester")
+    assert path.read_bytes() == b"original ticket bytes"
+
+
+def test_recovery_denies_wrong_prior_status(recovery_context):
+    state, _, _, _, path = recovery_context
+    state["prior_status"] = "QA"
+    with pytest.raises(ValidationError):
+        _recover()
+    assert path.read_bytes() == b"original ticket bytes"
+
+
+@pytest.mark.parametrize("child_id,status", [("DEVOPS-056", "Closed"), ("TESTEXEC-089", "Open")])
+def test_recovery_denies_ineligible_child(recovery_context, child_id, status):
+    _, rows, _, _, path = recovery_context
+    next(row for row in rows if row["id"] == child_id)["status"] = status
+    with pytest.raises(ValidationError):
+        _recover()
+    assert path.read_bytes() == b"original ticket bytes"
+
+
+def test_recovery_denies_other_active_blocker(recovery_context):
+    _, _, links, tickets, path = recovery_context
+    links.append({"link_type": "Blocks", "source_ticket": "QUESTION-999", "target_ticket": "DEV-STORY-099"})
+    tickets["QUESTION-999"] = {"type": "question", "status": "Open", "parent": "DEV-STORY-099"}
+    with pytest.raises(ValidationError):
+        _recover()
+    assert path.read_bytes() == b"original ticket bytes"
+
+
+def test_recovery_rolls_back_comment_failure(recovery_context, monkeypatch):
+    _, _, _, _, path = recovery_context
+    monkeypatch.setattr(recovery, "create_comment", lambda *args: (_ for _ in ()).throw(OSError("injected")))
+    with pytest.raises(OSError, match="injected"):
+        _recover()
+    assert path.read_bytes() == b"original ticket bytes"

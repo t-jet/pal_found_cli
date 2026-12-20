@@ -96,6 +96,12 @@ def main() -> int:
             assert update_p is not None
             handle_update(args, update_p)
             return EXIT_OK
+        elif args.command == "recover-stage":
+            from .recovery import recover_dev_story_099
+
+            recover_dev_story_099(args.ticket_id, args.expected_status, args.target_status, args.reason, args.author)
+            print(f"{args.ticket_id}: Blocked; pending restored status {args.target_status}; blocker preserved")
+            return EXIT_OK
         elif args.command == "search":
             handle_search(args)
             return EXIT_OK

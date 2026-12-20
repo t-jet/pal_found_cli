@@ -156,6 +156,22 @@ At least one of `--status`, `--assignee`, `--priority`, `--field`, `--descriptio
 
 Always run `workflow transitions <type> <current-status>` before updating status.
 
+### `recover-stage` (BUG-055)
+
+```bash
+python .ept/tools/tracker/tracker_cli.py recover-stage DEV-STORY-099 \
+    --expected-status Resolved --target-status Deployment \
+    --reason "QA completed before deployment" --author <role>
+```
+
+This bounded repair accepts only DEV-STORY-099 in `Blocked` status with saved
+`prior_status: Resolved` and its active QUESTION-256 blocker. It validates closed
+QA children, rejects completed DEVOPS and other active blockers, then records
+`prior_status: Deployment` with an audit comment. Current status stays `Blocked`
+and the Question link stays intact. Close QUESTION-256 through normal workflow
+after independent readback; normal blocker restoration then moves the story to
+`Deployment`. The command does not claim deployment or close the question.
+
 **Repeatable options**: `--field` can be specified multiple times to update multiple optional fields in a single command.
 
 Example:
