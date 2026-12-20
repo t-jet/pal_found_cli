@@ -171,6 +171,13 @@ QA children, rejects completed DEVOPS and other active blockers, then records
 and the Question link stays intact. Close QUESTION-256 through normal workflow
 after independent readback; normal blocker restoration then moves the story to
 `Deployment`. The command does not claim deployment or close the question.
+Run this one-off repair in a serialized maintenance window: prevent concurrent
+updates to DEV-STORY-099, QUESTION-256 and their links, read both tickets and
+links through the CLI immediately before and after the command, then close the
+question only after the saved status reads `Deployment`. The command records an
+attempt comment before replacing the ticket file; a failed invocation can leave
+that attempt comment without a state change. A second invocation after successful
+replacement is rejected and reports the stored prior status.
 
 **Repeatable options**: `--field` can be specified multiple times to update multiple optional fields in a single command.
 
