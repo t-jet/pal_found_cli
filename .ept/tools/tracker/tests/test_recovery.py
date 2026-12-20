@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
+import yaml
 
 from tracker import recovery
 from tracker.exceptions import ValidationError
@@ -72,6 +74,25 @@ def test_cli_get_reports_persisted_pending_target(recovery_context, monkeypatch,
     monkeypatch.setattr(ticket_handlers, "parse_ticket_file", lambda _: (dict(state), "body"))
     ticket_handlers.handle_get(Namespace(ticket_id="DEV-STORY-099"))
     assert "prior_status   : Deployment" in capsys.readouterr().out
+
+
+def test_atomic_writer_preserves_all_other_ticket_bytes(tmp_path, monkeypatch):
+    ticket_file = tmp_path / "ticket.md"
+    original = (
+        b"---\r\nid: DEV-STORY-099\r\ntype: dev_story\r\n"
+        b"parent: FEATURE-015\r\nstatus: Blocked\r\nprior_status: Resolved\r\n"
+        b"custom_field: keep me\r\n---\r\n\r\n# Original body\r\n\r\nNo release.\r\n"
+    )
+    ticket_file.write_bytes(original)
+    monkeypatch.setattr(recovery, "ticket_file_path", lambda _: ticket_file)
+    monkeypatch.setattr(recovery, "get_paths", lambda: SimpleNamespace(tracker_root=tmp_path / ".ept" / "tracker"))
+    recovery._write_pending_atomically({"id": "DEV-STORY-099"}, {}, "")
+    result = ticket_file.read_bytes()
+    assert result == original.replace(b"prior_status: Resolved", b"prior_status: Deployment")
+    frontmatter = yaml.safe_load(result.split(b"---")[1])
+    assert frontmatter["parent"] == "FEATURE-015"
+    assert frontmatter["status"] == "Blocked"
+    assert frontmatter["custom_field"] == "keep me"
 
 
 def test_recovery_allows_no_devops_child(recovery_context):

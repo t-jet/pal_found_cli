@@ -3,24 +3,23 @@
 from __future__ import annotations
 
 import os
+import re
 import tempfile
 
 from .comments import create_comment
-from .config import get_paths, get_runtime_config
+from .config import get_paths
 from .exceptions import ValidationError
 from .index import get_ticket, interprocess_lock, read_index, read_link_index
 from .tickets import parse_ticket_file, ticket_file_path
-from .utils import build_frontmatter_text
 
 
-def _write_pending_atomically(ticket: dict[str, str], metadata: dict[str, str], body: str) -> None:
-    """Replace ticket bytes in one filesystem operation after staging under .ept/tmp."""
-    spec = get_runtime_config()["ticket_specs"][ticket["type"]]
-    ordered = [field for field in spec["required_fields"] if field != "parent"] + [
-        field for field in spec["optional_fields"] if str(metadata.get(field, "")).strip()
-    ]
-    frontmatter = build_frontmatter_text(metadata, ordered)
-    payload = f"---\n{frontmatter}\n---\n\n{body.strip()}\n".encode("utf-8")
+def _write_pending_atomically(ticket: dict[str, str], _metadata: dict[str, str], _body: str) -> None:
+    """Replace only saved status bytes, preserving every other ticket byte."""
+    original = ticket_file_path(ticket).read_bytes()
+    pattern = rb"(?m)^(prior_status:[ \t]*)(['\"]?)(Resolved)\2([ \t]*\r?)$"
+    if len(re.findall(pattern, original)) != 1:
+        raise ValidationError("Recovery requires one exact prior_status: Resolved line")
+    payload = re.sub(pattern, rb"\1\2Deployment\2\4", original, count=1)
     temp_dir = get_paths().tracker_root.parent / "tmp"
     temp_dir.mkdir(parents=True, exist_ok=True)
     name = None
