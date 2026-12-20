@@ -4,6 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 from types import SimpleNamespace
+import os
+import subprocess
+import sys
 
 import pytest
 import yaml
@@ -204,3 +207,82 @@ def test_lost_response_after_replace_has_pending_readback(recovery_context, monk
     assert state["prior_status"] == "Deployment"
     with pytest.raises(ValidationError, match="stored prior is Deployment"):
         _recover()
+
+
+def test_recover_stage_real_cli_on_isolated_tracker(auto_tracker_env):
+    """Exercise documented command, persisted readback and normal Question closure."""
+    root = auto_tracker_env / ".ept" / "tracker"
+    config_path = root / ".config" / ".workflow.yaml"
+    config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    task = next(item for item in config["ticket_types"] if item["type"] == "task")
+    workitem = next(item for item in config["ticket_types"] if item["type"] == "workitem")
+    from copy import deepcopy
+
+    story = deepcopy(task)
+    story["type"] = "dev_story"
+    story["statuses"] = {key: key for key in ["New", "Resolved", "Blocked", "Deployment"]}
+    story["allowed_transitions"] = {
+        "New": ["Resolved"], "Resolved": ["Blocked"],
+        "Blocked": ["Deployment", "Resolved"], "Deployment": ["Resolved"],
+    }
+    story["automatic_transitions"] = [rule for rule in task["automatic_transitions"] if rule["rule"] in {"child_blocker_created", "all_blockers_cleared"}]
+    config["ticket_types"].append(story)
+    for kind in ("testcase", "testexec", "devops"):
+        item = deepcopy(workitem)
+        item["type"] = kind
+        item["statuses"] = {key: key for key in ["New", "Closed", "Canceled"]}
+        item["allowed_transitions"] = {"New": ["Closed", "Canceled"], "Closed": [], "Canceled": []}
+        item["automatic_transitions"] = []
+        config["ticket_types"].append(item)
+    config["type_registry"].update({
+        kind: {"id_prefix": prefix, "content_file": "ticket.md", "initial_status": "New"}
+        for kind, prefix in [
+            ("dev_story", "DEV-STORY"), ("testcase", "TESTCASE"),
+            ("testexec", "TESTEXEC"), ("devops", "DEVOPS")
+        ]
+    })
+    next(field for field in config["fields"] if field["name"] == "type")["values"].extend(
+        ["dev_story", "testcase", "testexec", "devops"]
+    )
+    config["link_types"].append({"type": "Question", "source_role": "Asks About", "target_role": "Has Question"})
+    config_path.write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf-8")
+    counters_path = root / ".config" / ".id-counters.yaml"
+    counters = yaml.safe_load(counters_path.read_text(encoding="utf-8"))
+    counters["counters"].update({"dev_story": 98, "question": 255, "testcase": 0, "testexec": 0, "devops": 0})
+    counters_path.write_text(yaml.safe_dump(counters), encoding="utf-8")
+
+    cli = Path(__file__).resolve().parents[1] / "tracker_cli.py"
+    env = {**os.environ, "EPT_TRACKER_ROOT_PATH": str(root)}
+
+    def run(*args: str, expected: int = 0) -> str:
+        result = subprocess.run([sys.executable, str(cli), *args], env=env, capture_output=True, text=True, timeout=15)
+        assert result.returncode == expected, result.stdout + result.stderr
+        return result.stdout + result.stderr
+
+    story_id = run("create", "dev_story", "Story", "--author", "tester").split("ticket_id: ")[1].splitlines()[0]
+    assert story_id == "DEV-STORY-099"
+    run("update", story_id, "--status", "Resolved", "--author", "tester")
+    for kind in ("testcase", "testexec"):
+        child_id = run("create", kind, kind, "--parent", story_id, "--author", "tester").split("ticket_id: ")[1].splitlines()[0]
+        run("update", child_id, "--status", "Closed", "--author", "tester")
+    devops_id = run("create", "devops", "Deployment", "--parent", story_id, "--author", "tester").split("ticket_id: ")[1].splitlines()[0]
+    run("update", devops_id, "--status", "Canceled", "--author", "tester")
+    question_id = run("create", "question", "Recovery", "--parent", story_id, "--addressed-to", "pm", "--author", "tester").split("ticket_id: ")[1].splitlines()[0]
+    assert question_id == "QUESTION-256"
+    run("update", question_id, "--status", "Open", "--author", "tester")
+    run("link", "create", question_id, story_id, "Question", "--author", "tester")
+    run("link", "create", question_id, story_id, "Blocks", "--author", "tester")
+    before = run("get", story_id, "--author", "tester")
+    assert "current_status: Blocked" in before and "prior_status   : Resolved" in before
+    ticket_file = root / story_id / "ticket.md"
+    original = ticket_file.read_bytes()
+    output = run("recover-stage", story_id, "--expected-status", "Resolved", "--target-status", "Deployment", "--reason", "QA completed before release", "--author", "tester")
+    assert "pending restored status Deployment" in output
+    after = run("get", story_id, "--author", "tester")
+    assert "current_status: Blocked" in after and "prior_status   : Deployment" in after
+    assert ticket_file.read_bytes() == original.replace(b"prior_status: Resolved", b"prior_status: Deployment")
+    assert "Stage recovery attempt" in run("comment", "list", story_id, "--author", "tester")
+    assert "stored prior is Deployment" in run("recover-stage", story_id, "--expected-status", "Resolved", "--target-status", "Deployment", "--reason", "repeat", "--author", "tester", expected=2)
+    run("update", question_id, "--status", "Resolved", "--author", "tester")
+    run("update", question_id, "--status", "Closed", "--author", "tester")
+    assert "current_status: Deployment" in run("get", story_id, "--author", "tester")
