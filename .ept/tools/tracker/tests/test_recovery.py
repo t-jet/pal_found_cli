@@ -23,7 +23,10 @@ def recovery_context(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
         {"id": "TESTEXEC-089", "parent": "DEV-STORY-099", "type": "testexec", "status": "Closed"},
         {"id": "DEVOPS-056", "parent": "DEV-STORY-099", "type": "devops", "status": "Canceled"},
     ]
-    links = [{"link_type": "Blocks", "source_ticket": "QUESTION-256", "target_ticket": "DEV-STORY-099"}]
+    links = [
+        {"link_type": "Blocks", "source_ticket": "QUESTION-256", "target_ticket": "DEV-STORY-099"},
+        {"link_type": "Question", "source_ticket": "QUESTION-256", "target_ticket": "DEV-STORY-099"},
+    ]
     tickets = {
         "DEV-STORY-099": {"id": "DEV-STORY-099", "type": "dev_story", "status": "Blocked"},
         "QUESTION-256": {"id": "QUESTION-256", "type": "question", "status": "In Progress", "parent": "DEV-STORY-099"},
@@ -89,6 +92,22 @@ def test_recovery_denies_other_active_blocker(recovery_context):
     links.append({"link_type": "Blocks", "source_ticket": "QUESTION-999", "target_ticket": "DEV-STORY-099"})
     tickets["QUESTION-999"] = {"type": "question", "status": "Open", "parent": "DEV-STORY-099"}
     with pytest.raises(ValidationError):
+        _recover()
+    assert path.read_bytes() == b"original ticket bytes"
+
+
+def test_recovery_denies_missing_question_link(recovery_context):
+    _, _, links, _, path = recovery_context
+    links.pop()
+    with pytest.raises(ValidationError, match="Question link"):
+        _recover()
+    assert path.read_bytes() == b"original ticket bytes"
+
+
+def test_recovery_denies_repeat(recovery_context):
+    state, _, _, _, path = recovery_context
+    state["prior_status"] = "Deployment"
+    with pytest.raises(ValidationError, match="prior status"):
         _recover()
     assert path.read_bytes() == b"original ticket bytes"
 

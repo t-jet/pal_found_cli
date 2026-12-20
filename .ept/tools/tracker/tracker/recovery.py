@@ -29,8 +29,16 @@ def recover_dev_story_099(ticket_id: str, expected: str, target: str, reason: st
             raise ValidationError("Recovery requires all QA children Closed")
         if any(row["type"] == "devops" and get_ticket(row["id"])["status"] == "Closed" for row in children):
             raise ValidationError("Recovery denied after completed deployment")
+        links = read_link_index()
+        if not any(
+            link.get("link_type") == "Question"
+            and link.get("source_ticket") == "QUESTION-256"
+            and link.get("target_ticket") == ticket_id
+            for link in links
+        ):
+            raise ValidationError("Recovery requires QUESTION-256 Question link")
         allowed_question_seen = False
-        for link in read_link_index():
+        for link in links:
             if link.get("link_type") != "Blocks" or link.get("target_ticket") != ticket_id:
                 continue
             source = link.get("source_ticket", "")

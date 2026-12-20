@@ -830,7 +830,7 @@ class TestAutomationsMissingLines2:
             }
         ]
         try:
-            evaluate_automatic_transitions(parent, "ticket_updated")
+            evaluate_automatic_transitions(parent, "child_status_changed")
             captured = capsys.readouterr()
             assert "[automations warning] Skipping auto-transition" in captured.err
             assert _status_a(parent) == "Resolved"  # no transition happened
