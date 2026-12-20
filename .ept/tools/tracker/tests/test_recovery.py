@@ -38,7 +38,11 @@ def recovery_context(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
     monkeypatch.setattr(recovery, "read_link_index", lambda: links)
     monkeypatch.setattr(recovery, "ticket_file_path", lambda _: path)
     monkeypatch.setattr(recovery, "parse_ticket_file", lambda _: (dict(state), "body"))
-    monkeypatch.setattr(recovery, "write_ticket_file", lambda _, metadata, __: path.write_bytes(str(metadata).encode()))
+    def write_pending(_, metadata, __):
+        path.write_bytes(str(metadata).encode())
+        state.update(metadata)
+
+    monkeypatch.setattr(recovery, "_write_pending_atomically", write_pending)
     monkeypatch.setattr(recovery, "create_comment", lambda *args: None)
     return state, rows, links, tickets, path
 
@@ -53,6 +57,21 @@ def test_recovery_keeps_blocked_and_rebases_prior_status(recovery_context):
     assert tickets["DEV-STORY-099"]["status"] == "Blocked"
     assert links[0]["source_ticket"] == "QUESTION-256"
     assert b"'prior_status': 'Deployment'" in path.read_bytes()
+
+
+def test_cli_get_reports_persisted_pending_target(recovery_context, monkeypatch, capsys):
+    from argparse import Namespace
+    from tracker.handlers import ticket_handlers
+
+    state, _, _, _, _ = recovery_context
+    _recover()
+    monkeypatch.setattr(ticket_handlers, "get_ticket_with_content", lambda _: {
+        "id": "DEV-STORY-099", "type": "dev_story", "status": "Blocked", "content": "body"
+    })
+    monkeypatch.setattr(ticket_handlers, "build_status_context", lambda *args: {})
+    monkeypatch.setattr(ticket_handlers, "parse_ticket_file", lambda _: (dict(state), "body"))
+    ticket_handlers.handle_get(Namespace(ticket_id="DEV-STORY-099"))
+    assert "prior_status   : Deployment" in capsys.readouterr().out
 
 
 def test_recovery_allows_no_devops_child(recovery_context):
@@ -107,7 +126,7 @@ def test_recovery_denies_missing_question_link(recovery_context):
 def test_recovery_denies_repeat(recovery_context):
     state, _, _, _, path = recovery_context
     state["prior_status"] = "Deployment"
-    with pytest.raises(ValidationError, match="prior status"):
+    with pytest.raises(ValidationError, match="stored prior is Deployment"):
         _recover()
     assert path.read_bytes() == b"original ticket bytes"
 
@@ -118,3 +137,27 @@ def test_recovery_rolls_back_comment_failure(recovery_context, monkeypatch):
     with pytest.raises(OSError, match="injected"):
         _recover()
     assert path.read_bytes() == b"original ticket bytes"
+
+
+def test_recovery_keeps_original_on_replace_failure(recovery_context, monkeypatch):
+    _, _, _, _, path = recovery_context
+    monkeypatch.setattr(recovery, "_write_pending_atomically", lambda *args: (_ for _ in ()).throw(OSError("replace failed")))
+    with pytest.raises(OSError, match="replace failed"):
+        _recover()
+    assert path.read_bytes() == b"original ticket bytes"
+
+
+def test_lost_response_after_replace_has_pending_readback(recovery_context, monkeypatch):
+    state, _, _, _, path = recovery_context
+
+    def replace_then_fail(_, metadata, __):
+        state.update(metadata)
+        path.write_bytes(str(metadata).encode())
+        raise OSError("response lost")
+
+    monkeypatch.setattr(recovery, "_write_pending_atomically", replace_then_fail)
+    with pytest.raises(OSError, match="response lost"):
+        _recover()
+    assert state["prior_status"] == "Deployment"
+    with pytest.raises(ValidationError, match="stored prior is Deployment"):
+        _recover()
