@@ -1,5 +1,21 @@
 # Tech Lead — Improvement Memory
 
+## Improvement: clean generated grooming children before status moves
+
+Condition:
+- When one story creates all implementation children from tracker templates
+
+Action:
+- Do replace TODO bodies, verify each Contains and paired review/test link, then move creator-owned children New to Open before role reassignment. Keep CodeReview New with distinct reviewer and DEV blocker until real implementation exists.
+
+## Improvement: separate closed design status from pending scope amendment
+
+Condition:
+- When a new story follows a closed BA-DES/SA-DES ticket while later WORK amendments revise that design
+
+Action:
+- Do verify parent design statuses via CLI for formal DoD, then hold grooming details until exact amendment scope, review and asset ownership are settled; don't report closed design tickets as nonterminal.
+
 ## Improvement: validate digest syntax and bytes
 
 Condition:
@@ -1394,7 +1410,7 @@ Condition:
 - When public packet runs bundled Python example during preflight
 
 Action:
-- Do use `python -B` and recheck all staged paths against frozen inventory after controls; imported example can create `__pycache__` outside manifest. Hold reader dispatch on any extra path. If approved cleanup fails, build fresh stage from exact Git bytes and recheck full inventory; don't reuse contaminated stage.
+- Do use `python -B` and recheck all staged paths against frozen inventory after controls; imported example can create `__pycache__` outside manifest. After local tests, prefer a separate Git-archive snapshot from exact reviewed commit. Bind commit, top tree, skill subtree, 4376 or current file count, path-set equality, every file SHA-256 and manifest SHA-256. Hold reader dispatch on any extra path; never supply a contaminated checkout.
 - Do map staged relative paths to exact Git subtree prefix before blob comparison; unprefixed `ls-tree` keys falsely mark every byte mismatched. Check Git subtree path set both ways, then rehash stage after synthetic examples.
 
 ## Improvement: distinguish historical URL scan hash from current line bindings
@@ -1992,3 +2008,27 @@ Action:
 - Do recount disposition and skill totals from occurrence rows and recompute declared current source-tree digest; hold metadata review if rows and aggregates diverge. Preserve historical scan fields only with explicit historical labeling.
 - Do also recheck candidate/source-ancestor and reanchor-scope labels after combining reviewed corrections; accurate counters can coexist with stale provenance prose.
 - Do inspect URL occurrence rows for every changed guide. Compare each saved line and context to exact committed page even when URL count and source-tree digest pass; guide insertions can leave location rows stale.
+
+## Improvement: review distribution guard in both directions
+
+Condition:
+- When narrowing a prose guard to reject skill bundle setup while allowing application dependencies
+
+Action:
+- Do test direct bundle names and legitimate application install followed by skill use. Compare each new counterexample with baseline and ticket scope before widening regex; prefer exact source-clause exemption for a single proven false positive. Check exact final commit, not only passing controls.
+
+## Improvement: review postdispatch oracle labels
+
+Condition:
+- When QA corrects private scoring labels after a frozen reader answer
+
+Action:
+- Do compare old/new public bytes, required decisions, thresholds and source scope exactly. If only labels normalize to approved dimensions, retain old seal and answer as provenance, mark correction postdispatch and require independent score/review. Require fresh reader if task, fixture or substantive expectation changed.
+
+## Improvement: check prepared runtime claims
+
+Condition:
+- When offline QA fixture says a library runtime is prepared
+
+Action:
+- Do compare claim with approved interpreter and case prerequisite before reader dispatch. Hold when library is absent unless independently reviewed case explicitly treats runtime as a synthetic plan assumption.

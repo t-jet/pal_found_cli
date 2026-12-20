@@ -1,5 +1,21 @@
 # Architect Improvement Memory
 
+## Improvement: check inbound guide discovery after integration
+
+Condition:
+- When several reviewed guide leaves join one skill candidate
+
+Action:
+- Do verify each new leaf has an inbound link from distributed skill navigation, plus valid backlinks. Exact blob continuity and passing tests do not prove discoverability.
+
+## Improvement: keep source overview claims narrow
+
+Condition:
+- When a requested overview page links to language-specific procedures
+
+Action:
+- Do bind only the overview's stated routing and helper claims to it. Require the linked runtime page or reviewed fixture for detailed failures such as no-tests-found.
+
 ## Improvement: Bind Windows document review to Git bytes
 
 Condition:

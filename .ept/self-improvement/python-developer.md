@@ -948,7 +948,7 @@ Condition:
 - When distributed skill tests ban installation or copy instructions.
 
 Action:
-- Do match direct skill install/copy directions, including article-free `Install skill.` and `Install skills.` and `Copy the skill to your agent workspace.`; do not ban bare `install`, since application `npm install` can be valid. Test these exact negatives alongside allowed package dependency commands.
+- Do preserve baseline matcher and add a precise source-path-and-clause exemption when one approved sentence causes the false positive. Assert clause occurs exactly once and test baseline forbidden examples. Don't grow a natural-language regex classifier from hypothetical counterexamples without a separately approved guard-scope change.
 
 ## Improvement: Inspect durable formal gate before copying temp adapter
 
@@ -1158,8 +1158,41 @@ Action:
 ## Improvement: Check current nested URL audit
 
 Condition:
-- When correcting guide URLs or line numbers in offline-knowledge-audit.json
+- When adding guide leaves or correcting URL lines in offline-knowledge-audit.json
 
 Action:
-- Do inspect both historical top-level url_occurrences and current_url_audit.occurrences. Rebind current path, URL, line and context, then verify exact inventory counts before review.
+- Do inspect both historical top-level url_occurrences and current_url_audit.occurrences. Add exact new file hash/line rows, rebind every shifted path/URL/line/context and QA reason line range, and verify file/URL inventory counts. Keep new URL rows blocking until independent QA records per-row disposition and reason; preserve older verdicts unchanged.
+
+## Improvement: Reactivate completed reviewers
+
+Condition:
+- When independent reviewer agent completed prior turn and new code review is ready
+
+Action:
+- Do use `followup_task` with exact frozen commit and ticket. `send_message` alone does not start completed reviewer.
+
+
+## Improvement: place submodule worktrees in root temporary directory
+
+Condition:
+- When creating a Git worktree from a submodule with git -C on Windows.
+
+Action:
+- Do pass an absolute workspace .ept/tmp target path; a relative target lands inside the submodule and may require an avoidable worktree move.
+
+## Improvement: Check new guide inbound routes
+
+Condition:
+- When adding multiple guide leaves under an existing navigation page.
+
+Action:
+- Do verify each new leaf has an inbound navigation entry in the final integrated candidate. Existing local-link tests only check links already written; they miss unreachable leaves.
+
+## Improvement: test documentation examples with prepared-runtime fakes
+
+Condition:
+- When new skill leaves contain runnable examples but Foundry transforms or engine packages are absent locally.
+
+Action:
+- Do extract exact fenced examples, execute them through inert decorators and bounded fake inputs, and assert output plus adverse branches. Record prepared-runtime and live-build checks separately; do not claim a line-coverage percentage for Markdown as production code.
 

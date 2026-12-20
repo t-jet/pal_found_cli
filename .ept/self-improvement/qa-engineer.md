@@ -1,5 +1,13 @@
 # QA Engineer Improvement Memory
 
+## Improvement: separate overview facts from fixture diagnostics
+
+Condition:
+- When a source page only routes readers to language-specific procedures
+
+Action:
+- Do score its documented routing only. Require a separate reviewed runtime fixture for diagnostic outcomes such as no-tests-found; don't attribute those outcomes to the overview.
+
 ## Improvement: expose topic meanings in public journey task
 
 Condition:
@@ -2516,4 +2524,12 @@ Condition:
 
 Action:
 - Do write public score from task and answer evidence only; scan comment text for private expected facts before posting. Keep fairness disputes about private-only criteria in private review message.
+
+## Improvement: review rubric labels before reader dispatch
+
+Condition:
+- When a private reader rubric is adapted from another topic or a shared packet
+
+Action:
+- Do compare every dimension name and required decision with the approved case and public task before sealing. If only labels change after dispatch, preserve original packet and answer, version the private rubric, and seek independent clerical-change review before scoring. Rerun reader only when public facts or substantive expectations change.
 

@@ -2,13 +2,13 @@
 id: DEV-STORY-096
 type: dev_story
 title: Document Transforms Virtual Tables and provider pushdown offline
-status: Open
+status: Deployment
 feature_request: FEATURE-015
 epic: EPIC-015
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-20
 priority: High
-assignee: architect
+assignee: python-developer
 reporter: ba
 component: skills
 story_points: 8

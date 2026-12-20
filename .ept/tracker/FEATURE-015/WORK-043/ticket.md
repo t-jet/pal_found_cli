@@ -2,13 +2,14 @@
 id: WORK-043
 type: workitem
 title: Design offline QA acceptance for added Python transform and Virtual Tables workflows
-status: In Progress
+status: Closed
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-20
 priority: High
 assignee: qa-engineer
 reporter: qa-engineer
 estimated_hours: 4.0
+time_spent_hours: 2.0
 ---
 
 ## Scope

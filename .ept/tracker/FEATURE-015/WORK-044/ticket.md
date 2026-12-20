@@ -2,13 +2,14 @@
 id: WORK-044
 type: workitem
 title: Add Python transform and Virtual Tables business scope
-status: In Progress
+status: Closed
 created: 2026-12-16
-updated: 2026-12-18
+updated: 2026-12-20
 priority: High
 assignee: ba
 reporter: ba
 estimated_hours: 5
+time_spent_hours: 3.0
 ---
 
 # Expanded Python transform and Virtual Tables business scope

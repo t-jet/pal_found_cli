@@ -439,3 +439,20 @@ Condition:
 Action:
 - Do inspect actual public manifest fields and state whether it hashes private files directly or hashes a private archive manifest. Keep private bytes and scores out of public Git history; rebind review and index hashes after any wording correction.
 
+
+## Improvement: keep source expansion within existing topic owners
+
+Condition:
+- When owner adds official references after some owning stories already Closed
+
+Action:
+- Do map each reference to exact current topic and story, dedupe URL variants, preserve historical closure, and create deferred linked remediation work for confirmed closed-story gaps; do not broaden active first-phase stories to absorb unrelated sources.
+
+
+## Improvement: rebind index after guide correction
+
+Condition:
+- When a reviewed skill guide changes after its index entry was staged
+
+Action:
+- Do hash every linked leaf from the exact final integrated skill commit, update candidate SHA and scoped QA wording in the index, then check links and gitlink separately before parent PR.

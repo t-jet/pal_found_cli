@@ -1259,10 +1259,36 @@ WORK-039,workitem,Document bounded Pipeline 062 pilot business release acceptanc
 QUESTION-254,question,Approve bounded same-pin Dataset 074 deployment closure,Closed,High,project-manager,project-manager,DEV-STORY-074,project-owner,DEV-STORY-074/QUESTION-254,2026-12-16,2026-12-16
 WORK-040,workitem,Document bounded Pipeline 062 technical release procedure,Closed,High,architect,architect,FEATURE-015,,FEATURE-015/WORK-040,2026-12-16,2026-12-16
 WORK-041,workitem,Document bounded Pipeline 062 QA release procedure,Closed,High,qa-engineer,qa-engineer,FEATURE-015,,FEATURE-015/WORK-041,2026-12-16,2026-12-16
-WORK-042,workitem,Design added Python transform and Virtual Tables workflows,In Progress,High,architect,architect,FEATURE-015,,FEATURE-015/WORK-042,2026-12-16,2026-12-16
-WORK-043,workitem,Design offline QA acceptance for added Python transform and Virtual Tables workflows,In Progress,High,qa-engineer,qa-engineer,FEATURE-015,,FEATURE-015/WORK-043,2026-12-16,2026-12-16
-WORK-044,workitem,Add Python transform and Virtual Tables business scope,In Progress,High,ba,ba,FEATURE-015,,FEATURE-015/WORK-044,2026-12-16,2026-12-18
+WORK-042,workitem,Design added Python transform and Virtual Tables workflows,Closed,High,architect,architect,FEATURE-015,,FEATURE-015/WORK-042,2026-12-16,2026-12-20
+WORK-043,workitem,Design offline QA acceptance for added Python transform and Virtual Tables workflows,Closed,High,qa-engineer,qa-engineer,FEATURE-015,,FEATURE-015/WORK-043,2026-12-16,2026-12-20
+WORK-044,workitem,Add Python transform and Virtual Tables business scope,Closed,High,ba,ba,FEATURE-015,,FEATURE-015/WORK-044,2026-12-16,2026-12-20
 QUESTION-255,question,Approve bounded same-pin Functions 085 deployment closure,Closed,High,project-manager,project-manager,DEV-STORY-085,project-owner,DEV-STORY-085/QUESTION-255,2026-12-16,2026-12-16
-DEV-STORY-094,dev_story,Document offline Python library discovery and sharing,Open,High,architect,ba,FEATURE-015,,FEATURE-015/DEV-STORY-094,2026-12-16,2026-12-16
-DEV-STORY-095,dev_story,Document advanced Python transforms and Spark metadata offline,Open,High,architect,ba,FEATURE-015,,FEATURE-015/DEV-STORY-095,2026-12-16,2026-12-16
-DEV-STORY-096,dev_story,Document Transforms Virtual Tables and provider pushdown offline,Open,High,architect,ba,FEATURE-015,,FEATURE-015/DEV-STORY-096,2026-12-16,2026-12-16
+DEV-STORY-094,dev_story,Document offline Python library discovery and sharing,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-094,2026-12-16,2026-12-20
+DEV-STORY-095,dev_story,Document advanced Python transforms and Spark metadata offline,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-095,2026-12-16,2026-12-20
+DEV-STORY-096,dev_story,Document Transforms Virtual Tables and provider pushdown offline,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-096,2026-12-16,2026-12-20
+DESIGN-085,design,Design Python library discovery and sharing,Closed,High,tech-lead,tech-lead,DEV-STORY-094,,DEV-STORY-094/DESIGN-085,2026-12-20,2026-12-20
+DEV-086,development,Author Python library discovery and sharing,Closed,High,python-developer,tech-lead,DEV-STORY-094,,DEV-STORY-094/DEV-086,2026-12-20,2026-12-20
+UNITTEST-085,unittest,Verify local examples for Python library discovery and sharing,Closed,High,python-developer,tech-lead,DEV-STORY-094,,DEV-STORY-094/UNITTEST-085,2026-12-20,2026-12-20
+CODEREVIEW-088,codereview,Review Python library discovery and sharing,Closed,High,architect,tech-lead,DEV-STORY-094,,DEV-STORY-094/CODEREVIEW-088,2026-12-20,2026-12-20
+TESTCASE-087,testcase,Design QA cases for Python library discovery and sharing,Closed,High,qa-engineer,tech-lead,DEV-STORY-094,,DEV-STORY-094/TESTCASE-087,2026-12-20,2026-12-20
+TESTEXEC-086,testexec,Execute offline QA for Python library discovery and sharing,Closed,High,qa-engineer,tech-lead,DEV-STORY-094,,DEV-STORY-094/TESTEXEC-086,2026-12-20,2026-12-20
+DEVOPS-053,devops,Prepare deployment for Python library discovery and sharing,In Progress,High,devops-engineer,tech-lead,DEV-STORY-094,,DEV-STORY-094/DEVOPS-053,2026-12-20,2026-12-20
+DESIGN-086,design,Design Advanced Python transforms and Spark metadata,Closed,High,tech-lead,tech-lead,DEV-STORY-095,,DEV-STORY-095/DESIGN-086,2026-12-20,2026-12-20
+DEV-087,development,Author Advanced Python transforms and Spark metadata,Closed,High,python-developer,tech-lead,DEV-STORY-095,,DEV-STORY-095/DEV-087,2026-12-20,2026-12-20
+UNITTEST-086,unittest,Verify local examples for Advanced Python transforms and Spark metadata,Closed,High,python-developer,tech-lead,DEV-STORY-095,,DEV-STORY-095/UNITTEST-086,2026-12-20,2026-12-20
+CODEREVIEW-089,codereview,Review Advanced Python transforms and Spark metadata,Closed,High,architect,tech-lead,DEV-STORY-095,,DEV-STORY-095/CODEREVIEW-089,2026-12-20,2026-12-20
+TESTCASE-088,testcase,Design QA cases for Advanced Python transforms and Spark metadata,Closed,High,qa-engineer,tech-lead,DEV-STORY-095,,DEV-STORY-095/TESTCASE-088,2026-12-20,2026-12-20
+TESTEXEC-087,testexec,Execute offline QA for Advanced Python transforms and Spark metadata,Closed,High,qa-engineer,tech-lead,DEV-STORY-095,,DEV-STORY-095/TESTEXEC-087,2026-12-20,2026-12-20
+DEVOPS-054,devops,Prepare deployment for Advanced Python transforms and Spark metadata,In Progress,High,devops-engineer,tech-lead,DEV-STORY-095,,DEV-STORY-095/DEVOPS-054,2026-12-20,2026-12-20
+DESIGN-087,design,Design Transforms Virtual Tables and pushdown,Closed,High,tech-lead,tech-lead,DEV-STORY-096,,DEV-STORY-096/DESIGN-087,2026-12-20,2026-12-20
+DEV-088,development,Author Transforms Virtual Tables and pushdown,Closed,High,python-developer,tech-lead,DEV-STORY-096,,DEV-STORY-096/DEV-088,2026-12-20,2026-12-20
+UNITTEST-087,unittest,Verify local examples for Transforms Virtual Tables and pushdown,Closed,High,python-developer,tech-lead,DEV-STORY-096,,DEV-STORY-096/UNITTEST-087,2026-12-20,2026-12-20
+CODEREVIEW-090,codereview,Review Transforms Virtual Tables and pushdown,Closed,High,architect,tech-lead,DEV-STORY-096,,DEV-STORY-096/CODEREVIEW-090,2026-12-20,2026-12-20
+TESTCASE-089,testcase,Design QA cases for Transforms Virtual Tables and pushdown,Closed,High,qa-engineer,tech-lead,DEV-STORY-096,,DEV-STORY-096/TESTCASE-089,2026-12-20,2026-12-20
+TESTEXEC-088,testexec,Execute offline QA for Transforms Virtual Tables and pushdown,Closed,High,qa-engineer,tech-lead,DEV-STORY-096,,DEV-STORY-096/TESTEXEC-088,2026-12-20,2026-12-20
+DEVOPS-055,devops,Prepare deployment for Transforms Virtual Tables and pushdown,In Progress,High,devops-engineer,tech-lead,DEV-STORY-096,,DEV-STORY-096/DEVOPS-055,2026-12-20,2026-12-20
+WORK-045,workitem,Design later-phase December source remediation,Open,High,ba,ba,FEATURE-015,,FEATURE-015/WORK-045,2026-12-20,2026-12-20
+BUG-SUB-132,bug_subtask,Phase 1 pipeline navigation omits three new guides,Closed,High,python-developer,qa-engineer,DEV-STORY-094,,DEV-STORY-094/BUG-SUB-132,2026-12-20,2026-12-20
+BUG-SUB-133,bug_subtask,Phase 1 pipeline audit omits new guide pages and shifted URL,Closed,High,python-developer,qa-engineer,DEV-STORY-061,,DEV-STORY-061/BUG-SUB-133,2026-12-20,2026-12-20
+BUG-SUB-134,bug_subtask,Offline skill guard rejects official Foundry dependency fact,Closed,High,python-developer,qa-engineer,DEV-STORY-094,,DEV-STORY-094/BUG-SUB-134,2026-12-20,2026-12-20
+BUG-SUB-135,bug_subtask,T39 raw Parquet example leaves output path property ambiguous,Closed,High,python-developer,qa-engineer,DEV-STORY-095,,DEV-STORY-095/BUG-SUB-135,2026-12-20,2026-12-20

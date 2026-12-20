@@ -2,13 +2,13 @@
 id: DEV-STORY-095
 type: dev_story
 title: Document advanced Python transforms and Spark metadata offline
-status: Open
+status: Deployment
 feature_request: FEATURE-015
 epic: EPIC-015
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-20
 priority: High
-assignee: architect
+assignee: python-developer
 reporter: ba
 component: skills
 story_points: 8
