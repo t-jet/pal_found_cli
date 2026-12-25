@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from types import SimpleNamespace
 import os
+import re
 import subprocess
 import sys
 
@@ -43,12 +44,18 @@ def recovery_context(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
     monkeypatch.setattr(recovery, "read_link_index", lambda: links)
     monkeypatch.setattr(recovery, "ticket_file_path", lambda _: path)
     monkeypatch.setattr(recovery, "parse_ticket_file", lambda _: (dict(state), "body"))
-    def write_pending(_, metadata, __):
+    def write_pending(_, metadata, __, *, missing_prior=False):
         path.write_bytes(str(metadata).encode())
         state.update(metadata)
 
     monkeypatch.setattr(recovery, "_write_pending_atomically", write_pending)
     monkeypatch.setattr(recovery, "create_comment", lambda *args: None)
+    comments = {
+        "20261220-141119-@qa-engineer": {"author": "qa-engineer", "text": "already Resolved"},
+        "20261220-141217-@project-manager": {"author": "project-manager", "text": "from QA to Resolved"},
+        "20261220-150852-@tech-lead": {"author": "tech-lead", "text": "Prior status: Resolved"},
+    }
+    monkeypatch.setattr(recovery, "get_comment", lambda _, comment_id: comments[comment_id])
     return state, rows, links, tickets, path
 
 
@@ -96,6 +103,110 @@ def test_atomic_writer_preserves_all_other_ticket_bytes(tmp_path, monkeypatch):
     assert frontmatter["parent"] == "FEATURE-015"
     assert frontmatter["status"] == "Blocked"
     assert frontmatter["custom_field"] == "keep me"
+
+
+@pytest.mark.parametrize("line", [b"", b"prior_status: \r\n", b"prior_status: ''\r\n", b'prior_status: ""\r\n'])
+def test_missing_prior_writer_inserts_once_preserving_bytes(tmp_path, monkeypatch, line):
+    ticket_file = tmp_path / "ticket.md"
+    original = b"---\r\nstatus: Blocked\r\n" + line + b"custom: kept\r\n---\r\nBody\r\n"
+    ticket_file.write_bytes(original)
+    monkeypatch.setattr(recovery, "ticket_file_path", lambda _: ticket_file)
+    monkeypatch.setattr(recovery, "get_paths", lambda: SimpleNamespace(tracker_root=tmp_path / ".ept" / "tracker"))
+    recovery._write_pending_atomically({"id": "DEV-STORY-099"}, {}, "", missing_prior=True)
+    result = ticket_file.read_bytes()
+    assert result.count(b"prior_status: Deployment") == 1
+    assert b"custom: kept\r\n---\r\nBody\r\n" in result
+
+
+def test_missing_prior_writer_rejects_duplicate_field(tmp_path, monkeypatch):
+    ticket_file = tmp_path / "ticket.md"
+    original = b"---\r\nstatus: Blocked\r\nprior_status: ''\r\nprior_status: Resolved\r\n---\r\nBody\r\n"
+    ticket_file.write_bytes(original)
+    monkeypatch.setattr(recovery, "ticket_file_path", lambda _: ticket_file)
+    with pytest.raises(ValidationError, match="one empty prior_status"):
+        recovery._write_pending_atomically({"id": "DEV-STORY-099"}, {}, "", missing_prior=True)
+    assert ticket_file.read_bytes() == original
+
+
+def test_missing_prior_recovery_keeps_story_blocked(recovery_context):
+    state, _, links, tickets, path = recovery_context
+    state.pop("prior_status")
+    recovery.recover_dev_story_099("DEV-STORY-099", "Resolved", "Deployment", "audited history", "tester", missing_prior=True)
+    assert state["prior_status"] == "Deployment"
+    assert tickets["DEV-STORY-099"]["status"] == "Blocked"
+    assert links[0]["source_ticket"] == "QUESTION-256"
+    assert b"'prior_status': 'Deployment'" in path.read_bytes()
+
+
+def test_missing_prior_rejects_existing_prior(recovery_context):
+    _, _, _, _, path = recovery_context
+    with pytest.raises(ValidationError, match="absent or empty"):
+        recovery.recover_dev_story_099("DEV-STORY-099", "Resolved", "Deployment", "reason", "tester", missing_prior=True)
+    assert path.read_bytes() == b"original ticket bytes"
+
+
+def test_missing_prior_rejects_unproven_history(recovery_context, monkeypatch):
+    state, _, _, _, path = recovery_context
+    state.pop("prior_status")
+    monkeypatch.setattr(recovery, "get_comment", lambda *_: {"author": "qa-engineer", "text": "unrelated"})
+    with pytest.raises(ValidationError, match="historical proof"):
+        recovery.recover_dev_story_099("DEV-STORY-099", "Resolved", "Deployment", "reason", "tester", missing_prior=True)
+    assert path.read_bytes() == b"original ticket bytes"
+
+
+def test_missing_prior_rechecks_changed_history_after_attempt(recovery_context, monkeypatch):
+    state, _, _, _, path = recovery_context
+    state.pop("prior_status")
+    comments = {
+        "20261220-141119-@qa-engineer": {"author": "qa-engineer", "text": "already Resolved"},
+        "20261220-141217-@project-manager": {"author": "project-manager", "text": "from QA to Resolved"},
+        "20261220-150852-@tech-lead": {"author": "tech-lead", "text": "Prior status: Resolved"},
+    }
+    monkeypatch.setattr(recovery, "get_comment", lambda _, comment_id: comments[comment_id])
+    monkeypatch.setattr(recovery, "create_comment", lambda *args: comments["20261220-150852-@tech-lead"].update(text="changed"))
+    with pytest.raises(ValidationError, match="state changed"):
+        recovery.recover_dev_story_099("DEV-STORY-099", "Resolved", "Deployment", "reason", "tester", missing_prior=True)
+    assert path.read_bytes() == b"original ticket bytes"
+
+
+def test_missing_prior_rejects_other_active_blocker(recovery_context):
+    state, _, links, tickets, path = recovery_context
+    state.pop("prior_status")
+    links.append({"link_type": "Blocks", "source_ticket": "QUESTION-999", "target_ticket": "DEV-STORY-099"})
+    tickets["QUESTION-999"] = {"type": "question", "status": "Open", "parent": "DEV-STORY-099"}
+    with pytest.raises(ValidationError, match="Active blocker"):
+        recovery.recover_dev_story_099("DEV-STORY-099", "Resolved", "Deployment", "reason", "tester", missing_prior=True)
+    assert path.read_bytes() == b"original ticket bytes"
+
+
+def test_missing_prior_keeps_original_on_replace_failure(recovery_context, monkeypatch):
+    state, _, _, _, path = recovery_context
+    state.pop("prior_status")
+    attempts = []
+    monkeypatch.setattr(recovery, "create_comment", lambda *args: attempts.append(args))
+    monkeypatch.setattr(recovery, "_write_pending_atomically", lambda *args, **kwargs: (_ for _ in ()).throw(OSError("replace failed")))
+    with pytest.raises(OSError, match="replace failed"):
+        recovery.recover_dev_story_099("DEV-STORY-099", "Resolved", "Deployment", "reason", "tester", missing_prior=True)
+    assert len(attempts) == 1 and attempts[0][2] == "Stage recovery attempt"
+    assert path.read_bytes() == b"original ticket bytes"
+
+
+def test_missing_prior_lost_response_rejects_retry(recovery_context, monkeypatch):
+    state, _, _, _, path = recovery_context
+    state.pop("prior_status")
+
+    def replace_then_fail(_, metadata, __, *, missing_prior=False):
+        assert missing_prior
+        state.update(metadata)
+        path.write_bytes(str(metadata).encode())
+        raise OSError("response lost")
+
+    monkeypatch.setattr(recovery, "_write_pending_atomically", replace_then_fail)
+    with pytest.raises(OSError, match="response lost"):
+        recovery.recover_dev_story_099("DEV-STORY-099", "Resolved", "Deployment", "reason", "tester", missing_prior=True)
+    assert state["prior_status"] == "Deployment"
+    with pytest.raises(ValidationError, match="absent or empty"):
+        recovery.recover_dev_story_099("DEV-STORY-099", "Resolved", "Deployment", "repeat", "tester", missing_prior=True)
 
 
 def test_recovery_allows_no_devops_child(recovery_context):
@@ -209,7 +320,8 @@ def test_lost_response_after_replace_has_pending_readback(recovery_context, monk
         _recover()
 
 
-def test_recover_stage_real_cli_on_isolated_tracker(auto_tracker_env):
+@pytest.mark.parametrize("prior_variant", ["populated", "absent", "empty"])
+def test_recover_stage_real_cli_on_isolated_tracker(auto_tracker_env, prior_variant):
     """Exercise documented command, persisted readback and normal Question closure."""
     root = auto_tracker_env / ".ept" / "tracker"
     config_path = root / ".config" / ".workflow.yaml"
@@ -272,17 +384,54 @@ def test_recover_stage_real_cli_on_isolated_tracker(auto_tracker_env):
     run("update", question_id, "--status", "Open", "--author", "tester")
     run("link", "create", question_id, story_id, "Question", "--author", "tester")
     run("link", "create", question_id, story_id, "Blocks", "--author", "tester")
-    before = run("get", story_id, "--author", "tester")
-    assert "current_status: Blocked" in before and "prior_status   : Resolved" in before
+    missing = prior_variant != "populated"
     ticket_file = root / story_id / "ticket.md"
+    if missing:
+        original = ticket_file.read_bytes()
+        if prior_variant == "absent":
+            changed = re.sub(rb"(?m)^prior_status: Resolved\r?\n", b"", original)
+        else:
+            changed = original.replace(b"prior_status: Resolved", b"prior_status: ''")
+        assert changed != original
+        ticket_file.write_bytes(changed)
+        comments_dir = root / story_id / "comments"
+        comments_dir.mkdir(exist_ok=True)
+        for comment_id, text in [
+            ("20261220-141119-@qa-engineer", "already Resolved"),
+            ("20261220-141217-@project-manager", "from QA to Resolved"),
+            ("20261220-150852-@tech-lead", "Prior status: Resolved"),
+        ]:
+            (comments_dir / f"{comment_id}.md").write_text(
+                "Subject: Historical status\nCreated: 2026-12-20\nUpdated: 2026-12-20\n---\n" + text + "\n",
+                encoding="utf-8",
+            )
+    before = run("get", story_id, "--author", "tester")
+    assert "current_status: Blocked" in before
+    assert ("prior_status   : Resolved" in before) == (not missing)
+    flags = ("--missing-prior",) if missing else ()
+    if missing:
+        other = run("create", "question", "Other blocker", "--parent", story_id, "--addressed-to", "pm", "--author", "tester").split("ticket_id: ")[1].splitlines()[0]
+        run("update", other, "--status", "Open", "--author", "tester")
+        link = run("link", "create", other, story_id, "Blocks", "--author", "tester").split("Created link: ")[1].splitlines()[0]
+        # AT-4 may save a new prior status when a second blocker is linked.
+        # Restore the historical missing-prior condition in this isolated fixture.
+        current = ticket_file.read_bytes()
+        if prior_variant == "absent":
+            ticket_file.write_bytes(re.sub(rb"(?m)^prior_status: [^\r\n]*\r?\n", b"", current))
+        else:
+            ticket_file.write_bytes(re.sub(rb"(?m)^prior_status: [^\r\n]*", b"prior_status: ''", current))
+        denied = run("recover-stage", story_id, "--expected-status", "Resolved", "--target-status", "Deployment", "--reason", "blocked", "--author", "tester", *flags, expected=2)
+        assert "Active blocker" in denied
+        run("link", "remove", link, "--author", "tester")
     original = ticket_file.read_bytes()
-    output = run("recover-stage", story_id, "--expected-status", "Resolved", "--target-status", "Deployment", "--reason", "QA completed before release", "--author", "tester")
+    output = run("recover-stage", story_id, "--expected-status", "Resolved", "--target-status", "Deployment", "--reason", "QA completed before release", "--author", "tester", *flags)
     assert "pending restored status Deployment" in output
     after = run("get", story_id, "--author", "tester")
     assert "current_status: Blocked" in after and "prior_status   : Deployment" in after
-    assert ticket_file.read_bytes() == original.replace(b"prior_status: Resolved", b"prior_status: Deployment")
+    assert ticket_file.read_bytes() != original
     assert "Stage recovery attempt" in run("comment", "list", story_id, "--author", "tester")
-    assert "stored prior is Deployment" in run("recover-stage", story_id, "--expected-status", "Resolved", "--target-status", "Deployment", "--reason", "repeat", "--author", "tester", expected=2)
+    repeated = run("recover-stage", story_id, "--expected-status", "Resolved", "--target-status", "Deployment", "--reason", "repeat", "--author", "tester", *flags, expected=2)
+    assert ("absent or empty" if missing else "stored prior is Deployment") in repeated
     run("update", question_id, "--status", "Resolved", "--author", "tester")
     run("update", question_id, "--status", "Closed", "--author", "tester")
     assert "current_status: Deployment" in run("get", story_id, "--author", "tester")

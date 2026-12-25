@@ -183,6 +183,16 @@ and rejects changes detected before replacement. The final reread-to-replace
 interval still relies on the serialized maintenance window; this is not a
 general concurrency guarantee or a power-loss durability claim.
 
+For the historical DEV-STORY-099 record where `get` shows no saved `prior_status`,
+the same command accepts `--missing-prior`. This mode requires the saved field
+to be absent or empty and verifies the three fixed QA, manager, and Tech Lead
+comments that document the automatic `Resolved` status before the blocker.
+It then inserts `prior_status: Deployment` while keeping the story `Blocked` and
+QUESTION-256 active. It rejects a populated prior status, changed historical
+comments, other active blockers, incomplete QA, and completed deployment. Use
+the same serialized maintenance window and independent CLI readback before
+closing QUESTION-256.
+
 **Repeatable options**: `--field` can be specified multiple times to update multiple optional fields in a single command.
 
 Example:
