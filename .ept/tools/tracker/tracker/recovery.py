@@ -19,8 +19,9 @@ def _write_pending_atomically(ticket: dict[str, str], _metadata: dict[str, str],
     pattern = rb"(?m)^(prior_status:[ \t]*)(['\"]?)(Resolved)\2([ \t]*\r?)$"
     if missing_prior:
         empty = rb"(?m)^(prior_status:[ \t]*)(?:''|\"\"|[ \t]*)(\r?)$"
-        if re.search(rb"(?m)^prior_status:", original):
-            if len(re.findall(empty, original)) != 1:
+        prior_lines = re.findall(rb"(?m)^prior_status:[^\r\n]*", original)
+        if prior_lines:
+            if len(prior_lines) != 1 or len(re.findall(empty, original)) != 1:
                 raise ValidationError("Recovery requires one empty prior_status line")
             payload = re.sub(empty, rb"\1Deployment\2", original, count=1)
         else:
