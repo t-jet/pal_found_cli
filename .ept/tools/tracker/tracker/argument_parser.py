@@ -177,6 +177,7 @@ Examples:
     recovery_p.add_argument("--expected-status", required=True)
     recovery_p.add_argument("--target-status", required=True)
     recovery_p.add_argument("--reason", required=True)
+    recovery_p.add_argument("--missing-prior", action="store_true", help="Recover the audited historical missing-prior state only")
     subparser_refs["recover-stage"] = recovery_p
 
     # ── link ─────────────────────────────────────────────────────────────

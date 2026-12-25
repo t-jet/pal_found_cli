@@ -99,7 +99,8 @@ def main() -> int:
         elif args.command == "recover-stage":
             from .recovery import recover_dev_story_099
 
-            recover_dev_story_099(args.ticket_id, args.expected_status, args.target_status, args.reason, args.author)
+            recover_dev_story_099(args.ticket_id, args.expected_status, args.target_status, args.reason,
+                                  args.author, missing_prior=args.missing_prior)
             print(f"{args.ticket_id}: Blocked; pending restored status {args.target_status}; blocker preserved")
             return EXIT_OK
         elif args.command == "search":

@@ -6,20 +6,32 @@ import os
 import re
 import tempfile
 
-from .comments import create_comment
+from .comments import create_comment, get_comment
 from .config import get_paths
 from .exceptions import ValidationError
 from .index import get_ticket, interprocess_lock, read_index, read_link_index
 from .tickets import parse_ticket_file, ticket_file_path
 
 
-def _write_pending_atomically(ticket: dict[str, str], _metadata: dict[str, str], _body: str) -> None:
+def _write_pending_atomically(ticket: dict[str, str], _metadata: dict[str, str], _body: str, *, missing_prior: bool = False) -> None:
     """Replace only saved status bytes, preserving every other ticket byte."""
     original = ticket_file_path(ticket).read_bytes()
     pattern = rb"(?m)^(prior_status:[ \t]*)(['\"]?)(Resolved)\2([ \t]*\r?)$"
-    if len(re.findall(pattern, original)) != 1:
-        raise ValidationError("Recovery requires one exact prior_status: Resolved line")
-    payload = re.sub(pattern, rb"\1\2Deployment\2\4", original, count=1)
+    if missing_prior:
+        empty = rb"(?m)^(prior_status:[ \t]*)(?:''|\"\"|[ \t]*)(\r?)$"
+        if re.search(rb"(?m)^prior_status:", original):
+            if len(re.findall(empty, original)) != 1:
+                raise ValidationError("Recovery requires one empty prior_status line")
+            payload = re.sub(empty, rb"\1Deployment\2", original, count=1)
+        else:
+            status = rb"(?m)^(status:[ \t]*Blocked)(\r?\n)"
+            if len(re.findall(status, original)) != 1:
+                raise ValidationError("Recovery requires one exact status: Blocked line")
+            payload = re.sub(status, rb"\1\2prior_status: Deployment\2", original, count=1)
+    else:
+        if len(re.findall(pattern, original)) != 1:
+            raise ValidationError("Recovery requires one exact prior_status: Resolved line")
+        payload = re.sub(pattern, rb"\1\2Deployment\2\4", original, count=1)
     temp_dir = get_paths().tracker_root.parent / "tmp"
     temp_dir.mkdir(parents=True, exist_ok=True)
     name = None
@@ -36,7 +48,8 @@ def _write_pending_atomically(ticket: dict[str, str], _metadata: dict[str, str],
             os.unlink(name)
 
 
-def recover_dev_story_099(ticket_id: str, expected: str, target: str, reason: str, author: str) -> None:
+def recover_dev_story_099(ticket_id: str, expected: str, target: str, reason: str, author: str,
+                          *, missing_prior: bool = False) -> None:
     """Restore the affected story to Deployment after validating its QA state."""
     if (ticket_id, expected, target) != ("DEV-STORY-099", "Resolved", "Deployment"):
         raise ValidationError("Recovery permits only DEV-STORY-099 prior Resolved to Deployment")
@@ -48,8 +61,22 @@ def recover_dev_story_099(ticket_id: str, expected: str, target: str, reason: st
         if ticket["type"] != "dev_story" or ticket["status"] != "Blocked":
             raise ValidationError("Recovery requires blocked DEV-STORY-099")
         metadata, body = parse_ticket_file(ticket)
-        if metadata.get("prior_status") != expected:
+        if missing_prior and metadata.get("prior_status"):
+            raise ValidationError("Missing-prior recovery requires absent or empty prior_status")
+        if not missing_prior and metadata.get("prior_status") != expected:
             raise ValidationError(f"Recovery expected prior {expected}; stored prior is {metadata.get('prior_status')}")
+        history = {}
+        if missing_prior:
+            required = {
+                "20261220-141119-@qa-engineer": ("qa-engineer", "already Resolved"),
+                "20261220-141217-@project-manager": ("project-manager", "from QA to Resolved"),
+                "20261220-150852-@tech-lead": ("tech-lead", "Prior status: Resolved"),
+            }
+            for comment_id, (actor, phrase) in required.items():
+                comment = get_comment(ticket_id, comment_id)
+                if comment["author"] != actor or phrase not in comment["text"]:
+                    raise ValidationError(f"Missing-prior recovery lacks historical proof {comment_id}")
+                history[comment_id] = dict(comment)
         rows = read_index()
         children = [row for row in rows if row.get("parent") == ticket_id]
         qa = [row for row in children if row["type"] in {"testcase", "testexec", "bug_subtask"}]
@@ -80,12 +107,13 @@ def recover_dev_story_099(ticket_id: str, expected: str, target: str, reason: st
         if not allowed_question_seen:
             raise ValidationError("Recovery requires active QUESTION-256 blocker")
 
-        create_comment(ticket_id, author, "Stage recovery attempt", f"Attempting to change saved prior status {expected} to {target} while Blocked and QUESTION-256 remain. Reason: {reason.strip()}. Verify result with CLI get before closing the question.")
+        create_comment(ticket_id, author, "Stage recovery attempt", f"Attempting to change saved prior status {expected if not missing_prior else 'absent'} to {target} while Blocked and QUESTION-256 remain. Reason: {reason.strip()}. Verify result with CLI get before closing the question.")
         fresh = get_ticket(ticket_id)
         fresh_metadata, _ = parse_ticket_file(fresh)
         if (
             fresh["status"] != "Blocked"
-            or fresh_metadata.get("prior_status") != expected
+            or (bool(fresh_metadata.get("prior_status")) if missing_prior else fresh_metadata.get("prior_status") != expected)
+            or any(get_comment(ticket_id, comment_id) != comment for comment_id, comment in history.items())
             or read_link_index() != links_snapshot
             or any(get_ticket(row["id"])["status"] != "Closed" for row in qa)
             or any(row["type"] == "devops" and get_ticket(row["id"])["status"] == "Closed" for row in children)
@@ -93,7 +121,10 @@ def recover_dev_story_099(ticket_id: str, expected: str, target: str, reason: st
         ):
             raise ValidationError("Recovery state changed after audit attempt; no replacement made")
         metadata["prior_status"] = target
-        _write_pending_atomically(ticket, metadata, body)
+        if missing_prior:
+            _write_pending_atomically(ticket, metadata, body, missing_prior=True)
+        else:
+            _write_pending_atomically(ticket, metadata, body)
         persisted, _ = parse_ticket_file(get_ticket(ticket_id))
         if persisted.get("prior_status") != target:
             raise ValidationError("Recovery write readback did not match Deployment")
