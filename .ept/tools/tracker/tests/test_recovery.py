@@ -380,9 +380,15 @@ def test_recover_stage_real_cli_on_isolated_tracker(auto_tracker_env, prior_vari
     story_id = run("create", "dev_story", "Story", "--author", "tester").split("ticket_id: ")[1].splitlines()[0]
     assert story_id == "DEV-STORY-099"
     run("update", story_id, "--status", "Resolved", "--author", "tester")
+    unrelated_id = run(
+        "create", "dev_story", "Unrelated story", "--author", "tester"
+    ).split("ticket_id: ")[1].splitlines()[0]
+    assert "current_status: New" in run("get", unrelated_id, "--author", "tester")
+    qa_children = []
     for kind in ("testcase", "testexec"):
         child_id = run("create", kind, kind, "--parent", story_id, "--author", "tester").split("ticket_id: ")[1].splitlines()[0]
         run("update", child_id, "--status", "Closed", "--author", "tester")
+        qa_children.append(child_id)
     devops_id = run("create", "devops", "Deployment", "--parent", story_id, "--author", "tester").split("ticket_id: ")[1].splitlines()[0]
     run("update", devops_id, "--status", "Canceled", "--author", "tester")
     question_id = run("create", "question", "Recovery", "--parent", story_id, "--addressed-to", "pm", "--author", "tester").split("ticket_id: ")[1].splitlines()[0]
@@ -450,3 +456,7 @@ def test_recover_stage_real_cli_on_isolated_tracker(auto_tracker_env, prior_vari
     assert "prior_status   : Deployment" not in run("get", story_id, "--author", "tester")
     run("update", question_id, "--status", "Closed", "--author", "tester")
     assert "current_status: Deployment" in run("get", story_id, "--author", "tester")
+    for child_id in qa_children:
+        assert "current_status: Closed" in run("get", child_id, "--author", "tester")
+    assert "current_status: Canceled" in run("get", devops_id, "--author", "tester")
+    assert "current_status: New" in run("get", unrelated_id, "--author", "tester")
