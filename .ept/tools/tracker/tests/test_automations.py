@@ -64,6 +64,67 @@ def _prior_status_from_file(ticket_id: str) -> str:
 
 
 class TestAllChildrenReachStatus:
+    @pytest.mark.parametrize("devops_closed,blocked,expected", [
+        (False, False, "Deployment"),
+        (True, False, "Deployment"),
+        (True, True, "Blocked"),
+    ])
+    def test_dev_story_child_event_stops_at_deployment(
+        self, auto_tracker_env, monkeypatch, devops_closed, blocked, expected
+    ):
+        """QA completion never consumes the subsequent deployment stage."""
+        from copy import deepcopy
+        import tracker.automations as automation
+        import tracker.tickets as ticket_ops
+        from tracker.validators import validate_status_transition
+
+        cfg = get_runtime_config()
+        spec = deepcopy(cfg["ticket_specs"]["task"])
+        spec["statuses"] = ["QA", "Deployment", "Resolved", "Blocked"]
+        spec["allowed_transitions"] = {
+            "QA": ["Deployment", "Blocked"],
+            "Deployment": ["Resolved", "Blocked"],
+            "Blocked": ["QA", "Deployment"],
+            "Resolved": [],
+        }
+        spec["automatic_transitions"] = [
+            {"rule": "all_children_reach_status", "source_status": "QA", "target_status": "Deployment", "child_filter": {"types": ["testexec"]}},
+            {"rule": "all_children_reach_status", "source_status": "Deployment", "target_status": "Resolved", "child_filter": {"types": ["devops"]}},
+        ]
+        cfg["ticket_specs"]["dev_story"] = spec
+        ticket = {"id": "DEV-STORY-099", "type": "dev_story", "status": "Blocked" if blocked else "QA"}
+        monkeypatch.setattr(automation, "get_ticket", lambda _: ticket)
+        monkeypatch.setattr(automation, "read_link_index", lambda: [])
+        monkeypatch.setattr(automation, "_eval_all_children_reach_status", lambda _, rule, __: (
+            rule["source_status"] == "QA" or devops_closed
+        ))
+        monkeypatch.setattr(ticket_ops, "update_ticket", lambda _, author, status, _system: ticket.update(status=status))
+
+        automation.evaluate_automatic_transitions(ticket["id"], "child_status_changed")
+        assert ticket["status"] == expected
+        validate_status_transition("dev_story", "QA", "Deployment")
+
+    def test_child_completion_advances_only_one_stage(self, auto_tracker_env):
+        """A closed child cannot consume two consecutive parent stages."""
+        cfg = get_runtime_config()
+        rules = cfg["ticket_specs"]["task"]["automatic_transitions"]
+        rules.append({
+            "rule": "all_children_reach_status",
+            "child_filter": {"types": ["workitem"]},
+            "child_statuses": ["Closed"],
+            "source_status": "Resolved",
+            "target_status": "Closed",
+        })
+        parent_id = _make_task("Two stages")
+        update_ticket(parent_id, "tester", status="Open")
+        update_ticket(parent_id, "tester", status="In Progress")
+        child_id = _make_workitem(parent_id)
+        update_ticket(child_id, "tester", status="Open")
+        update_ticket(child_id, "tester", status="In Progress")
+        update_ticket(child_id, "tester", status="Resolved")
+        update_ticket(child_id, "tester", status="Closed")
+        assert _status(parent_id) == "Resolved"
+
     def test_all_children_terminal_fires(self, auto_tracker_env):
         parent_id = _make_task()
         update_ticket(parent_id, "tester", status="Open")

@@ -171,6 +171,14 @@ Examples:
     update_p.add_argument("--description-file", default="", metavar="FILE")
     subparser_refs["update"] = update_p
 
+    recovery_p = subparsers.add_parser("recover-stage", help="Recover DEV-STORY-099 pending Deployment stage")
+    _add_author(recovery_p, required=True)
+    recovery_p.add_argument("ticket_id")
+    recovery_p.add_argument("--expected-status", required=True)
+    recovery_p.add_argument("--target-status", required=True)
+    recovery_p.add_argument("--reason", required=True)
+    subparser_refs["recover-stage"] = recovery_p
+
     # ── link ─────────────────────────────────────────────────────────────
     link_p = subparsers.add_parser("link", help="Manage links")
     link_subs = link_p.add_subparsers(
