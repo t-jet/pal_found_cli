@@ -60,10 +60,96 @@ def _prior_status_from_file(ticket_id: str) -> str:
     return str(md.get("prior_status") or "")
 
 
+@pytest.mark.parametrize("target_status", ["Open", "Canceled"])
+def test_manual_blocked_exit_clears_saved_prior_status(auto_tracker_env, target_status):
+    """A reviewed manual restore cannot leave stale pending stage metadata."""
+    from tracker.exceptions import ValidationError
+
+    parent_id = _make_task("Manual restore")
+    update_ticket(parent_id, "tester", status="Open")
+    question_id = _make_question(parent_id)
+    update_ticket(question_id, "tester", status="Open")
+    _add_blocks_link(question_id, parent_id)
+    evaluate_automatic_transitions(parent_id, "link_created")
+    assert _status(parent_id) == "Blocked"
+    assert _prior_status_from_file(parent_id) == "Open"
+
+    update_ticket(parent_id, "tester", priority="High")
+    assert _prior_status_from_file(parent_id) == "Open"
+    with pytest.raises(ValidationError):
+        update_ticket(parent_id, "tester", status="New")
+    assert _status(parent_id) == "Blocked"
+    assert _prior_status_from_file(parent_id) == "Open"
+
+    update_ticket(parent_id, "tester", status=target_status)
+    assert _status(parent_id) == target_status
+    assert _prior_status_from_file(parent_id) == ""
+
+
+def test_blocked_exit_write_failure_keeps_canonical_prior(auto_tracker_env, monkeypatch):
+    """A pre-write failure leaves the canonical blocked state recoverable."""
+    import tracker.tickets as ticket_ops
+
+    parent_id = _make_task("Interrupted restore")
+    update_ticket(parent_id, "tester", status="Open")
+    question_id = _make_question(parent_id)
+    _add_blocks_link(question_id, parent_id)
+    evaluate_automatic_transitions(parent_id, "link_created")
+    assert _status(parent_id) == "Blocked"
+    assert _prior_status_from_file(parent_id) == "Open"
+
+    def fail_write(*args):
+        raise OSError("write failed")
+
+    monkeypatch.setattr(ticket_ops, "write_ticket_file", fail_write)
+    with pytest.raises(OSError, match="write failed"):
+        update_ticket(parent_id, "tester", status="Open")
+    assert _status(parent_id) == "Blocked"
+    assert _prior_status_from_file(parent_id) == "Open"
+
+
 # ── TestAllChildrenReachStatus ────────────────────────────────────────────────
 
 
 class TestAllChildrenReachStatus:
+    @pytest.mark.parametrize("devops_status,blocked,expected", [
+        ("Canceled", False, "Deployment"),
+        ("Rejected", False, "Deployment"),
+        ("Closed", True, "Deployment"),
+        ("Closed", False, "Resolved"),
+    ])
+    def test_deployment_requires_closed_devops_and_no_blocks(
+        self, auto_tracker_env, monkeypatch, devops_status, blocked, expected
+    ):
+        """Terminal DevOps bookkeeping alone cannot attest deployment."""
+        from copy import deepcopy
+        import tracker.automations as automation
+        import tracker.tickets as ticket_ops
+
+        cfg = get_runtime_config()
+        spec = deepcopy(cfg["ticket_specs"]["task"])
+        spec["statuses"] = ["Deployment", "Resolved"]
+        spec["allowed_transitions"] = {"Deployment": ["Resolved"], "Resolved": []}
+        spec["automatic_transitions"] = [{
+            "rule": "all_children_reach_status", "source_status": "Deployment",
+            "target_status": "Resolved", "child_filter": {"types": ["devops"]},
+            "child_statuses": ["Closed", "Canceled", "Rejected"],
+        }]
+        cfg["ticket_specs"]["dev_story"] = spec
+        story = {"id": "DEV-STORY-099", "type": "dev_story", "status": "Deployment"}
+        links = ([{"link_type": "Blocks", "source_ticket": "QUESTION-256",
+                   "target_ticket": story["id"]}] if blocked else [])
+        monkeypatch.setattr(automation, "get_ticket", lambda _: story)
+        monkeypatch.setattr(automation, "read_link_index", lambda: links)
+        monkeypatch.setattr(automation, "_eval_all_children_reach_status", lambda *_: True)
+        monkeypatch.setattr(automation, "_collect_children", lambda *_: [
+            {"id": "DEVOPS-056", "type": "devops", "status": devops_status}
+        ])
+        monkeypatch.setattr(ticket_ops, "update_ticket", lambda _, author, status, _system: story.update(status=status))
+
+        automation.evaluate_automatic_transitions(story["id"], "child_status_changed")
+        assert story["status"] == expected
+
     @pytest.mark.parametrize("devops_closed,blocked,expected", [
         (False, False, "Deployment"),
         (True, False, "Deployment"),

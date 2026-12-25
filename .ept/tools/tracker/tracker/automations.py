@@ -179,6 +179,25 @@ def _process_rule(
     if not should_fire:
         return
 
+    # A canceled deployment task is terminal for task bookkeeping, but does
+    # not attest that deployment succeeded.  The story's Deployment DoD
+    # requires completed DevOps work and verified target state.  A Closed
+    # DevOps child is the workflow attestation for that verification.
+    if (
+        rule_type == "all_children_reach_status"
+        and ticket["type"] == "dev_story"
+        and current_status == "Deployment"
+        and actual_target == "Resolved"
+    ):
+        devops_children = _collect_children(ticket_id, {"types": ["devops"]}, links)
+        if not devops_children or any(child["status"] != "Closed" for child in devops_children):
+            return
+        if any(
+            link.get("link_type") == "Blocks" and link.get("target_ticket") == ticket_id
+            for link in links
+        ):
+            return
+
     # Resolve "prior_status" keyword for target
     if actual_target == "prior_status":
         actual_target = _read_prior_status(ticket)
