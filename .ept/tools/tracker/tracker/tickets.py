@@ -393,6 +393,7 @@ def update_ticket(
                 f"Allowed fields for this type: {', '.join(sorted(allowed_fields))}."
             )
 
+    old_status = ticket["status"]
     updated = False
     if status and status != ticket["status"]:
         validate_status_value(status, ticket["type"])
@@ -426,6 +427,8 @@ def update_ticket(
         metadata, body = parse_ticket_file(ticket)
         if status:
             metadata["status"] = ticket["status"]
+            if old_status == "Blocked" and ticket["status"] != "Blocked":
+                metadata["prior_status"] = ""
         if assignee is not None:
             metadata["assignee"] = ticket["assignee"]
         if priority:

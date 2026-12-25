@@ -321,7 +321,8 @@ def test_lost_response_after_replace_has_pending_readback(recovery_context, monk
 
 
 @pytest.mark.parametrize("prior_variant", ["populated", "absent", "empty"])
-def test_recover_stage_real_cli_on_isolated_tracker(auto_tracker_env, prior_variant):
+@pytest.mark.parametrize("restore_path", ["answer_then_remove", "remove_then_manual"])
+def test_recover_stage_real_cli_on_isolated_tracker(auto_tracker_env, prior_variant, restore_path):
     """Exercise documented command, persisted readback and normal Question closure."""
     root = auto_tracker_env / ".ept" / "tracker"
     config_path = root / ".config" / ".workflow.yaml"
@@ -338,6 +339,11 @@ def test_recover_stage_real_cli_on_isolated_tracker(auto_tracker_env, prior_vari
         "Blocked": ["Deployment", "Resolved"], "Deployment": ["Resolved"],
     }
     story["automatic_transitions"] = [rule for rule in task["automatic_transitions"] if rule["rule"] in {"child_blocker_created", "all_blockers_cleared"}]
+    story["automatic_transitions"].append({
+        "rule": "all_children_reach_status", "source_status": "Deployment",
+        "target_status": "Resolved", "child_filter": {"types": ["devops"]},
+        "child_statuses": ["Closed", "Canceled"],
+    })
     config["ticket_types"].append(story)
     for kind in ("testcase", "testexec", "devops"):
         item = deepcopy(workitem)
@@ -374,16 +380,22 @@ def test_recover_stage_real_cli_on_isolated_tracker(auto_tracker_env, prior_vari
     story_id = run("create", "dev_story", "Story", "--author", "tester").split("ticket_id: ")[1].splitlines()[0]
     assert story_id == "DEV-STORY-099"
     run("update", story_id, "--status", "Resolved", "--author", "tester")
+    unrelated_id = run(
+        "create", "dev_story", "Unrelated story", "--author", "tester"
+    ).split("ticket_id: ")[1].splitlines()[0]
+    assert "current_status: New" in run("get", unrelated_id, "--author", "tester")
+    qa_children = []
     for kind in ("testcase", "testexec"):
         child_id = run("create", kind, kind, "--parent", story_id, "--author", "tester").split("ticket_id: ")[1].splitlines()[0]
         run("update", child_id, "--status", "Closed", "--author", "tester")
+        qa_children.append(child_id)
     devops_id = run("create", "devops", "Deployment", "--parent", story_id, "--author", "tester").split("ticket_id: ")[1].splitlines()[0]
     run("update", devops_id, "--status", "Canceled", "--author", "tester")
     question_id = run("create", "question", "Recovery", "--parent", story_id, "--addressed-to", "pm", "--author", "tester").split("ticket_id: ")[1].splitlines()[0]
     assert question_id == "QUESTION-256"
     run("update", question_id, "--status", "Open", "--author", "tester")
     run("link", "create", question_id, story_id, "Question", "--author", "tester")
-    run("link", "create", question_id, story_id, "Blocks", "--author", "tester")
+    question_block = run("link", "create", question_id, story_id, "Blocks", "--author", "tester").split("Created link: ")[1].splitlines()[0]
     missing = prior_variant != "populated"
     ticket_file = root / story_id / "ticket.md"
     if missing:
@@ -432,6 +444,19 @@ def test_recover_stage_real_cli_on_isolated_tracker(auto_tracker_env, prior_vari
     assert "Stage recovery attempt" in run("comment", "list", story_id, "--author", "tester")
     repeated = run("recover-stage", story_id, "--expected-status", "Resolved", "--target-status", "Deployment", "--reason", "repeat", "--author", "tester", *flags, expected=2)
     assert ("absent or empty" if missing else "stored prior is Deployment") in repeated
-    run("update", question_id, "--status", "Resolved", "--author", "tester")
+    if restore_path == "remove_then_manual":
+        run("link", "remove", question_block, "--author", "tester")
+        run("update", story_id, "--status", "Deployment", "--author", "tester")
+        run("update", question_id, "--status", "Resolved", "--author", "tester")
+    else:
+        run("update", question_id, "--status", "Resolved", "--author", "tester")
+        assert question_block in run("link", "list", story_id)
+        run("link", "remove", question_block, "--author", "tester")
+    assert "current_status: Deployment" in run("get", story_id, "--author", "tester")
+    assert "prior_status   : Deployment" not in run("get", story_id, "--author", "tester")
     run("update", question_id, "--status", "Closed", "--author", "tester")
     assert "current_status: Deployment" in run("get", story_id, "--author", "tester")
+    for child_id in qa_children:
+        assert "current_status: Closed" in run("get", child_id, "--author", "tester")
+    assert "current_status: Canceled" in run("get", devops_id, "--author", "tester")
+    assert "current_status: New" in run("get", unrelated_id, "--author", "tester")
