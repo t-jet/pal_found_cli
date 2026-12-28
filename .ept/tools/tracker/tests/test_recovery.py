@@ -27,6 +27,7 @@ def recovery_context(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
     rows = [
         {"id": "TESTCASE-099", "parent": "DEV-STORY-099", "type": "testcase", "status": "Closed"},
         {"id": "TESTEXEC-089", "parent": "DEV-STORY-099", "type": "testexec", "status": "Closed"},
+        {"id": "BUG-SUB-137", "parent": "DEV-STORY-099", "type": "bug_subtask", "status": "Closed"},
         {"id": "DEVOPS-056", "parent": "DEV-STORY-099", "type": "devops", "status": "Canceled"},
     ]
     links = [
@@ -136,6 +137,75 @@ def test_missing_prior_recovery_keeps_story_blocked(recovery_context):
     assert tickets["DEV-STORY-099"]["status"] == "Blocked"
     assert links[0]["source_ticket"] == "QUESTION-256"
     assert b"'prior_status': 'Deployment'" in path.read_bytes()
+
+
+def test_missing_prior_allows_recovery_bug_awaiting_live_witness(recovery_context):
+    state, _, links, tickets, path = recovery_context
+    state.pop("prior_status")
+    tickets["BUG-SUB-137"]["status"] = "In Progress"
+    recovery.recover_dev_story_099("DEV-STORY-099", "Resolved", "Deployment", "audited history", "tester", missing_prior=True)
+    assert state["prior_status"] == "Deployment"
+    assert tickets["DEV-STORY-099"]["status"] == "Blocked"
+    assert links[0]["source_ticket"] == "QUESTION-256"
+    assert b"'prior_status': 'Deployment'" in path.read_bytes()
+
+
+def test_populated_prior_still_requires_recovery_bug_closed(recovery_context):
+    _, _, _, tickets, path = recovery_context
+    tickets["BUG-SUB-137"]["status"] = "In Progress"
+    with pytest.raises(ValidationError, match="QA children Closed"):
+        _recover()
+    assert path.read_bytes() == b"original ticket bytes"
+
+
+@pytest.mark.parametrize("status", ["Open", "Blocked", "Canceled"])
+def test_missing_prior_denies_recovery_bug_wrong_status(recovery_context, status):
+    state, _, _, tickets, path = recovery_context
+    state.pop("prior_status")
+    tickets["BUG-SUB-137"]["status"] = status
+    with pytest.raises(ValidationError, match="QA children Closed"):
+        recovery.recover_dev_story_099("DEV-STORY-099", "Resolved", "Deployment", "reason", "tester", missing_prior=True)
+    assert path.read_bytes() == b"original ticket bytes"
+
+
+def test_missing_prior_denies_recovery_bug_wrong_parent(recovery_context):
+    state, _, _, tickets, path = recovery_context
+    state.pop("prior_status")
+    tickets["BUG-SUB-137"]["parent"] = "DEV-STORY-100"
+    with pytest.raises(ValidationError, match="QA children Closed"):
+        recovery.recover_dev_story_099("DEV-STORY-099", "Resolved", "Deployment", "reason", "tester", missing_prior=True)
+    assert path.read_bytes() == b"original ticket bytes"
+
+
+def test_missing_prior_denies_other_open_bug(recovery_context):
+    state, rows, _, tickets, path = recovery_context
+    state.pop("prior_status")
+    other = {"id": "BUG-SUB-999", "parent": "DEV-STORY-099", "type": "bug_subtask", "status": "In Progress"}
+    rows.append(other)
+    tickets[other["id"]] = other
+    with pytest.raises(ValidationError, match="QA children Closed"):
+        recovery.recover_dev_story_099("DEV-STORY-099", "Resolved", "Deployment", "reason", "tester", missing_prior=True)
+    assert path.read_bytes() == b"original ticket bytes"
+
+
+@pytest.mark.parametrize("child_id", ["TESTCASE-099", "TESTEXEC-089"])
+def test_missing_prior_denies_open_qa_child(recovery_context, child_id):
+    state, _, _, tickets, path = recovery_context
+    state.pop("prior_status")
+    tickets[child_id]["status"] = "Open"
+    with pytest.raises(ValidationError, match="QA children Closed"):
+        recovery.recover_dev_story_099("DEV-STORY-099", "Resolved", "Deployment", "reason", "tester", missing_prior=True)
+    assert path.read_bytes() == b"original ticket bytes"
+
+
+def test_missing_prior_rechecks_recovery_bug_after_attempt(recovery_context, monkeypatch):
+    state, _, _, tickets, path = recovery_context
+    state.pop("prior_status")
+    tickets["BUG-SUB-137"]["status"] = "In Progress"
+    monkeypatch.setattr(recovery, "create_comment", lambda *args: tickets["BUG-SUB-137"].update(status="Open"))
+    with pytest.raises(ValidationError, match="state changed"):
+        recovery.recover_dev_story_099("DEV-STORY-099", "Resolved", "Deployment", "reason", "tester", missing_prior=True)
+    assert path.read_bytes() == b"original ticket bytes"
 
 
 def test_missing_prior_rejects_existing_prior(recovery_context):
@@ -345,28 +415,28 @@ def test_recover_stage_real_cli_on_isolated_tracker(auto_tracker_env, prior_vari
         "child_statuses": ["Closed", "Canceled"],
     })
     config["ticket_types"].append(story)
-    for kind in ("testcase", "testexec", "devops"):
+    for kind in ("testcase", "testexec", "devops", "bug_subtask"):
         item = deepcopy(workitem)
         item["type"] = kind
-        item["statuses"] = {key: key for key in ["New", "Closed", "Canceled"]}
-        item["allowed_transitions"] = {"New": ["Closed", "Canceled"], "Closed": [], "Canceled": []}
+        item["statuses"] = {key: key for key in ["New", "In Progress", "Closed", "Canceled"]}
+        item["allowed_transitions"] = {"New": ["In Progress", "Closed", "Canceled"], "In Progress": ["Closed"], "Closed": [], "Canceled": []}
         item["automatic_transitions"] = []
         config["ticket_types"].append(item)
     config["type_registry"].update({
         kind: {"id_prefix": prefix, "content_file": "ticket.md", "initial_status": "New"}
         for kind, prefix in [
             ("dev_story", "DEV-STORY"), ("testcase", "TESTCASE"),
-            ("testexec", "TESTEXEC"), ("devops", "DEVOPS")
+            ("testexec", "TESTEXEC"), ("devops", "DEVOPS"), ("bug_subtask", "BUG-SUB")
         ]
     })
     next(field for field in config["fields"] if field["name"] == "type")["values"].extend(
-        ["dev_story", "testcase", "testexec", "devops"]
+        ["dev_story", "testcase", "testexec", "devops", "bug_subtask"]
     )
     config["link_types"].append({"type": "Question", "source_role": "Asks About", "target_role": "Has Question"})
     config_path.write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf-8")
     counters_path = root / ".config" / ".id-counters.yaml"
     counters = yaml.safe_load(counters_path.read_text(encoding="utf-8"))
-    counters["counters"].update({"dev_story": 98, "question": 255, "testcase": 0, "testexec": 0, "devops": 0})
+    counters["counters"].update({"dev_story": 98, "question": 255, "testcase": 0, "testexec": 0, "devops": 0, "bug_subtask": 136})
     counters_path.write_text(yaml.safe_dump(counters), encoding="utf-8")
 
     cli = Path(__file__).resolve().parents[1] / "tracker_cli.py"
@@ -384,11 +454,16 @@ def test_recover_stage_real_cli_on_isolated_tracker(auto_tracker_env, prior_vari
         "create", "dev_story", "Unrelated story", "--author", "tester"
     ).split("ticket_id: ")[1].splitlines()[0]
     assert "current_status: New" in run("get", unrelated_id, "--author", "tester")
+    missing = prior_variant != "populated"
     qa_children = []
     for kind in ("testcase", "testexec"):
         child_id = run("create", kind, kind, "--parent", story_id, "--author", "tester").split("ticket_id: ")[1].splitlines()[0]
         run("update", child_id, "--status", "Closed", "--author", "tester")
         qa_children.append(child_id)
+    if missing:
+        bug_id = run("create", "bug_subtask", "Recovery witness", "--parent", story_id, "--author", "tester").split("ticket_id: ")[1].splitlines()[0]
+        assert bug_id == "BUG-SUB-137"
+        run("update", bug_id, "--status", "In Progress", "--author", "tester")
     devops_id = run("create", "devops", "Deployment", "--parent", story_id, "--author", "tester").split("ticket_id: ")[1].splitlines()[0]
     run("update", devops_id, "--status", "Canceled", "--author", "tester")
     question_id = run("create", "question", "Recovery", "--parent", story_id, "--addressed-to", "pm", "--author", "tester").split("ticket_id: ")[1].splitlines()[0]
@@ -396,7 +471,6 @@ def test_recover_stage_real_cli_on_isolated_tracker(auto_tracker_env, prior_vari
     run("update", question_id, "--status", "Open", "--author", "tester")
     run("link", "create", question_id, story_id, "Question", "--author", "tester")
     question_block = run("link", "create", question_id, story_id, "Blocks", "--author", "tester").split("Created link: ")[1].splitlines()[0]
-    missing = prior_variant != "populated"
     ticket_file = root / story_id / "ticket.md"
     if missing:
         original = ticket_file.read_bytes()
@@ -458,5 +532,7 @@ def test_recover_stage_real_cli_on_isolated_tracker(auto_tracker_env, prior_vari
     assert "current_status: Deployment" in run("get", story_id, "--author", "tester")
     for child_id in qa_children:
         assert "current_status: Closed" in run("get", child_id, "--author", "tester")
+    if missing:
+        assert "current_status: In Progress" in run("get", bug_id, "--author", "tester")
     assert "current_status: Canceled" in run("get", devops_id, "--author", "tester")
     assert "current_status: New" in run("get", unrelated_id, "--author", "tester")

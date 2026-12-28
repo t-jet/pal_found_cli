@@ -13,6 +13,29 @@ from .index import get_ticket, interprocess_lock, read_index, read_link_index
 from .tickets import parse_ticket_file, ticket_file_path
 
 
+def _qa_children_eligible(qa: list[dict[str, str]], ticket_id: str, *, missing_prior: bool) -> bool:
+    """Check closed QA children, allowing only the live recovery defect to await its witness."""
+    if not qa:
+        return False
+    recovery_bug = [row for row in qa if row["id"] == "BUG-SUB-137"]
+    if missing_prior and len(recovery_bug) != 1:
+        return False
+    for row in qa:
+        child = get_ticket(row["id"])
+        if missing_prior and row["id"] == "BUG-SUB-137":
+            if (
+                row["type"] != "bug_subtask"
+                or row.get("parent") != ticket_id
+                or child.get("type") != "bug_subtask"
+                or child.get("parent") != ticket_id
+                or child["status"] not in {"In Progress", "Resolved", "Closed"}
+            ):
+                return False
+        elif child["status"] != "Closed":
+            return False
+    return True
+
+
 def _write_pending_atomically(ticket: dict[str, str], _metadata: dict[str, str], _body: str, *, missing_prior: bool = False) -> None:
     """Replace only saved status bytes, preserving every other ticket byte."""
     original = ticket_file_path(ticket).read_bytes()
@@ -81,7 +104,7 @@ def recover_dev_story_099(ticket_id: str, expected: str, target: str, reason: st
         rows = read_index()
         children = [row for row in rows if row.get("parent") == ticket_id]
         qa = [row for row in children if row["type"] in {"testcase", "testexec", "bug_subtask"}]
-        if not qa or any(get_ticket(row["id"])["status"] != "Closed" for row in qa):
+        if not _qa_children_eligible(qa, ticket_id, missing_prior=missing_prior):
             raise ValidationError("Recovery requires all QA children Closed")
         if any(row["type"] == "devops" and get_ticket(row["id"])["status"] == "Closed" for row in children):
             raise ValidationError("Recovery denied after completed deployment")
@@ -116,7 +139,7 @@ def recover_dev_story_099(ticket_id: str, expected: str, target: str, reason: st
             or (bool(fresh_metadata.get("prior_status")) if missing_prior else fresh_metadata.get("prior_status") != expected)
             or any(get_comment(ticket_id, comment_id) != comment for comment_id, comment in history.items())
             or read_link_index() != links_snapshot
-            or any(get_ticket(row["id"])["status"] != "Closed" for row in qa)
+            or not _qa_children_eligible(qa, ticket_id, missing_prior=missing_prior)
             or any(row["type"] == "devops" and get_ticket(row["id"])["status"] == "Closed" for row in children)
             or get_ticket("QUESTION-256")["status"] in {"Closed", "Done", "Canceled", "Rejected", "Duplicated"}
         ):
