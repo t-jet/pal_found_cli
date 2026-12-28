@@ -208,6 +208,29 @@ def test_missing_prior_rechecks_recovery_bug_after_attempt(recovery_context, mon
     assert path.read_bytes() == b"original ticket bytes"
 
 
+@pytest.mark.parametrize(
+    "child_id,kind,status",
+    [
+        ("BUG-SUB-999", "bug_subtask", "In Progress"),
+        ("DEVOPS-999", "devops", "Closed"),
+    ],
+)
+def test_missing_prior_rechecks_new_child_after_attempt(recovery_context, monkeypatch, child_id, kind, status):
+    state, rows, _, tickets, path = recovery_context
+    state.pop("prior_status")
+    tickets["BUG-SUB-137"]["status"] = "In Progress"
+
+    def add_child(*args):
+        child = {"id": child_id, "parent": "DEV-STORY-099", "type": kind, "status": status}
+        rows.append(child)
+        tickets[child_id] = child
+
+    monkeypatch.setattr(recovery, "create_comment", add_child)
+    with pytest.raises(ValidationError, match="state changed"):
+        recovery.recover_dev_story_099("DEV-STORY-099", "Resolved", "Deployment", "reason", "tester", missing_prior=True)
+    assert path.read_bytes() == b"original ticket bytes"
+
+
 def test_missing_prior_rejects_existing_prior(recovery_context):
     _, _, _, _, path = recovery_context
     with pytest.raises(ValidationError, match="absent or empty"):

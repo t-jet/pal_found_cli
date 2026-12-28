@@ -134,13 +134,17 @@ def recover_dev_story_099(ticket_id: str, expected: str, target: str, reason: st
         create_comment(ticket_id, author, "Stage recovery attempt", f"Attempting to change saved prior status {expected if not missing_prior else 'absent'} to {target} while Blocked and QUESTION-256 remain. Reason: {reason.strip()}. Verify result with CLI get before closing the question.")
         fresh = get_ticket(ticket_id)
         fresh_metadata, _ = parse_ticket_file(fresh)
+        current_children = [row for row in read_index() if row.get("parent") == ticket_id]
+        current_qa = [row for row in current_children if row["type"] in {"testcase", "testexec", "bug_subtask"}]
         if (
             fresh["status"] != "Blocked"
             or (bool(fresh_metadata.get("prior_status")) if missing_prior else fresh_metadata.get("prior_status") != expected)
             or any(get_comment(ticket_id, comment_id) != comment for comment_id, comment in history.items())
             or read_link_index() != links_snapshot
-            or not _qa_children_eligible(qa, ticket_id, missing_prior=missing_prior)
-            or any(row["type"] == "devops" and get_ticket(row["id"])["status"] == "Closed" for row in children)
+            or sorted((row["id"], row["type"], row.get("parent")) for row in current_children)
+            != sorted((row["id"], row["type"], row.get("parent")) for row in children)
+            or not _qa_children_eligible(current_qa, ticket_id, missing_prior=missing_prior)
+            or any(row["type"] == "devops" and get_ticket(row["id"])["status"] == "Closed" for row in current_children)
             or get_ticket("QUESTION-256")["status"] in {"Closed", "Done", "Canceled", "Rejected", "Duplicated"}
         ):
             raise ValidationError("Recovery state changed after audit attempt; no replacement made")
