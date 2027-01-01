@@ -103,6 +103,12 @@ def main() -> int:
                                   args.author, missing_prior=args.missing_prior)
             print(f"{args.ticket_id}: Blocked; pending restored status {args.target_status}; blocker preserved")
             return EXIT_OK
+        elif args.command == "recover-resolved-stage":
+            from .recovery import recover_resolved_dev_story_099
+
+            recover_resolved_dev_story_099(args.ticket_id, args.reason, args.author)
+            print(f"{args.ticket_id}: Deployment; audited Resolved recovery complete")
+            return EXIT_OK
         elif args.command == "search":
             handle_search(args)
             return EXIT_OK

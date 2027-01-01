@@ -64,6 +64,113 @@ def _recover() -> None:
     recovery.recover_dev_story_099("DEV-STORY-099", "Resolved", "Deployment", "QA closed before release", "python-developer")
 
 
+@pytest.fixture()
+def resolved_recovery_context(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    """Model the exact post-stale-engine story without production tracker writes."""
+    from contextlib import nullcontext
+
+    original = b"---\r\nid: DEV-STORY-099\r\nstatus: Resolved\r\nprior_status: \r\n---\r\nBody status: Resolved\r\n"
+    path = tmp_path / "story.md"
+    path.write_bytes(original)
+    rows = [{"id": "DEV-STORY-099", "type": "dev_story", "status": "Resolved"}]
+    for ticket_id, (kind, status) in recovery._RESOLVED_RECOVERY_CHILDREN.items():
+        rows.append({"id": ticket_id, "type": kind, "status": status, "parent": "DEV-STORY-099"})
+    links = [{"link_type": "Question", "source_ticket": "QUESTION-256", "target_ticket": "DEV-STORY-099"}]
+    tickets = {row["id"]: dict(row) for row in rows}
+    comments = {key: {"author": author, "text": phrase} for key, (author, phrase) in recovery._RESOLVED_RECOVERY_HISTORY.items()}
+    monkeypatch.setattr(recovery, "interprocess_lock", lambda _: nullcontext())
+    monkeypatch.setattr(recovery, "_verify_resolved_recovery_engine", lambda: None)
+    monkeypatch.setattr(recovery, "get_ticket", lambda ticket_id: dict(tickets[ticket_id]))
+    monkeypatch.setattr(recovery, "parse_ticket_file", lambda _: ({"prior_status": ""}, "Body"))
+    monkeypatch.setattr(recovery, "read_index", lambda: [dict(row) for row in rows])
+    monkeypatch.setattr(recovery, "read_link_index", lambda: [dict(link) for link in links])
+    monkeypatch.setattr(recovery, "get_comment", lambda _, comment_id: dict(comments[comment_id]))
+    monkeypatch.setattr(recovery, "create_comment", lambda *args: None)
+    monkeypatch.setattr(recovery, "ticket_file_path", lambda _: path)
+    monkeypatch.setattr(recovery, "get_paths", lambda: SimpleNamespace(tracker_root=tmp_path / ".ept" / "tracker"))
+
+    def write_index(changed):
+        rows[:] = [dict(row) for row in changed]
+
+    monkeypatch.setattr(recovery, "write_index", write_index)
+    original_get = recovery.get_ticket
+
+    def get_ticket(ticket_id):
+        item = original_get(ticket_id)
+        if ticket_id == "DEV-STORY-099" and b"status: Deployment" in path.read_bytes():
+            item["status"] = "Deployment"
+        return item
+
+    monkeypatch.setattr(recovery, "get_ticket", get_ticket)
+    return rows, links, tickets, comments, path, original
+
+
+def test_resolved_recovery_exact_status_and_repeat_denial(resolved_recovery_context):
+    rows, _, _, _, path, original = resolved_recovery_context
+    recovery.recover_resolved_dev_story_099("DEV-STORY-099", "reviewed stale-engine witness", "python-developer")
+    assert path.read_bytes() == original.replace(b"status: Resolved\r\n", b"status: Deployment\r\n", 1)
+    assert rows[0]["status"] == "Deployment"
+    with pytest.raises(ValidationError, match="requires DEV-STORY-099 Resolved"):
+        recovery.recover_resolved_dev_story_099("DEV-STORY-099", "repeat", "python-developer")
+
+
+@pytest.mark.parametrize("drift", ["child", "inventory", "block", "question", "history", "status"])
+def test_resolved_recovery_rejects_mismatched_state(resolved_recovery_context, drift):
+    rows, links, tickets, comments, path, original = resolved_recovery_context
+    if drift == "child":
+        tickets["TESTEXEC-089"]["status"] = "Open"
+    elif drift == "inventory":
+        rows.append({"id": "WORK-999", "parent": "DEV-STORY-099", "type": "workitem", "status": "Open"})
+    elif drift == "block":
+        links.append({"link_type": "Blocks", "source_ticket": "QUESTION-256", "target_ticket": "DEV-STORY-099"})
+    elif drift == "question":
+        links[0]["source_ticket"] = "QUESTION-999"
+    elif drift == "history":
+        comments["20261228-235021-@system"]["text"] = "different transition"
+    elif drift == "status":
+        tickets["DEV-STORY-099"]["status"] = "QA"
+    with pytest.raises(ValidationError):
+        recovery.recover_resolved_dev_story_099("DEV-STORY-099", "test", "python-developer")
+    assert path.read_bytes() == original
+    assert rows[0]["status"] == "Resolved"
+
+
+def test_resolved_recovery_rechecks_after_audit(resolved_recovery_context, monkeypatch):
+    rows, links, _, _, path, original = resolved_recovery_context
+    monkeypatch.setattr(recovery, "create_comment", lambda *args: links.append({"link_type": "Blocks", "source_ticket": "BUG-999", "target_ticket": "DEV-STORY-099"}))
+    with pytest.raises(ValidationError, match="no incoming Blocks"):
+        recovery.recover_resolved_dev_story_099("DEV-STORY-099", "test", "python-developer")
+    assert path.read_bytes() == original
+    assert rows[0]["status"] == "Resolved"
+
+
+def test_resolved_recovery_rolls_back_index_on_write_failure(resolved_recovery_context, monkeypatch):
+    rows, _, _, _, path, original = resolved_recovery_context
+    monkeypatch.setattr(recovery, "_write_resolved_status_atomically", lambda _: (_ for _ in ()).throw(OSError("write failed")))
+    with pytest.raises(OSError, match="write failed"):
+        recovery.recover_resolved_dev_story_099("DEV-STORY-099", "test", "python-developer")
+    assert path.read_bytes() == original
+    assert rows[0]["status"] == "Resolved"
+
+
+def test_resolved_recovery_requires_merged_engine(monkeypatch, tmp_path):
+    monkeypatch.setattr(recovery, "__file__", str(tmp_path / "recovery.py"))
+    (tmp_path / "automations.py").write_bytes(b"stale engine")
+    (tmp_path / "tickets.py").write_bytes(b"stale engine")
+    with pytest.raises(ValidationError, match="requires merged tracker engine"):
+        recovery._verify_resolved_recovery_engine()
+
+
+def test_resolved_recovery_cli_contract():
+    from tracker.argument_parser import build_argument_parser
+
+    parser, _ = build_argument_parser()
+    parsed = parser.parse_args(["recover-resolved-stage", "DEV-STORY-099", "--reason", "reviewed", "--author", "python-developer"])
+    assert (parsed.command, parsed.ticket_id, parsed.reason, parsed.author) == (
+        "recover-resolved-stage", "DEV-STORY-099", "reviewed", "python-developer"
+    )
+
+
 def test_recovery_keeps_blocked_and_rebases_prior_status(recovery_context):
     _, _, links, tickets, path = recovery_context
     _recover()
