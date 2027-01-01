@@ -5,10 +5,11 @@ from __future__ import annotations
 import hashlib
 import os
 import re
+import subprocess
 import tempfile
 from pathlib import Path
 
-from .comments import create_comment, get_comment
+from .comments import _comment_file_path, create_comment, get_comment
 from .config import get_paths
 from .exceptions import ValidationError
 from .index import get_ticket, interprocess_lock, read_index, read_link_index, write_index
@@ -291,3 +292,134 @@ def recover_resolved_dev_story_099(ticket_id: str, reason: str, author: str) -> 
             raise
         if get_ticket(ticket_id)["status"] != "Deployment":
             raise ValidationError("Resolved recovery write readback did not match Deployment")
+
+
+_CLOSED_QUESTION_CHILDREN = {
+    **_RESOLVED_RECOVERY_CHILDREN,
+    "QUESTION-256": ("question", "Closed"),
+    "BUG-SUB-137": ("bug_subtask", "Closed"),
+    "BUG-SUB-139": ("bug_subtask", "In Progress"),
+}
+_CLOSED_QUESTION_HISTORY = {
+    **_RESOLVED_RECOVERY_HISTORY,
+    "20270101-211908-@python-developer": ("python-developer", "Resolved to Deployment"),
+    "20270101-212200-@system": ("system", "status=Resolved"),
+}
+
+
+def _recovery_commit() -> str:
+    """Return the checked-out commit containing the invoked recovery code."""
+    module_dir = Path(__file__).resolve().parent
+    dirty = subprocess.run(
+        ["git", "-C", str(module_dir), "status", "--porcelain", "--untracked-files=no", "--",
+         "recovery.py", "cli.py", "argument_parser.py", "../tracker_cli.py"],
+        capture_output=True, text=True, timeout=10, check=False,
+    )
+    if dirty.returncode or dirty.stdout.strip():
+        raise ValidationError("Closed-question recovery requires clean committed CLI code")
+    result = subprocess.run(
+        ["git", "-C", str(module_dir), "rev-parse", "HEAD"],
+        capture_output=True, text=True, timeout=10, check=False,
+    )
+    commit = result.stdout.strip()
+    if result.returncode or not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise ValidationError("Closed-question recovery requires a Git commit")
+    return commit
+
+
+def _review_bytes(tech_lead_review_id: str, qa_review_id: str, commit: str) -> dict[str, bytes]:
+    """Require two exact BUG139 approvals for the invoked commit."""
+    if tech_lead_review_id == qa_review_id:
+        raise ValidationError("Closed-question recovery requires distinct review comments")
+    result = {}
+    for comment_id, actor in ((tech_lead_review_id, "tech-lead"), (qa_review_id, "qa-engineer")):
+        if not re.fullmatch(rf"\d{{8}}-\d{{6}}-@{actor}(?:~\d{{3,}})?", comment_id):
+            raise ValidationError(f"Closed-question recovery requires valid {actor} review ID")
+        path = _comment_file_path("BUG-SUB-139", comment_id)
+        original = path.read_bytes()
+        comment = get_comment("BUG-SUB-139", comment_id)
+        if path.read_bytes() != original:
+            raise ValidationError("Closed-question recovery review changed during validation")
+        lines = comment["text"].splitlines()
+        if (comment["author"] != actor
+                or lines.count("Verdict: PASS") != 1
+                or lines.count(f"Commit: {commit}") != 1
+                or sum(line.startswith("Verdict:") for line in lines) != 1
+                or sum(line.startswith("Commit:") for line in lines) != 1):
+            raise ValidationError(f"Closed-question recovery requires {actor} review PASS for commit {commit}")
+        result[comment_id] = original
+    return result
+
+
+def _closed_question_recovery_state(ticket_id: str) -> tuple[dict[str, str], list[dict[str, str]], list[dict[str, str]], dict[str, dict[str, str]]]:
+    """Validate the exact post-Q256 stale-engine incident and its preserved history."""
+    ticket = get_ticket(ticket_id)
+    metadata, _ = parse_ticket_file(ticket)
+    if ticket["type"] != "dev_story" or ticket["status"] != "Resolved" or metadata.get("prior_status"):
+        raise ValidationError("Closed-question recovery requires DEV-STORY-099 Resolved without prior_status")
+
+    children = [row for row in read_index() if row.get("parent") == ticket_id]
+    if {row["id"] for row in children} != set(_CLOSED_QUESTION_CHILDREN) or len(children) != len(_CLOSED_QUESTION_CHILDREN):
+        raise ValidationError("Closed-question recovery requires exact DEV-STORY-099 child inventory")
+    for row in children:
+        kind, status = _CLOSED_QUESTION_CHILDREN[row["id"]]
+        child = get_ticket(row["id"])
+        if (row["type"], row.get("parent"), row["status"], child["type"], child.get("parent"), child["status"]) != (kind, ticket_id, status, kind, ticket_id, status):
+            raise ValidationError(f"Closed-question recovery requires exact child state: {row['id']}")
+
+    links = read_link_index()
+    if any(link.get("link_type") == "Blocks" and link.get("target_ticket") == ticket_id for link in links):
+        raise ValidationError("Closed-question recovery requires no incoming Blocks links")
+    questions = [link for link in links if link.get("link_type") == "Question" and link.get("target_ticket") == ticket_id]
+    if len(questions) != 1 or questions[0].get("source_ticket") != "QUESTION-256":
+        raise ValidationError("Closed-question recovery requires exact QUESTION-256 Question link")
+
+    history = {}
+    for comment_id, (actor, phrase) in _CLOSED_QUESTION_HISTORY.items():
+        comment = get_comment(ticket_id, comment_id)
+        if comment["author"] != actor or phrase not in comment["text"]:
+            raise ValidationError(f"Closed-question recovery lacks historical proof {comment_id}")
+        history[comment_id] = dict(comment)
+    return ticket, children, links, history
+
+
+def recover_closed_question_dev_story_099(ticket_id: str, reason: str, author: str,
+                                          tech_lead_review_id: str, qa_review_id: str) -> None:
+    """Restore only the second audited false Resolved state to Deployment."""
+    if ticket_id != "DEV-STORY-099" or not reason.strip() or not author.strip():
+        raise ValidationError("Closed-question recovery permits only DEV-STORY-099 with reason and author")
+    _verify_resolved_recovery_engine()
+    with interprocess_lock("recovery"):
+        commit = _recovery_commit()
+        reviews = _review_bytes(tech_lead_review_id, qa_review_id, commit)
+        ticket, children, links, history = _closed_question_recovery_state(ticket_id)
+        original_bytes = ticket_file_path(ticket).read_bytes()
+        create_comment(
+            ticket_id, author, "Closed-question stage recovery attempt",
+            f"Attempting DEV-STORY-099 Resolved to Deployment after the second stale-engine transition. "
+            f"Reason: {reason.strip()}. Verify result with CLI get; no deployment claim.",
+        )
+        fresh, fresh_children, fresh_links, fresh_history = _closed_question_recovery_state(ticket_id)
+        _verify_resolved_recovery_engine()
+        if _recovery_commit() != commit or any(
+            _comment_file_path("BUG-SUB-139", comment_id).read_bytes() != content
+            for comment_id, content in reviews.items()
+        ):
+            raise ValidationError("Closed-question recovery review changed after audit attempt; no replacement made")
+        if (fresh != ticket or fresh_children != children or fresh_links != links
+                or fresh_history != history or ticket_file_path(ticket).read_bytes() != original_bytes):
+            raise ValidationError("Closed-question recovery state changed after audit attempt; no replacement made")
+        indexed = read_index()
+        matching = [row for row in indexed if row["id"] == ticket_id]
+        if len(matching) != 1 or matching[0]["status"] != "Resolved":
+            raise ValidationError("Closed-question recovery requires matching index status")
+        changed = [dict(row) for row in indexed]
+        next(row for row in changed if row["id"] == ticket_id)["status"] = "Deployment"
+        write_index(changed)
+        try:
+            _write_resolved_status_atomically(ticket, original_bytes)
+        except Exception:
+            write_index(indexed)
+            raise
+        if get_ticket(ticket_id)["status"] != "Deployment":
+            raise ValidationError("Closed-question recovery write readback did not match Deployment")
