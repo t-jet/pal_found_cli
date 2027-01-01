@@ -456,3 +456,11 @@ Condition:
 
 Action:
 - Do hash every linked leaf from the exact final integrated skill commit, update candidate SHA and scoped QA wording in the index, then check links and gitlink separately before parent PR.
+
+## Improvement: edit trace rows without substring collisions
+
+Condition:
+- When changing several topic-to-story mappings in one design table
+
+Action:
+- Do replace exact row cells, then verify every source row against its story and preserve original line endings before freezing document and index hashes.

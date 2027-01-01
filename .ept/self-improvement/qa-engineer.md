@@ -1,5 +1,37 @@
 # QA Engineer Improvement Memory
 
+## Improvement: preserve sealed packet when reader slots exhausted
+
+Condition:
+- When next fresh role-neutral reader spawn fails at agent thread limit after a prior reader or packet predispatch PASS
+
+Action:
+- Do verify no child was created, retain exact public/private hashes, log the failed dispatch, and hand sealed packet to a separate QA owner with fresh capacity. Don't reuse an earlier reader or claim a score.
+
+## Improvement: inspect wrapped source lines before negative score
+
+Condition:
+- When a reader claim appears absent from a Markdown guide after a line search
+
+Action:
+- Do inspect the exact heading and adjacent wrapped lines in the frozen supplied bytes before assigning FAIL. Record file hash and line span; correct earlier score in a new receipt if the fact is present.
+
+## Improvement: read back tracker comment digests
+
+Condition:
+- When writing or accepting tracker comments with paths, Markdown code, or SHA-256 digests
+
+Action:
+- Do avoid shell backticks and CLI backslash escapes adjacent to digest text; read each comment back and compare exact digest bytes. PowerShell backticks and CLI sequences such as backslash-b can create control characters.
+
+## Improvement: copy canonical dimension names before case review
+
+Condition:
+- When drafting a six-dimension offline reader rubric from a story summary
+
+Action:
+- Do copy exact dimension names from the approved topic acceptance document and map each Gherkin case to them before independent review; don't substitute natural synonyms such as source fidelity or safe uncertainty.
+
 ## Improvement: separate overview facts from fixture diagnostics
 
 Condition:
@@ -2078,6 +2110,14 @@ Condition:
 Action:
 - Do verify task, oracle, manifest and shared-skill hashes with a separate read-only command after reader completion. If reader extracted archive inside public root, hash original top-level files and extracted files separately against archive; don't treat expected extraction as packet drift. Don't rerun preparation script against frozen output.
 
+## Improvement: keep reader output outside frozen public root
+
+Condition:
+- When dispatching a fresh reader with a hash-bound public packet
+
+Action:
+- Do name an answer path outside the supplied public root in the initial handoff, then rehash the public inventory after completion. If an initial path points inside, correct it before output and reject the attempt if public bytes changed.
+
 ## Improvement: bind example paths from archive cases
 
 Condition:
@@ -2208,10 +2248,10 @@ Action:
 ## Improvement: score reader checks from submitted evidence
 
 Condition:
-- When public reader task asks to show bounded local checks and answer reports they passed
+- When public reader task reports local checks or exact decoded SDK values
 
 Action:
-- Do inspect frozen submitted files for runnable assertions or captured check output before success-check PASS. Treat bare reader self-report as evidence gap; compare task and local guide before classifying reader versus guidance defect, then preserve final score and give public-safe feedback without private oracle.
+- Do inspect frozen submitted code and check each called SDK property/method and decoded Python value type against pinned public runtime before procedure/example PASS. Require runnable assertions or captured output for claimed local checks. Treat bare self-report or wire-type confusion as evidence gap, preserve failed answer and prior score, then post scoped correction without private oracle.
 
 ## Improvement: assert SDK error boundary in transport probes
 
@@ -2332,7 +2372,7 @@ Condition:
 - When a reader task asks for a helper, fixture, runtime, or output path
 
 Action:
-- Do verify each named dependency exists inside supplied public roots or is explicitly reader-authored. Record unavailable runtimes in task, reseal changed bytes, and obtain predispatch rereview. Don't imply private QA code is supplied.
+- Do verify each named dependency exists inside supplied public roots or is explicitly reader-authored. For reader-run AC, preflight exact writable clone with supplied runtime and check module resolution; keep completed QA control code outside reader roots. Record unavailable runtimes in task, reseal changed bytes, and obtain predispatch rereview. Don't close on written-plan PASS when AC requires reader execution.
 
 
 ## Improvement: seal original task and extracted skill inventory
@@ -2532,4 +2572,77 @@ Condition:
 
 Action:
 - Do compare every dimension name and required decision with the approved case and public task before sealing. If only labels change after dispatch, preserve original packet and answer, version the private rubric, and seek independent clerical-change review before scoring. Rerun reader only when public facts or substantive expectations change.
+
+
+## Improvement: bind source hash to requested URL
+
+Condition:
+- When story cites source response hash from transient retrieval
+
+Action:
+- Do compare story URL with recorded requested and effective URLs, including slash and redirect. Correct mismatch before QA design approval; don't attach a hash to an unverified URL form.
+
+## Improvement: copy diagnostic literals exactly
+
+Condition:
+- When a Gherkin fixture quotes an error, traceback, command, or response from reviewed guide
+
+Action:
+- Do compare fixture literal byte-for-byte with guide before posting, including quotation marks and punctuation. Preserve original draft and post narrow successor correction if mismatch found.
+
+
+## Improvement: name prepared fixture interpreter
+
+Condition:
+- When offline public task permits optional SDK fixture run
+
+Action:
+- Do preflight pinned dependencies with exact approved interpreter and state its public invocation path in task. If reader uses default Python and lacks dependency, keep failed attempt and score source plan separately; never transfer QA rerun to reader.
+## Improvement: reread parent after tracker child mutation
+
+Condition:
+- When creating or linking a child under a story with an existing Question Blocks link
+
+Action:
+- Do reread parent status, saved prior status, blocker links and system comments after each child mutation. A child write can rerun automatic transitions against an existing resolved question; stop live recovery if parent moves unexpectedly.
+
+## Improvement: review fresh inventory at recovery commit point
+
+Condition:
+- When recovery validates child tickets before an audit comment and rechecks state before replacement
+
+Action:
+- Do verify the second check rereads child inventory as well as saved child statuses; test an added QA or deployment child after the comment. A stale child list can miss new blockers.
+
+## Improvement: bind audited recovery bytes to write
+
+Condition:
+- When one-off recovery audits ticket state before an atomic status rewrite
+
+Action:
+- Do verify writer compares current raw ticket bytes with audited snapshot immediately before replacement; test an intervening edit and real CLI positive/repeat path. Metadata-only recheck can miss changed bytes.
+
+## Improvement: keep asyncio loop transport available in offline probes
+
+Condition:
+- When denying network in a local async fake-client QA probe on Windows
+
+Action:
+- Do block DNS and high-level connection helpers while leaving `socket.socket.connect` available to the event loop; assert zero attempted external calls from the fake client and bound outputs.
+
+## Improvement: probe reference semantics beyond closure counts
+
+Condition:
+- When QA checks AST-derived model closure with compound forward references
+
+Action:
+- Do test missing targets, alias-qualified missing targets, and `Literal` expressions beside valid unions; count equality and a valid-union guard alone can miss dropped or false dependency edges.
+
+## Improvement: bind live tracker writer to reviewed code
+
+Condition:
+- When live status recovery depends on a reviewed tracker fix
+
+Action:
+- Do verify exact interpreter, absolute CLI path, imported module hash, and tracker root before every dependent write; read status after each transition. A stale workspace CLI can reapply fixed automatic transitions.
 

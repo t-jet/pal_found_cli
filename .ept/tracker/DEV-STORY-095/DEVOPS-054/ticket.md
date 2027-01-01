@@ -2,13 +2,14 @@
 id: DEVOPS-054
 type: devops
 title: Prepare deployment for Advanced Python transforms and Spark metadata
-status: In Progress
+status: Closed
 created: 2026-12-20
 updated: 2026-12-20
 priority: High
 assignee: devops-engineer
 reporter: tech-lead
 estimated_hours: 4
+time_spent_hours: 0.7
 ---
 
 # DEVOPS-054: Advanced Python transforms and Spark metadata

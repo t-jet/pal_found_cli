@@ -2,12 +2,13 @@
 id: DEV-STORY-094
 type: dev_story
 title: Document offline Python library discovery and sharing
-status: Deployment
+status: Closed
 feature_request: FEATURE-015
 epic: EPIC-015
 created: 2026-12-16
 updated: 2026-12-20
 priority: High
+resolution: Done
 assignee: python-developer
 reporter: ba
 component: skills

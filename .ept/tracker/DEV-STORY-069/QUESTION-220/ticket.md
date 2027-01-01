@@ -2,10 +2,10 @@
 id: QUESTION-220
 type: question
 title: Clarify S3 model None omission versus connector runtime defaults
-status: Resolved
+status: Closed
 addressed_to: tech-lead
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-28
 priority: Medium
 assignee: tech-lead
 reporter: qa-engineer

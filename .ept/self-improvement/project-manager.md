@@ -150,3 +150,27 @@ Condition:
 Action:
 - Do verify the actual separate reader host enforces the declared task, skill, output and offline boundaries before dispatch. Same-interpreter guards and QA-only canaries prove only that process; keep outer tool activity and per-case technical receipts separate from reader acceptance.
 
+## Improvement: Label divergent Git path counts
+
+Condition:
+- When reconciling divergent release and main branches
+
+Action:
+- Do label merge-base changed-path counts separately from absolute tree-only paths. Verify both exact blob sets and accepted evidence before claiming content preservation.
+
+## Improvement: Reproduce linked automatic transitions before recovery
+
+Condition:
+- When resolving a blocker triggers an unexpected parent status jump
+
+Action:
+- Do freeze live status and link edits; reproduce exact question status, active link, child status, and saved prior status in isolated CLI tests. Require those readbacks in independent review before controlled live recovery.
+
+## Improvement: Pin every live tracker writer to merged CLI
+
+Condition:
+- When shared checkout tracker code is stale beside a reviewed merged worktree
+
+Action:
+- Do require every writer, including routine ticket transitions, to use same audited absolute merged CLI and imported automation hash. Pause concurrent writes during recovery; verify parent status after each child transition.
+

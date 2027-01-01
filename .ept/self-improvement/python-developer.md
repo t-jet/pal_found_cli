@@ -1,5 +1,13 @@
 # python-developer — improvement memory
 
+## Improvement: resolve worktree destination before add
+
+Condition:
+- When creating isolated Git worktree with `git -C <repo> worktree add` and destination intended under workspace `.ept/tmp`.
+
+Action:
+- Do pass verified absolute destination path. Relative destination resolves from `-C <repo>` and can create nested `.ept/tmp` unexpectedly. Read back `git worktree list` before reporting path.
+
 ## Improvement: circular-import when registering cross-module exception mappings
 
 Condition:
@@ -270,6 +278,15 @@ Condition:
 Action:
 
 - Do get exact integration target SHA first, compare affected Git blobs and claims with reviewed stage, then edit only remaining defects in a worktree based on that SHA. If already fixed, don't replace stronger tests or guidance. Cite existing fix SHA, targeted result and remaining delta in tracker comment.
+
+## Improvement: compare AST extractor corpus before handoff
+
+Condition:
+- When changing SDK model or operation reference extraction
+
+Action:
+- Do test named synthetic failure cases and compare full pinned-SDK symbol-edge and operation-seed digests against exact base. Report any changed closure before touching accepted ledgers.
+- Do test both bare and alias-qualified unresolved model targets; an ast.Name-only strict check misses ast.Attribute references.
 
 ## Improvement: review-time gate count is historical not a target
 
@@ -1145,6 +1162,14 @@ Condition:
 Action:
 - Do read back parent status and incoming Blocks links. If no blocker remains but parent stays Blocked, document prior status and restore it through an allowed transition as the current assignee.
 
+## Improvement: recover blocked stage through saved status
+
+Condition:
+- When tracker stage advanced prematurely and active Question Blocks link keeps parent Blocked.
+
+Action:
+- Do preserve Blocked/link, correct saved prior status through reviewed CLI, record attempt before atomic replacement, then read back before closing Question. Replace only exact prior-status bytes so unconfigured frontmatter keys and body survive; test real filesystem roundtrip and isolated CLI subprocess with documented command, not only mocked writer. Don't bypass blocker with direct status update.
+
 
 ## Improvement: Recompute audit tree with POSIX lexical order
 
@@ -1195,4 +1220,76 @@ Condition:
 
 Action:
 - Do extract exact fenced examples, execute them through inert decorators and bounded fake inputs, and assert output plus adverse branches. Record prepared-runtime and live-build checks separately; do not claim a line-coverage percentage for Markdown as production code.
+
+
+## Improvement: keep guide-only commits separate from index gate
+
+Condition:
+- When a DEV guide leaf has a shared BA-owned document index and the DEV Resolved DoD requires index update
+
+Action:
+- Do freeze the guide and public test commit, send exact guide SHA to BA for a reviewed local index successor, and keep DEV In Progress until that index evidence exists. Do not edit the shared index from the leaf author worktree.
+
+## Improvement: check companion author ledger on guide integration
+
+Condition:
+- When integrating changed pal-found-dev topic guides with shared audit metadata.
+
+Action:
+- Do map every changed guide to development-author-source-evidence rows before full validation. Rebind current hash, lines, and source URLs as pending; retain old accepted proof in history. Promote exact rows only after independent whole-page review, then run targeted author selector and full suite.
+
+
+## Improvement: Reuse generated fixture bytes across exact wire checks
+
+Condition:
+- When a test loads one accepted example twice and its binary fixture embeds clock-derived metadata.
+
+Action:
+- Do cache that example only within the test harness so expected and sent bytes come from one capture; keep exact raw-wire equality and add a controlled clock-boundary regression. Preserve accepted example bytes when the timestamp is incidental to the test.
+
+
+## Improvement: Prove missing workflow metadata through CLI output
+
+Condition:
+- When a recovery command requires saved workflow metadata that the live ticket may lack.
+
+Action:
+- Do inspect the exact merged CLI get handler to confirm when it prints that field, then use documented CLI get and historical comments for the live diagnosis. Keep missing-field repair in a separately reviewed, narrow CLI mode with negative and fault tests; never inspect ticket storage directly.
+
+
+## Improvement: Test recovery command through isolated CLI
+
+Condition:
+- When adding a one-off tracker recovery mode with mocked unit controls.
+
+Action:
+- Do run the documented subprocess CLI against an isolated tracker fixture for absent, empty and populated metadata, blocker denial, pending readback, repeat rejection and normal question closure. Read back affected QA children, deployment child and an unrelated story after recovery. Count every matching metadata line before insert; test duplicate fields and lost response.
+- Do include an exact active recovery bug child in the isolated CLI fixture when its live witness must precede closure; a fixture with only Closed QA children cannot prove that path.
+- Do reread child inventory after any audit comment and before status write; test newly added open QA and completed deployment children, since checking only earlier row objects misses new tickets.
+- When one child gets a conditional exception, do test active siblings of other types through the actual transition rule; helper-only checks can miss a parent stage bypass.
+
+## Improvement: Pin CLI path through recovery sequence
+
+Condition:
+- When a reviewed CLI fix lives in a merged worktree while shared checkout is older
+
+Action:
+- Do invoke every recovery, comment, field, and child-status command through exact merged CLI path; verify imported engine module path before first live mutation. Read parent status immediately after each child transition. Don't infer engine version from matching wrapper file hashes.
+
+
+## Improvement: Bind recovery approval to invoked code
+
+Condition:
+- When one-use tracker recovery requires independent reviewer approval
+
+Action:
+- Do require distinct role comment IDs with structured PASS and exact clean Git commit; compare raw comment bytes before/after parse and immediately before write. Recheck engine, ticket, children, links and historical comments before status mutation.
+
+## Improvement: Preserve one-use recovery history after engine edits
+
+Condition:
+- When changing tracker engine bytes invalidates a reviewed one-use recovery digest
+
+Action:
+- Do keep production digest unchanged. Keep routine tests hermetic: exercise historical recovery logic with a narrowly injected digest check after asserting pinned hash, and test real successor CLI rejection with unchanged ticket, index, and comment bytes. Run exact historical CLI positive/repeat separately as release evidence; don't require ancestor Git objects in shallow CI.
 

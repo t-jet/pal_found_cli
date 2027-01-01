@@ -6,7 +6,7 @@ Condition:
 - When one story creates all implementation children from tracker templates
 
 Action:
-- Do replace TODO bodies, verify each Contains and paired review/test link, then move creator-owned children New to Open before role reassignment. Keep CodeReview New with distinct reviewer and DEV blocker until real implementation exists.
+- Do replace TODO bodies, verify each Contains and paired review/test link, then move creator-owned children New to Open before role reassignment. Keep CodeReview New with distinct reviewer and `DEV Blocks CODEREVIEW` until DEV reaches Resolved; only then reverse blocker to hold DEV closure on independent review.
 
 ## Improvement: separate closed design status from pending scope amendment
 
@@ -2032,3 +2032,27 @@ Condition:
 
 Action:
 - Do compare claim with approved interpreter and case prerequisite before reader dispatch. Hold when library is absent unless independently reviewed case explicitly treats runtime as a synthetic plan assumption.
+
+## Improvement: verify automatic status after child closure
+
+Condition:
+- When final QA child closes and tracker auto-transitions a Dev Story
+
+Action:
+- Do CLI-read actual story status and transition graph before reporting deployment. If Resolved appears before publication and no valid Resolved-to-Deployment path exists, keep production claim held and route a linked tracker defect; don't use Blocked-to-Deployment while an active blocker remains.
+
+## Improvement: assert unaffected tickets in recovery tests
+
+Condition:
+- When reviewing tracker recovery tests for a named live status incident
+
+Action:
+- Do match every acceptance readback to a CLI assertion, including unchanged child tickets and an unrelated ticket. Test both question-resolution and manual-restore order when both are supported; keep live mutation frozen until exact candidate review and merge.
+
+## Improvement: detect recovery witness loops
+
+Condition:
+- When a recovery guard requires every defect child Closed but one defect requires the recovery result for QA closure
+
+Action:
+- Do isolate the exact named witness defect and recovery mode before considering an exception. Keep every other QA child Closed. After audit comment, reread child inventory and reject changed IDs/types/parents, newly open QA children, and newly Closed deployment children before write. Test those denials plus changed child status. Don't close witness defect before required live readback.

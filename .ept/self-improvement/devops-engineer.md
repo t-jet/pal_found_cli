@@ -30,7 +30,7 @@ Condition:
 - When CLI comment text contains Markdown backticks in a PowerShell command
 
 Action:
-- Do wrap entire comment text in PowerShell single quotes or omit backticks; verify `--author` survives argument parsing. Don't use double-quoted Markdown backticks, which PowerShell consumes.
+- Do wrap entire comment text in PowerShell single quotes or omit backticks; never put Markdown backticks inside a PowerShell double-quoted argument. Read new comment through CLI and compare exact IDs, hashes, and paths before citing it.
 
 ## Improvement: fetch rollback ref in fresh submodule
 
@@ -742,6 +742,7 @@ Condition:
 
 Action:
 - Do compare every named artifact path with `git ls-tree` on exact candidate before parent PR. Route factual filename fixes to doc owners and re-review changed hashes; keep green skills ref unchanged.
+- Do also read pin-status prose in reviewed index against proposed parent gitlink and current main separately; route stale wording for narrow rereview before opening PR.
 
 ## Improvement: stage parser beside isolated skills checkout
 
@@ -750,4 +751,45 @@ Condition:
 
 Action:
 - Do stage exact pinned tool worktree at test-expected sibling path and provision missing pinned parser dependencies under `.ept/tmp`; rerun full suite after host import failure. Don't report missing host package as candidate defect.
+
+## Improvement: bind grooming notes to exact leaf ownership
+
+Condition:
+- When sibling stories cite same guide as source context during grooming
+
+Action:
+- Do read latest Architect leaf-ownership decision before naming edit coordination in DevOps review. Treat cited context guides as read-only unless story owns their edits.
+
+
+## Improvement: reconcile divergent release trees by merge base
+
+Condition:
+- When protected main and validated release ref diverge but both changed many paths
+
+Action:
+- Do compare changed-path overlap against merge base and exact path membership separately; preserve main-exclusive blobs, stage release-only blobs, review true conflicting blobs, then run full exact-head hosted CI before merge. Don't infer destructive scope from direct tip-to-tip diff.
+
+## Improvement: quote Git revision syntax in PowerShell
+
+Condition:
+- When checking Git ancestry or tree objects from PowerShell
+
+Action:
+- Do quote revisions containing `^` or braces, or use `git show` with a quoted revision. Check each command exit code separately; a later successful command can hide an earlier failure in a command sequence.
+
+## Improvement: distinguish story baseline hashes from accepted guide bytes
+
+Condition:
+- When deployment story body lists published page hashes and later DEV, review and QA comments bind a changed guide candidate
+
+Action:
+- Do verify latest accepted candidate hashes from DEV and independent review, then compare those bytes to remote skills main and parent pin. Don't treat older story-body baseline hashes as target release bytes.
+
+## Improvement: inspect canceled deployment children before successor closure
+
+Condition:
+- When a deployment story has a canceled DevOps child and a new verification child
+
+Action:
+- Do compare story DoD and automatic transition semantics before closing successor. Keep canceled history, require reviewed workflow disposition for parent terminal gate, and hold status writes until guard behavior verified.
 

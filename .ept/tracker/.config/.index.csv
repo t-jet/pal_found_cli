@@ -762,7 +762,7 @@ WORK-001,workitem,Validate pal_found_cli_tool 0.1.4 release candidate,Closed,Hig
 TASK-005,task,Push reviewed skills repository to GitHub and retire installable distribution draft,Closed,High,devops-engineer,devops-engineer,,,TASK-005,2026-10-06,2026-10-06
 BUG-004,bug,Skills validation fails in standalone checkout without CLI source,Closed,High,devops-engineer,devops-engineer,,,BUG-004,2026-10-06,2026-10-06
 WORK-002,workitem,Retry PyPI v0.1.4 release after TestPyPI service recovery,Closed,High,devops-engineer,devops-engineer,TASK-004,,TASK-004/WORK-002,2026-10-06,2026-10-11
-FEATURE-015,feature,Make Foundry development guidance complete without public internet,Waiting for Implementation,High,project-manager,project-manager,,,FEATURE-015,2026-10-06,2026-12-11
+FEATURE-015,feature,Make Foundry development guidance complete without public internet,Waiting for Implementation,High,project-manager,project-manager,,,FEATURE-015,2026-10-06,2026-12-28
 EPIC-015,epic,Develop on Foundry using a complete offline skill knowledge bundle,In Progress,High,project-manager,project-manager,,,EPIC-015,2026-10-06,2026-10-12
 BA-ANA-016,ba_subtask_analysis,Analyze complete offline Foundry development knowledge requirements,Closed,High,ba,project-manager,FEATURE-015,,FEATURE-015/BA-ANA-016,2026-10-06,2026-10-06
 SA-ANA-016,sa_subtask_analysis,Analyze offline Foundry development knowledge architecture,Closed,High,architect,project-manager,FEATURE-015,,FEATURE-015/SA-ANA-016,2026-10-06,2026-10-06
@@ -1110,7 +1110,7 @@ BUG-SUB-056,bug_subtask,FEATURE-015 release verifier omits formal REST contract 
 QUESTION-219,question,Resolve DEV-064 to CODEREVIEW-064 review blocker sequencing,Closed,High,project-manager,architect,DEV-STORY-069,project-manager,DEV-STORY-069/QUESTION-219,2026-11-30,2026-11-30
 BUG-SUB-057,bug_subtask,Widgets dev-mode manifest contract points to unrelated lifecycle guide,Closed,High,python-developer,qa-engineer,DEV-STORY-091,,DEV-STORY-091/BUG-SUB-057,2026-11-30,2026-12-04
 BUG-SUB-058,bug_subtask,REST ComputeSeconds model describes work unit as elapsed compute time,Closed,Medium,python-developer,qa-engineer,DEV-STORY-069,,DEV-STORY-069/BUG-SUB-058,2026-11-30,2026-11-30
-QUESTION-220,question,Clarify S3 model None omission versus connector runtime defaults,Resolved,Medium,tech-lead,qa-engineer,DEV-STORY-069,tech-lead,DEV-STORY-069/QUESTION-220,2026-11-30,2026-11-30
+QUESTION-220,question,Clarify S3 model None omission versus connector runtime defaults,Closed,Medium,tech-lead,qa-engineer,DEV-STORY-069,tech-lead,DEV-STORY-069/QUESTION-220,2026-11-30,2026-12-28
 BUG-SUB-059,bug_subtask,Core REST renderer emits wrong dev-mode widget manifest source link,Closed,High,python-developer,qa-engineer,DEV-STORY-069,,DEV-STORY-069/BUG-SUB-059,2026-11-30,2026-12-01
 BUG-SUB-060,bug_subtask,S3 connection model conflates Python omission with downstream defaults,Closed,Medium,python-developer,qa-engineer,DEV-STORY-069,,DEV-STORY-069/BUG-SUB-060,2026-11-30,2026-11-30
 BUG-053,bug,Ontology object-set selectV2-only path rejected by released CLI and SDK,Closed,High,python-developer,qa-engineer,,,BUG-053,2026-11-30,2026-11-30
@@ -1263,32 +1263,78 @@ WORK-042,workitem,Design added Python transform and Virtual Tables workflows,Clo
 WORK-043,workitem,Design offline QA acceptance for added Python transform and Virtual Tables workflows,Closed,High,qa-engineer,qa-engineer,FEATURE-015,,FEATURE-015/WORK-043,2026-12-16,2026-12-20
 WORK-044,workitem,Add Python transform and Virtual Tables business scope,Closed,High,ba,ba,FEATURE-015,,FEATURE-015/WORK-044,2026-12-16,2026-12-20
 QUESTION-255,question,Approve bounded same-pin Functions 085 deployment closure,Closed,High,project-manager,project-manager,DEV-STORY-085,project-owner,DEV-STORY-085/QUESTION-255,2026-12-16,2026-12-16
-DEV-STORY-094,dev_story,Document offline Python library discovery and sharing,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-094,2026-12-16,2026-12-20
-DEV-STORY-095,dev_story,Document advanced Python transforms and Spark metadata offline,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-095,2026-12-16,2026-12-20
-DEV-STORY-096,dev_story,Document Transforms Virtual Tables and provider pushdown offline,Deployment,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-096,2026-12-16,2026-12-20
+DEV-STORY-094,dev_story,Document offline Python library discovery and sharing,Closed,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-094,2026-12-16,2026-12-20
+DEV-STORY-095,dev_story,Document advanced Python transforms and Spark metadata offline,Closed,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-095,2026-12-16,2026-12-20
+DEV-STORY-096,dev_story,Document Transforms Virtual Tables and provider pushdown offline,Closed,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-096,2026-12-16,2026-12-20
 DESIGN-085,design,Design Python library discovery and sharing,Closed,High,tech-lead,tech-lead,DEV-STORY-094,,DEV-STORY-094/DESIGN-085,2026-12-20,2026-12-20
 DEV-086,development,Author Python library discovery and sharing,Closed,High,python-developer,tech-lead,DEV-STORY-094,,DEV-STORY-094/DEV-086,2026-12-20,2026-12-20
 UNITTEST-085,unittest,Verify local examples for Python library discovery and sharing,Closed,High,python-developer,tech-lead,DEV-STORY-094,,DEV-STORY-094/UNITTEST-085,2026-12-20,2026-12-20
 CODEREVIEW-088,codereview,Review Python library discovery and sharing,Closed,High,architect,tech-lead,DEV-STORY-094,,DEV-STORY-094/CODEREVIEW-088,2026-12-20,2026-12-20
 TESTCASE-087,testcase,Design QA cases for Python library discovery and sharing,Closed,High,qa-engineer,tech-lead,DEV-STORY-094,,DEV-STORY-094/TESTCASE-087,2026-12-20,2026-12-20
 TESTEXEC-086,testexec,Execute offline QA for Python library discovery and sharing,Closed,High,qa-engineer,tech-lead,DEV-STORY-094,,DEV-STORY-094/TESTEXEC-086,2026-12-20,2026-12-20
-DEVOPS-053,devops,Prepare deployment for Python library discovery and sharing,In Progress,High,devops-engineer,tech-lead,DEV-STORY-094,,DEV-STORY-094/DEVOPS-053,2026-12-20,2026-12-20
+DEVOPS-053,devops,Prepare deployment for Python library discovery and sharing,Closed,High,devops-engineer,tech-lead,DEV-STORY-094,,DEV-STORY-094/DEVOPS-053,2026-12-20,2026-12-20
 DESIGN-086,design,Design Advanced Python transforms and Spark metadata,Closed,High,tech-lead,tech-lead,DEV-STORY-095,,DEV-STORY-095/DESIGN-086,2026-12-20,2026-12-20
 DEV-087,development,Author Advanced Python transforms and Spark metadata,Closed,High,python-developer,tech-lead,DEV-STORY-095,,DEV-STORY-095/DEV-087,2026-12-20,2026-12-20
 UNITTEST-086,unittest,Verify local examples for Advanced Python transforms and Spark metadata,Closed,High,python-developer,tech-lead,DEV-STORY-095,,DEV-STORY-095/UNITTEST-086,2026-12-20,2026-12-20
 CODEREVIEW-089,codereview,Review Advanced Python transforms and Spark metadata,Closed,High,architect,tech-lead,DEV-STORY-095,,DEV-STORY-095/CODEREVIEW-089,2026-12-20,2026-12-20
 TESTCASE-088,testcase,Design QA cases for Advanced Python transforms and Spark metadata,Closed,High,qa-engineer,tech-lead,DEV-STORY-095,,DEV-STORY-095/TESTCASE-088,2026-12-20,2026-12-20
 TESTEXEC-087,testexec,Execute offline QA for Advanced Python transforms and Spark metadata,Closed,High,qa-engineer,tech-lead,DEV-STORY-095,,DEV-STORY-095/TESTEXEC-087,2026-12-20,2026-12-20
-DEVOPS-054,devops,Prepare deployment for Advanced Python transforms and Spark metadata,In Progress,High,devops-engineer,tech-lead,DEV-STORY-095,,DEV-STORY-095/DEVOPS-054,2026-12-20,2026-12-20
+DEVOPS-054,devops,Prepare deployment for Advanced Python transforms and Spark metadata,Closed,High,devops-engineer,tech-lead,DEV-STORY-095,,DEV-STORY-095/DEVOPS-054,2026-12-20,2026-12-20
 DESIGN-087,design,Design Transforms Virtual Tables and pushdown,Closed,High,tech-lead,tech-lead,DEV-STORY-096,,DEV-STORY-096/DESIGN-087,2026-12-20,2026-12-20
 DEV-088,development,Author Transforms Virtual Tables and pushdown,Closed,High,python-developer,tech-lead,DEV-STORY-096,,DEV-STORY-096/DEV-088,2026-12-20,2026-12-20
 UNITTEST-087,unittest,Verify local examples for Transforms Virtual Tables and pushdown,Closed,High,python-developer,tech-lead,DEV-STORY-096,,DEV-STORY-096/UNITTEST-087,2026-12-20,2026-12-20
 CODEREVIEW-090,codereview,Review Transforms Virtual Tables and pushdown,Closed,High,architect,tech-lead,DEV-STORY-096,,DEV-STORY-096/CODEREVIEW-090,2026-12-20,2026-12-20
 TESTCASE-089,testcase,Design QA cases for Transforms Virtual Tables and pushdown,Closed,High,qa-engineer,tech-lead,DEV-STORY-096,,DEV-STORY-096/TESTCASE-089,2026-12-20,2026-12-20
 TESTEXEC-088,testexec,Execute offline QA for Transforms Virtual Tables and pushdown,Closed,High,qa-engineer,tech-lead,DEV-STORY-096,,DEV-STORY-096/TESTEXEC-088,2026-12-20,2026-12-20
-DEVOPS-055,devops,Prepare deployment for Transforms Virtual Tables and pushdown,In Progress,High,devops-engineer,tech-lead,DEV-STORY-096,,DEV-STORY-096/DEVOPS-055,2026-12-20,2026-12-20
-WORK-045,workitem,Design later-phase December source remediation,Open,High,ba,ba,FEATURE-015,,FEATURE-015/WORK-045,2026-12-20,2026-12-20
+DEVOPS-055,devops,Prepare deployment for Transforms Virtual Tables and pushdown,Closed,High,devops-engineer,tech-lead,DEV-STORY-096,,DEV-STORY-096/DEVOPS-055,2026-12-20,2026-12-20
+WORK-045,workitem,Design later-phase December source remediation,Closed,High,ba,ba,FEATURE-015,,FEATURE-015/WORK-045,2026-12-20,2026-12-20
 BUG-SUB-132,bug_subtask,Phase 1 pipeline navigation omits three new guides,Closed,High,python-developer,qa-engineer,DEV-STORY-094,,DEV-STORY-094/BUG-SUB-132,2026-12-20,2026-12-20
 BUG-SUB-133,bug_subtask,Phase 1 pipeline audit omits new guide pages and shifted URL,Closed,High,python-developer,qa-engineer,DEV-STORY-061,,DEV-STORY-061/BUG-SUB-133,2026-12-20,2026-12-20
 BUG-SUB-134,bug_subtask,Offline skill guard rejects official Foundry dependency fact,Closed,High,python-developer,qa-engineer,DEV-STORY-094,,DEV-STORY-094/BUG-SUB-134,2026-12-20,2026-12-20
 BUG-SUB-135,bug_subtask,T39 raw Parquet example leaves output path property ambiguous,Closed,High,python-developer,qa-engineer,DEV-STORY-095,,DEV-STORY-095/BUG-SUB-135,2026-12-20,2026-12-20
+DEV-STORY-097,dev_story,Offline Code Repository custom CI and FAQ recovery,Closed,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-097,2026-12-20,2026-12-20
+DEV-STORY-098,dev_story,Offline repository and Java transform test routing,Closed,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-098,2026-12-20,2026-12-20
+DEV-STORY-099,dev_story,Offline Python transform debugging,Blocked,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-099,2026-12-20,2027-01-01
+DEV-STORY-100,dev_story,Offline Functions TSv1 unit testing,Closed,High,python-developer,ba,FEATURE-015,,FEATURE-015/DEV-STORY-100,2026-12-20,2026-12-20
+DESIGN-088,design,Design Python transform debugging remediation,Closed,High,tech-lead,tech-lead,DEV-STORY-099,,DEV-STORY-099/DESIGN-088,2026-12-20,2026-12-20
+DEV-089,development,Author Python transform debugging remediation,Closed,High,python-developer,tech-lead,DEV-STORY-099,,DEV-STORY-099/DEV-089,2026-12-20,2026-12-20
+UNITTEST-088,unittest,Verify Python transform debugging examples,Closed,High,python-developer,tech-lead,DEV-STORY-099,,DEV-STORY-099/UNITTEST-088,2026-12-20,2026-12-20
+CODEREVIEW-091,codereview,Review Python transform debugging remediation,Closed,High,architect,tech-lead,DEV-STORY-099,,DEV-STORY-099/CODEREVIEW-091,2026-12-20,2026-12-20
+TESTCASE-090,testcase,Design Python debugging offline QA cases,Closed,High,qa-engineer,tech-lead,DEV-STORY-099,,DEV-STORY-099/TESTCASE-090,2026-12-20,2026-12-20
+TESTEXEC-089,testexec,Execute Python debugging offline QA,Closed,High,qa-engineer,tech-lead,DEV-STORY-099,,DEV-STORY-099/TESTEXEC-089,2026-12-20,2026-12-20
+DEVOPS-056,devops,Publish Python debugging guide remediation,Canceled,High,tech-lead,tech-lead,DEV-STORY-099,,DEV-STORY-099/DEVOPS-056,2026-12-20,2026-12-20
+DESIGN-089,design,Design 097 repository CI and FAQ recovery,Closed,High,tech-lead,tech-lead,DEV-STORY-097,,DEV-STORY-097/DESIGN-089,2026-12-20,2026-12-20
+DEV-090,development,Author repository CI and FAQ guide,Closed,High,python-developer,tech-lead,DEV-STORY-097,,DEV-STORY-097/DEV-090,2026-12-20,2026-12-20
+UNITTEST-089,unittest,Verify repository CI and FAQ guide,Closed,High,python-developer,tech-lead,DEV-STORY-097,,DEV-STORY-097/UNITTEST-089,2026-12-20,2026-12-20
+CODEREVIEW-092,codereview,Review repository CI and FAQ guide,Closed,High,architect,tech-lead,DEV-STORY-097,,DEV-STORY-097/CODEREVIEW-092,2026-12-20,2026-12-20
+TESTCASE-091,testcase,Design repository CI and FAQ offline cases,Closed,High,qa-engineer,tech-lead,DEV-STORY-097,,DEV-STORY-097/TESTCASE-091,2026-12-20,2026-12-20
+TESTEXEC-090,testexec,Execute repository CI and FAQ offline cases,Closed,High,qa-engineer,tech-lead,DEV-STORY-097,,DEV-STORY-097/TESTEXEC-090,2026-12-20,2026-12-20
+DESIGN-090,design,Design Functions TSv1 unit-test remediation,Closed,High,tech-lead,tech-lead,DEV-STORY-100,,DEV-STORY-100/DESIGN-090,2026-12-20,2026-12-20
+DEV-091,development,Author Functions TSv1 unit-test guidance,Resolved,High,python-developer,tech-lead,DEV-STORY-100,,DEV-STORY-100/DEV-091,2026-12-20,2026-12-20
+UNITTEST-090,unittest,Verify Functions TSv1 local example,Closed,High,python-developer,tech-lead,DEV-STORY-100,,DEV-STORY-100/UNITTEST-090,2026-12-20,2026-12-20
+CODEREVIEW-093,codereview,Review Functions TSv1 unit-test guide,Closed,High,architect,tech-lead,DEV-STORY-100,,DEV-STORY-100/CODEREVIEW-093,2026-12-20,2026-12-20
+TESTCASE-092,testcase,Design Functions TSv1 offline QA cases,Closed,High,qa-engineer,tech-lead,DEV-STORY-100,,DEV-STORY-100/TESTCASE-092,2026-12-20,2026-12-20
+TESTEXEC-091,testexec,Execute Functions TSv1 offline QA,Closed,High,qa-engineer,tech-lead,DEV-STORY-100,,DEV-STORY-100/TESTEXEC-091,2026-12-20,2026-12-20
+DESIGN-091,design,Design 098 unit-test routing and Java batch,Closed,High,tech-lead,tech-lead,DEV-STORY-098,,DEV-STORY-098/DESIGN-091,2026-12-20,2026-12-20
+DEV-092,development,Author unit-test routing and Java batch guide,Closed,High,python-developer,tech-lead,DEV-STORY-098,,DEV-STORY-098/DEV-092,2026-12-20,2026-12-20
+UNITTEST-091,unittest,Verify unit-test routing and Java batch guide,Closed,High,python-developer,tech-lead,DEV-STORY-098,,DEV-STORY-098/UNITTEST-091,2026-12-20,2026-12-20
+CODEREVIEW-094,codereview,Review unit-test routing and Java batch guide,Closed,High,architect,tech-lead,DEV-STORY-098,,DEV-STORY-098/CODEREVIEW-094,2026-12-20,2026-12-20
+TESTCASE-093,testcase,Design unit-test routing and Java batch cases,Closed,High,qa-engineer,tech-lead,DEV-STORY-098,,DEV-STORY-098/TESTCASE-093,2026-12-20,2026-12-20
+TESTEXEC-092,testexec,Execute unit-test routing and Java batch cases,Closed,High,qa-engineer,tech-lead,DEV-STORY-098,,DEV-STORY-098/TESTEXEC-092,2026-12-20,2026-12-20
+TESTCASE-094,testcase,DEV-STORY-067: Define T31/T33 plugin and JDBC permission case,Closed,High,qa-engineer,tech-lead,DEV-STORY-067,,DEV-STORY-067/TESTCASE-094,2026-12-20,2026-12-20
+TESTEXEC-093,testexec,DEV-STORY-067: Execute T31/T33 plugin and JDBC permission case,Closed,High,qa-engineer,tech-lead,DEV-STORY-067,,DEV-STORY-067/TESTEXEC-093,2026-12-20,2026-12-20
+DEV-093,development,DEV-STORY-067: Add plugin and JDBC permission decision guidance,Closed,High,python-developer,tech-lead,DEV-STORY-067,,DEV-STORY-067/DEV-093,2026-12-20,2026-12-20
+UNITTEST-092,unittest,DEV-STORY-067: Verify supplemental plugin and JDBC guide decisions,Closed,High,python-developer,tech-lead,DEV-STORY-067,,DEV-STORY-067/UNITTEST-092,2026-12-20,2026-12-20
+CODEREVIEW-095,codereview,DEV-STORY-067: Independently review plugin and JDBC security guidance,Closed,High,architect,tech-lead,DEV-STORY-067,,DEV-STORY-067/CODEREVIEW-095,2026-12-20,2026-12-20
+TESTCASE-095,testcase,DEV-STORY-100: Reader writes and runs TSv1 Jest test,Closed,High,qa-engineer,qa-engineer,DEV-STORY-100,,DEV-STORY-100/TESTCASE-095,2026-12-20,2026-12-20
+TESTEXEC-094,testexec,DEV-STORY-100: Execute reader-authored TSv1 Jest test,Closed,High,qa-engineer,qa-engineer,DEV-STORY-100,,DEV-STORY-100/TESTEXEC-094,2026-12-20,2026-12-20
+QUESTION-256,question,Restore DEV-STORY-099 Deployment after automatic QA-to-Resolved jump,Closed,High,tech-lead,tech-lead,DEV-STORY-099,tech-lead,DEV-STORY-099/QUESTION-256,2026-12-20,2027-01-01
+BUG-055,bug,Tracker dev_story auto-skips Deployment after QA closure,Closed,High,python-developer,tech-lead,,,BUG-055,2026-12-20,2026-12-25
+BUG-SUB-136,bug_subtask,REST073 ZIP fixture timestamp makes upload wire assertion flaky,In Progress,High,python-developer,qa-engineer,DEV-STORY-073,,DEV-STORY-073/BUG-SUB-136,2026-12-20,2026-12-25
+BUG-SUB-137,bug_subtask,Q256 resolution auto-skips Deployment while DEV099 blocker remains,Closed,High,python-developer,qa-engineer,DEV-STORY-099,,DEV-STORY-099/BUG-SUB-137,2026-12-25,2027-01-01
+QUESTION-257,question,Approve bounded same-pin closure for six REST deployment stories,Closed,High,tech-lead,tech-lead,FEATURE-015,project-owner,FEATURE-015/QUESTION-257,2026-12-25,2026-12-28
+BUG-SUB-138,bug_subtask,REST catalog compound references hide Missing and add Literal edges,Closed,High,python-developer,qa-engineer,DEV-STORY-069,,DEV-STORY-069/BUG-SUB-138,2026-12-28,2027-01-01
+BUG-SUB-139,bug_subtask,Stale tracker CLI regresses DEV099 Deployment after reviewed recovery,Closed,High,python-developer,qa-engineer,DEV-STORY-099,,DEV-STORY-099/BUG-SUB-139,2027-01-01,2027-01-01
+DEVOPS-057,devops,Verify published Python debugging guides at exact parent pin,In Progress,High,devops-engineer,devops-engineer,DEV-STORY-099,,DEV-STORY-099/DEVOPS-057,2027-01-01,2027-01-01
+QUESTION-258,question,DEV099 historical canceled DevOps closure interpretation,In Progress,High,tech-lead,tech-lead,DEV-STORY-099,project-owner,DEV-STORY-099/QUESTION-258,2027-01-01,2027-01-01
+BUG-SUB-140,bug_subtask,Honor reviewed historical DevOps successor in DEV099 workflow,In Progress,High,python-developer,tech-lead,DEV-STORY-099,,DEV-STORY-099/BUG-SUB-140,2027-01-01,2027-01-01

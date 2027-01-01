@@ -2,13 +2,14 @@
 id: DEVOPS-055
 type: devops
 title: Prepare deployment for Transforms Virtual Tables and pushdown
-status: In Progress
+status: Closed
 created: 2026-12-20
 updated: 2026-12-20
 priority: High
 assignee: devops-engineer
 reporter: tech-lead
 estimated_hours: 4
+time_spent_hours: 0.7
 ---
 
 # DEVOPS-055: Prepare deployment for Transforms Virtual Tables and pushdown

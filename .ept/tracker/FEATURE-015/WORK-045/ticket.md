@@ -2,36 +2,38 @@
 id: WORK-045
 type: workitem
 title: Design later-phase December source remediation
-status: Open
+status: Closed
 created: 2026-12-20
 updated: 2026-12-20
 priority: High
 assignee: ba
 reporter: ba
 estimated_hours: 3
+time_spent_hours: 3.0
 ---
 
 # WORK-045: Design later-phase December source remediation
 
-## Description
-
 ## Scope
-After DEV-STORY-094–096 integrate, verify eight distinct references in FEATURE-015 comment 20261218-122319 against exact published guides. T03–T05 Code Repositories CI/FAQ, repository/Java/Python unit tests and Python debugging concern closed DEV-STORY-062. T15 Functions TSv1 unit tests concern closed DEV-STORY-064. T31/T33 plugin/JDBC permissions concern DEV-STORY-067 in QA. T39 Advanced compute repeats existing DEV-STORY-095/N03 and is excluded from this remediation.
+
+After DEV-STORY-094–096 integrate, review eight distinct official references from FEATURE-015 comment `20261218-122319-@project-manager` against the exact released local guides. Custom CI, Code Repositories FAQ, repository/Java/Python unit tests and Python debugging concern T03–T05 and closed DEV-STORY-062. Functions TSv1 unit tests concern T15 and closed DEV-STORY-064. Plugin/JDBC permissions concern T31/T33 and DEV-STORY-067 in QA. Advanced compute repeats T39/DEV-STORY-095 and remains outside this work.
 
 ## Acceptance criteria
-- Bind each original/canonical URL, relevant source anchor, retrieval parameters and response hash to independently reviewed current local guide claim; retain no raw page bytes.
-- Record separate source-supported and local-guide-gap verdicts; preserve historical scoped releases and accepted Python batch testing evidence.
-- Create linked remediation implementation tickets for confirmed closed-story gaps and update active DEV-STORY-067 scope only after its own design/QA review.
-- Keep this later-phase design work Open and undispatched until first-phase DEV-STORY-094–096 integration completes.
 
-## Acceptance Criteria
+- Given each requested reference and a fixed retrieval method, when BA records the source evidence, then the record contains requested and effective URL, retrieval parameters, response SHA-256, exact heading/anchor and review time, with no retained raw HTML.
+- Given source-supported claims and exact current guide bytes, when Architect and QA independently review them, then each claim has separate source-support and local-coverage verdicts, a named owner and an offline synthetic acceptance check.
+- Given a confirmed guide gap in closed DEV-STORY-062 or DEV-STORY-064, when implementation is planned, then a linked remediation ticket owns the bounded correction while historical pilot verdicts remain unchanged.
+- Given a confirmed T31/T33 permission gap, when DEV-STORY-067 scope is amended, then its owner and QA approve the specific requirement and case before implementation or promotion.
 
-- [ ] TODO: Define acceptance criteria
+## Deliverables
 
-## Related Documentation
+- BA-DES-015 source/claim trace amendment under `.ept/docs/deliverables/business_design/` and matching document-index entry.
+- Tracker comments with reviewed source metadata, current-guide hash, gap decisions, owner routing and deferred versus ready status.
 
-TODO: Add links to related documentation
+## Related documentation
 
-## Notes
+BA-DES-015 section 8.6; SA-DES-014 additional Python transform workflows; FEATURE-015 topic acceptance cases, December 18 design trace; `.ept/docs/document_index.md`.
 
-TODO: Add any additional notes
+## Dependency
+
+First-phase DEV-STORY-094–096 integration is complete. This work has no remaining scheduling hold from that phase. No implementation ticket advances before independent source and local-gap verdicts.

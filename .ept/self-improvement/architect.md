@@ -1005,10 +1005,10 @@ Action:
 ## Improvement: quote tracker Markdown safely in PowerShell
 
 Condition:
-- When posting tracker comments with Markdown backticks through PowerShell
+- When posting tracker comments with Markdown backticks or apostrophes through PowerShell
 
 Action:
-- Do use a single-quoted CLI text argument or omit inline code ticks; read the created comment back. Double-quoted PowerShell turns backtick-r into carriage return and corrupts paths.
+- Do use a single-quoted CLI text argument or omit inline code ticks. Escape embedded apostrophes as doubled quotes or use a single-quoted here-string. Read created comment back. Double-quoted PowerShell turns backtick-r into carriage return; unescaped apostrophe breaks a single-quoted argument.
 
 ## Improvement: review repeated reader miss against explicit local guidance
 
@@ -1163,6 +1163,15 @@ Condition:
 Action:
 - Do compare every named relative path with exact candidate Git tree before approval. A correct directory and evidence hash cannot validate a wrong basename.
 
+## Improvement: separate Deployment status from pinned acceptance
+
+Condition:
+- When ranking Deployment stories for a scoped release
+
+Action:
+- Do compare each story's accepted operation rows, formal manifest and archive files, and owned Git blobs at the actual parent pin. Treat historical QA closure and tracker Deployment as candidate inputs until pinned evidence and exact-tree review agree.
+- Do count archive files from complete machine-readable Git tree output with an explicit path prefix. Don't use truncated terminal output to calculate release totals; compare later candidate bytes before restoring historical accepted files.
+
 
 ## Improvement: treat publishable evidence paths as public
 
@@ -1171,4 +1180,61 @@ Condition:
 
 Action:
 - Do inspect scorer scripts for expected outcomes and fixture assertions. Keep private bytes in controlled archive; require reviewed safe public projection before push. Don't infer confidentiality from directory label.
+
+## Improvement: preserve accepted fixture bytes in test repairs
+
+Condition:
+- When a test flake comes from repeated loading of an accepted example with incidental time-dependent bytes
+
+Action:
+- Do first test whether one captured example can serve both expected and sent requests while keeping exact wire assertions. Prefer a scoped harness fix that preserves accepted example hashes; require new semantic evidence and register rebind if example bytes change.
+
+## Improvement: inspect public SDK surface in scored plans
+
+Condition:
+- When independently reviewing a QA pass for reader-authored SDK code that was not executed
+
+Action:
+- Do verify each response attribute and wrapper lifetime against the pinned SDK public class before approving procedure or success checks. If an attribute is absent, hold the score and let QA rescore the frozen attempt.
+
+## Improvement: test new recovery branches under failure
+
+Condition:
+- When a one-off tracker repair adds a new frontmatter insert path beside an existing replace path
+
+Action:
+- Do reject duplicate fields before insert and test fault, lost-response and repeat behavior on the new path itself. Existing-route tests do not prove new-path safety.
+
+## Improvement: recheck child inventory after recovery audit
+
+Condition:
+- When a tracker recovery writes an audit comment before changing parent status
+
+Action:
+- Do reread child IDs, types, parents and statuses after the comment. Compare exact parent bytes immediately before atomic replacement. Reject newly added QA, closed deployment, or intervening parent edits; test insertion and byte drift during the audit step.
+
+
+## Improvement: inspect wrapped source claims
+
+Condition:
+- When a QA verdict says a guide lacks a claim found by keyword search
+
+Action:
+- Do read surrounding heading and multiline paragraph in the exact frozen guide before marking reader text unsupported. Single-line search can miss wrapped claims.
+
+## Improvement: keep historical test fixtures hermetic
+
+Condition:
+- When regression tests model an older engine or accepted revision
+
+Action:
+- Do verify tests run from a shallow checkout without fetching old Git objects. Keep reviewed historical bytes as bounded fixtures, and test successor rejection with current code.
+
+## Improvement: keep tracker hashes literal in PowerShell
+
+Condition:
+- When posting Markdown tracker comments through PowerShell CLI
+
+Action:
+- Do avoid PowerShell backtick delimiters around hashes. Read comment back through CLI and compare exact digest before citing review ID.
 
