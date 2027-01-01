@@ -171,6 +171,29 @@ Examples:
     update_p.add_argument("--description-file", default="", metavar="FILE")
     subparser_refs["update"] = update_p
 
+    recovery_p = subparsers.add_parser("recover-stage", help="Recover DEV-STORY-099 pending Deployment stage")
+    _add_author(recovery_p, required=True)
+    recovery_p.add_argument("ticket_id")
+    recovery_p.add_argument("--expected-status", required=True)
+    recovery_p.add_argument("--target-status", required=True)
+    recovery_p.add_argument("--reason", required=True)
+    recovery_p.add_argument("--missing-prior", action="store_true", help="Recover the audited historical missing-prior state only")
+    subparser_refs["recover-stage"] = recovery_p
+
+    resolved_recovery_p = subparsers.add_parser("recover-resolved-stage", help="Recover audited DEV-STORY-099 Resolved stage")
+    _add_author(resolved_recovery_p, required=True)
+    resolved_recovery_p.add_argument("ticket_id")
+    resolved_recovery_p.add_argument("--reason", required=True)
+    subparser_refs["recover-resolved-stage"] = resolved_recovery_p
+
+    closed_recovery_p = subparsers.add_parser("recover-closed-question-stage", help="Recover audited DEV-STORY-099 after closed recovery question")
+    _add_author(closed_recovery_p, required=True)
+    closed_recovery_p.add_argument("ticket_id")
+    closed_recovery_p.add_argument("--reason", required=True)
+    closed_recovery_p.add_argument("--tech-lead-review-id", required=True)
+    closed_recovery_p.add_argument("--qa-review-id", required=True)
+    subparser_refs["recover-closed-question-stage"] = closed_recovery_p
+
     # ── link ─────────────────────────────────────────────────────────────
     link_p = subparsers.add_parser("link", help="Manage links")
     link_subs = link_p.add_subparsers(

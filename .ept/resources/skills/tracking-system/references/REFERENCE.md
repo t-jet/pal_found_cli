@@ -156,6 +156,60 @@ At least one of `--status`, `--assignee`, `--priority`, `--field`, `--descriptio
 
 Always run `workflow transitions <type> <current-status>` before updating status.
 
+### Audited DEV-STORY-099 recovery
+
+```
+python .ept/tools/tracker/tracker_cli.py recover-closed-question-stage DEV-STORY-099 --reason <text> --tech-lead-review-id <comment-id> --qa-review-id <comment-id> --author <role>
+```
+
+This one-use command restores DEV-STORY-099 from the documented second false `Resolved` state to `Deployment`. It requires the exact closed QUESTION-256, closed BUG-SUB-137, in-progress BUG-SUB-139, canceled DEVOPS-056, preserved history, no incoming blocker, and separate Tech Lead and QA comments on BUG-SUB-139. Each review comment must contain `Verdict: PASS` and `Commit: <40-character Git SHA>` on separate lines for the invoked, clean CLI commit. The command checks the tracker engine and reviews again before changing only the story status. Run it from a clean worktree at the exact reviewed merged commit; read back the story and children afterward. A failed or repeated invocation does not authorize a manual status edit.
+
+### `recover-stage` (BUG-055)
+
+```bash
+python .ept/tools/tracker/tracker_cli.py recover-stage DEV-STORY-099 \
+    --expected-status Resolved --target-status Deployment \
+    --reason "QA completed before deployment" --author <role>
+```
+
+This bounded repair accepts only DEV-STORY-099 in `Blocked` status with saved
+`prior_status: Resolved` and its active QUESTION-256 blocker. It validates closed
+QA children, rejects completed DEVOPS and other active blockers, then records
+`prior_status: Deployment` with an audit comment. Current status stays `Blocked`
+and the Question link stays intact. Close QUESTION-256 through normal workflow
+after independent readback; normal blocker restoration then moves the story to
+`Deployment`. The command does not claim deployment or close the question.
+Run this one-off repair in a serialized maintenance window: prevent concurrent
+updates to DEV-STORY-099, QUESTION-256 and their links, read both tickets and
+links through the CLI immediately before and after the command, then close the
+question only after the saved status reads `Deployment`. The command records an
+attempt comment before replacing the ticket file; a failed invocation can leave
+that attempt comment without a state change. A second invocation after successful
+replacement is rejected and reports the stored prior status.
+The command rereads ticket, QA, Question and link state after its attempt comment
+and rejects changes detected before replacement. The final reread-to-replace
+interval still relies on the serialized maintenance window; this is not a
+general concurrency guarantee or a power-loss durability claim.
+
+For the historical DEV-STORY-099 record where `get` shows no saved `prior_status`,
+the same command accepts `--missing-prior`. This mode requires the saved field
+to be absent or empty and verifies the three fixed QA, manager, and Tech Lead
+comments that document the automatic `Resolved` status before the blocker.
+It then inserts `prior_status: Deployment` while keeping the story `Blocked` and
+QUESTION-256 active. It rejects a populated prior status, changed historical
+comments, other active blockers, incomplete QA, and completed deployment. Use
+the same serialized maintenance window and independent CLI readback before
+closing QUESTION-256.
+
+### `recover-resolved-stage` (BUG-SUB-137)
+
+```bash
+python .ept/tools/tracker/tracker_cli.py recover-resolved-stage DEV-STORY-099 \
+    --reason "Reviewed stale-engine stage recovery" --author <role>
+```
+
+This one-off command requires exact reviewed DEV-STORY-099 history, child inventory, Question link, no incoming Blocks, merged tracker engine bytes, and current Resolved status without saved prior status. It records an audit attempt, rechecks state, and changes only the story status to Deployment. A repeat fails. Run only after BUG-SUB-137 independent review and merged-code readback.
+
 **Repeatable options**: `--field` can be specified multiple times to update multiple optional fields in a single command.
 
 Example:

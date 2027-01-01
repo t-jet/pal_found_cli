@@ -96,6 +96,27 @@ def main() -> int:
             assert update_p is not None
             handle_update(args, update_p)
             return EXIT_OK
+        elif args.command == "recover-stage":
+            from .recovery import recover_dev_story_099
+
+            recover_dev_story_099(args.ticket_id, args.expected_status, args.target_status, args.reason,
+                                  args.author, missing_prior=args.missing_prior)
+            print(f"{args.ticket_id}: Blocked; pending restored status {args.target_status}; blocker preserved")
+            return EXIT_OK
+        elif args.command == "recover-resolved-stage":
+            from .recovery import recover_resolved_dev_story_099
+
+            recover_resolved_dev_story_099(args.ticket_id, args.reason, args.author)
+            print(f"{args.ticket_id}: Deployment; audited Resolved recovery complete")
+            return EXIT_OK
+        elif args.command == "recover-closed-question-stage":
+            from .recovery import recover_closed_question_dev_story_099
+
+            recover_closed_question_dev_story_099(
+                args.ticket_id, args.reason, args.author, args.tech_lead_review_id, args.qa_review_id
+            )
+            print(f"{args.ticket_id}: Deployment; audited closed-question recovery complete")
+            return EXIT_OK
         elif args.command == "search":
             handle_search(args)
             return EXIT_OK

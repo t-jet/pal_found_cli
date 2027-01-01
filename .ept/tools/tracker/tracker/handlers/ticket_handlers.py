@@ -20,6 +20,7 @@ from ..tickets import (
     create_ticket,
     get_ticket_with_content,
     list_tickets,
+    parse_ticket_file,
     search_tickets,
     update_ticket,
 )
@@ -96,6 +97,9 @@ def handle_get(args: argparse.Namespace) -> None:
         if key == "content":
             continue
         print(f"{key:15s}: {value}")
+    metadata, _ = parse_ticket_file(ticket)
+    if metadata.get("prior_status"):
+        print(f"{'prior_status':15s}: {metadata['prior_status']}")
     print("content:")
     print(ticket["content"])
 
