@@ -193,6 +193,15 @@ comments, other active blockers, incomplete QA, and completed deployment. Use
 the same serialized maintenance window and independent CLI readback before
 closing QUESTION-256.
 
+### `recover-resolved-stage` (BUG-SUB-137)
+
+```bash
+python .ept/tools/tracker/tracker_cli.py recover-resolved-stage DEV-STORY-099 \
+    --reason "Reviewed stale-engine stage recovery" --author <role>
+```
+
+This one-off command requires exact reviewed DEV-STORY-099 history, child inventory, Question link, no incoming Blocks, merged tracker engine bytes, and current Resolved status without saved prior status. It records an audit attempt, rechecks state, and changes only the story status to Deployment. A repeat fails. Run only after BUG-SUB-137 independent review and merged-code readback.
+
 **Repeatable options**: `--field` can be specified multiple times to update multiple optional fields in a single command.
 
 Example:

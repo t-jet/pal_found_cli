@@ -2,14 +2,16 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import tempfile
+from pathlib import Path
 
 from .comments import create_comment, get_comment
 from .config import get_paths
 from .exceptions import ValidationError
-from .index import get_ticket, interprocess_lock, read_index, read_link_index
+from .index import get_ticket, interprocess_lock, read_index, read_link_index, write_index
 from .tickets import parse_ticket_file, ticket_file_path
 
 
@@ -156,3 +158,136 @@ def recover_dev_story_099(ticket_id: str, expected: str, target: str, reason: st
         persisted, _ = parse_ticket_file(get_ticket(ticket_id))
         if persisted.get("prior_status") != target:
             raise ValidationError("Recovery write readback did not match Deployment")
+
+
+_RESOLVED_RECOVERY_HISTORY = {
+    "20261228-234835-@python-developer": ("python-developer", "saved prior status absent to Deployment"),
+    "20261228-235020-@python-developer": ("python-developer", "status=Deployment"),
+    "20261228-235021-@system": ("system", "status=Resolved"),
+}
+_RESOLVED_RECOVERY_CHILDREN = {
+    "DESIGN-088": ("design", "Closed"),
+    "DEV-089": ("development", "Closed"),
+    "UNITTEST-088": ("unittest", "Closed"),
+    "CODEREVIEW-091": ("codereview", "Closed"),
+    "TESTCASE-090": ("testcase", "Closed"),
+    "TESTEXEC-089": ("testexec", "Closed"),
+    "DEVOPS-056": ("devops", "Canceled"),
+    "QUESTION-256": ("question", "Resolved"),
+    "BUG-SUB-137": ("bug_subtask", "In Progress"),
+}
+_RESOLVED_RECOVERY_ENGINE = {
+    "automations.py": "fbb3cbb359cea8d18aa44d176a49c4e382e7aeed1e28390e82dd4302abd16bec",
+    "tickets.py": "7ef6382f8812271df760b8ca3e246e90509d35fc5ee6b75d9571bbabcbb8f9b1",
+}
+
+
+def _verify_resolved_recovery_engine() -> None:
+    """Require the two tracker engine modules reviewed at parent merge b3a9adc3."""
+    module_dir = Path(__file__).resolve().parent
+    for name, expected in _RESOLVED_RECOVERY_ENGINE.items():
+        if hashlib.sha256((module_dir / name).read_bytes()).hexdigest() != expected:
+            raise ValidationError(f"Resolved recovery requires merged tracker engine: {name}")
+
+
+def _resolved_recovery_state(ticket_id: str) -> tuple[dict[str, str], list[dict[str, str]], list[dict[str, str]], dict[str, dict[str, str]]]:
+    """Read exact live-equivalent story, children, links, and historical proof."""
+    ticket = get_ticket(ticket_id)
+    metadata, _ = parse_ticket_file(ticket)
+    if ticket["type"] != "dev_story" or ticket["status"] != "Resolved" or metadata.get("prior_status"):
+        raise ValidationError("Resolved recovery requires DEV-STORY-099 Resolved without prior_status")
+
+    children = [row for row in read_index() if row.get("parent") == ticket_id]
+    if {row["id"] for row in children} != set(_RESOLVED_RECOVERY_CHILDREN) or len(children) != len(_RESOLVED_RECOVERY_CHILDREN):
+        raise ValidationError("Resolved recovery requires exact DEV-STORY-099 child inventory")
+    for row in children:
+        kind, status = _RESOLVED_RECOVERY_CHILDREN[row["id"]]
+        child = get_ticket(row["id"])
+        if (row["type"], row.get("parent"), row["status"], child["type"], child.get("parent"), child["status"]) != (kind, ticket_id, status, kind, ticket_id, status):
+            raise ValidationError(f"Resolved recovery requires exact child state: {row['id']}")
+
+    question = get_ticket("QUESTION-256")
+    if question["type"] != "question" or question.get("parent") != ticket_id or question["status"] != "Resolved":
+        raise ValidationError("Resolved recovery requires QUESTION-256 Resolved")
+
+    links = read_link_index()
+    if any(link.get("link_type") == "Blocks" and link.get("target_ticket") == ticket_id for link in links):
+        raise ValidationError("Resolved recovery requires no incoming Blocks links")
+    questions = [link for link in links if link.get("link_type") == "Question" and link.get("target_ticket") == ticket_id]
+    if len(questions) != 1 or questions[0].get("source_ticket") != "QUESTION-256":
+        raise ValidationError("Resolved recovery requires exact QUESTION-256 Question link")
+
+    history = {}
+    for comment_id, (actor, phrase) in _RESOLVED_RECOVERY_HISTORY.items():
+        comment = get_comment(ticket_id, comment_id)
+        if comment["author"] != actor or phrase not in comment["text"]:
+            raise ValidationError(f"Resolved recovery lacks historical proof {comment_id}")
+        history[comment_id] = dict(comment)
+    return ticket, children, links, history
+
+
+def _write_resolved_status_atomically(ticket: dict[str, str], expected_bytes: bytes) -> None:
+    """Change exactly one story status line and preserve all other ticket bytes."""
+    path = ticket_file_path(ticket)
+    original = path.read_bytes()
+    if original != expected_bytes:
+        raise ValidationError("Resolved recovery ticket bytes changed before replacement")
+    parts = original.split(b"---", 2)
+    if len(parts) != 3 or parts[0] != b"":
+        raise ValidationError("Resolved recovery requires ticket frontmatter")
+    frontmatter = parts[1]
+    status_lines = re.findall(rb"(?m)^status:[^\r\n]*", frontmatter)
+    if len(status_lines) != 1 or status_lines[0] not in {b"status: Resolved", b"status: Resolved\r"}:
+        raise ValidationError("Resolved recovery requires one exact status: Resolved line")
+    prior_lines = re.findall(rb"(?m)^prior_status:[^\r\n]*", frontmatter)
+    if len(prior_lines) > 1 or (prior_lines and prior_lines[0].strip() not in {b"prior_status:", b"prior_status: ''", b'prior_status: ""'}):
+        raise ValidationError("Resolved recovery requires absent prior_status")
+    changed = re.sub(rb"(?m)^status: Resolved(\r?)$", rb"status: Deployment\1", frontmatter, count=1)
+    payload = parts[0] + b"---" + changed + b"---" + parts[2]
+    temp_dir = get_paths().tracker_root.parent / "tmp"
+    temp_dir.mkdir(parents=True, exist_ok=True)
+    name = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=temp_dir, delete=False) as handle:
+            name = handle.name
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(name, path)
+        name = None
+    finally:
+        if name is not None and os.path.exists(name):
+            os.unlink(name)
+
+
+def recover_resolved_dev_story_099(ticket_id: str, reason: str, author: str) -> None:
+    """Restore one audited stale-engine Resolved story to Deployment."""
+    if ticket_id != "DEV-STORY-099" or not reason.strip() or not author.strip():
+        raise ValidationError("Resolved recovery permits only DEV-STORY-099 with reason and author")
+    _verify_resolved_recovery_engine()
+    with interprocess_lock("recovery"):
+        ticket, children, links, history = _resolved_recovery_state(ticket_id)
+        original_bytes = ticket_file_path(ticket).read_bytes()
+        create_comment(ticket_id, author, "Resolved stage recovery attempt", f"Attempting DEV-STORY-099 Resolved to Deployment after the stale-engine transition. Reason: {reason.strip()}. Verify result with CLI get before closing QUESTION-256.")
+        fresh, fresh_children, fresh_links, fresh_history = _resolved_recovery_state(ticket_id)
+        if (
+            fresh != ticket
+            or fresh_children != children
+            or fresh_links != links
+            or fresh_history != history
+        ):
+            raise ValidationError("Resolved recovery state changed after audit attempt; no replacement made")
+        indexed = read_index()
+        matching = [row for row in indexed if row["id"] == ticket_id]
+        if len(matching) != 1 or matching[0]["status"] != "Resolved":
+            raise ValidationError("Resolved recovery requires matching index status")
+        changed = [dict(row) for row in indexed]
+        next(row for row in changed if row["id"] == ticket_id)["status"] = "Deployment"
+        write_index(changed)
+        try:
+            _write_resolved_status_atomically(ticket, original_bytes)
+        except Exception:
+            write_index(indexed)
+            raise
+        if get_ticket(ticket_id)["status"] != "Deployment":
+            raise ValidationError("Resolved recovery write readback did not match Deployment")
