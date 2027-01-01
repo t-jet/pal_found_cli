@@ -146,10 +146,26 @@ def test_resolved_recovery_rechecks_after_audit(resolved_recovery_context, monke
 
 def test_resolved_recovery_rolls_back_index_on_write_failure(resolved_recovery_context, monkeypatch):
     rows, _, _, _, path, original = resolved_recovery_context
-    monkeypatch.setattr(recovery, "_write_resolved_status_atomically", lambda _: (_ for _ in ()).throw(OSError("write failed")))
+    monkeypatch.setattr(recovery, "_write_resolved_status_atomically", lambda *_: (_ for _ in ()).throw(OSError("write failed")))
     with pytest.raises(OSError, match="write failed"):
         recovery.recover_resolved_dev_story_099("DEV-STORY-099", "test", "python-developer")
     assert path.read_bytes() == original
+    assert rows[0]["status"] == "Resolved"
+
+
+def test_resolved_recovery_denies_intervening_ticket_byte_change(resolved_recovery_context, monkeypatch):
+    rows, _, _, _, path, original = resolved_recovery_context
+    real_write_index = recovery.write_index
+
+    def drift_after_audit(changed):
+        real_write_index(changed)
+        if changed[0]["status"] == "Deployment":
+            path.write_bytes(path.read_bytes() + b"changed")
+
+    monkeypatch.setattr(recovery, "write_index", drift_after_audit)
+    with pytest.raises(ValidationError, match="ticket bytes changed"):
+        recovery.recover_resolved_dev_story_099("DEV-STORY-099", "test", "python-developer")
+    assert path.read_bytes() == original + b"changed"
     assert rows[0]["status"] == "Resolved"
 
 
@@ -584,6 +600,8 @@ def test_recover_stage_real_cli_on_isolated_tracker(auto_tracker_env, prior_vari
         "create", "dev_story", "Unrelated story", "--author", "tester"
     ).split("ticket_id: ")[1].splitlines()[0]
     assert "current_status: New" in run("get", unrelated_id, "--author", "tester")
+
+
     missing = prior_variant != "populated"
     qa_children = []
     for kind in ("testcase", "testexec"):
@@ -666,3 +684,79 @@ def test_recover_stage_real_cli_on_isolated_tracker(auto_tracker_env, prior_vari
         assert "current_status: In Progress" in run("get", bug_id, "--author", "tester")
     assert "current_status: Canceled" in run("get", devops_id, "--author", "tester")
     assert "current_status: New" in run("get", unrelated_id, "--author", "tester")
+
+def test_recover_resolved_stage_real_cli_on_isolated_tracker(auto_tracker_env):
+    """Use actual CLI, isolated persisted tracker, and exact one-off inventory."""
+    from copy import deepcopy
+
+    root = auto_tracker_env / ".ept" / "tracker"
+    config_path = root / ".config" / ".workflow.yaml"
+    config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    task = next(item for item in config["ticket_types"] if item["type"] == "task")
+    workitem = next(item for item in config["ticket_types"] if item["type"] == "workitem")
+    story = deepcopy(task)
+    story["type"] = "dev_story"
+    story["statuses"] = {key: key for key in ["New", "Resolved", "Deployment"]}
+    story["allowed_transitions"] = {"New": ["Resolved"], "Resolved": [], "Deployment": ["Resolved"]}
+    story["automatic_transitions"] = []
+    config["ticket_types"].append(story)
+    for kind in {item[0] for item in recovery._RESOLVED_RECOVERY_CHILDREN.values()}:
+        if kind == "question":
+            continue
+        item = deepcopy(workitem)
+        item["type"] = kind
+        item["statuses"] = {key: key for key in ["New", "In Progress", "Closed", "Canceled"]}
+        item["allowed_transitions"] = {"New": ["In Progress", "Closed", "Canceled"], "In Progress": ["Closed"], "Closed": [], "Canceled": []}
+        item["automatic_transitions"] = []
+        config["ticket_types"].append(item)
+    prefixes = {"design": "DESIGN", "development": "DEV", "unittest": "UNITTEST", "codereview": "CODEREVIEW", "testcase": "TESTCASE", "testexec": "TESTEXEC", "devops": "DEVOPS", "bug_subtask": "BUG-SUB"}
+    config["type_registry"].update({kind: {"id_prefix": prefixes[kind], "content_file": "ticket.md", "initial_status": "New"} for kind in prefixes})
+    config["type_registry"]["dev_story"] = {"id_prefix": "DEV-STORY", "content_file": "ticket.md", "initial_status": "New"}
+    next(field for field in config["fields"] if field["name"] == "type")["values"].extend(
+        ["dev_story", *{item[0] for item in recovery._RESOLVED_RECOVERY_CHILDREN.values()} - {"question"}]
+    )
+    config["link_types"].append({"type": "Question", "source_role": "Asks About", "target_role": "Has Question"})
+    config_path.write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf-8")
+    counters_path = root / ".config" / ".id-counters.yaml"
+    counters = yaml.safe_load(counters_path.read_text(encoding="utf-8"))
+    counters["counters"].update({"dev_story": 98, "design": 87, "development": 88, "unittest": 87, "codereview": 90, "testcase": 89, "testexec": 88, "devops": 55, "bug_subtask": 136, "question": 255})
+    counters_path.write_text(yaml.safe_dump(counters, sort_keys=False), encoding="utf-8")
+
+    cli = Path(__file__).resolve().parents[1] / "tracker_cli.py"
+    env = {**os.environ, "EPT_TRACKER_ROOT_PATH": str(root)}
+
+    def run(*args, expected=0):
+        result = subprocess.run([sys.executable, str(cli), *args], env=env, capture_output=True, text=True, timeout=15)
+        assert result.returncode == expected, result.stdout + result.stderr
+        return result.stdout + result.stderr
+
+    story_id = run("create", "dev_story", "Story", "--author", "tester").split("ticket_id: ")[1].splitlines()[0]
+    assert story_id == "DEV-STORY-099"
+    run("update", story_id, "--status", "Resolved", "--author", "tester")
+    for wanted, (kind, status) in recovery._RESOLVED_RECOVERY_CHILDREN.items():
+        if kind == "question":
+            created = run("create", "question", wanted, "--parent", story_id, "--addressed-to", "pm", "--author", "tester")
+        else:
+            created = run("create", kind, wanted, "--parent", story_id, "--author", "tester")
+        child_id = created.split("ticket_id: ")[1].splitlines()[0]
+        assert child_id == wanted
+        if status != "New":
+            if status == "Resolved" and kind == "question":
+                run("update", child_id, "--status", "Open", "--author", "tester")
+            run("update", child_id, "--status", status, "--author", "tester")
+    run("link", "create", "QUESTION-256", story_id, "Question", "--author", "tester")
+    ticket_file = root / story_id / "ticket.md"
+    original = ticket_file.read_bytes()
+    for comment_id, (actor, phrase) in recovery._RESOLVED_RECOVERY_HISTORY.items():
+        comments_dir = root / story_id / "comments"
+        comments_dir.mkdir(exist_ok=True)
+        (comments_dir / f"{comment_id}.md").write_text(
+            f"Subject: Historical status\nCreated: 2026-12-28\nUpdated: 2026-12-28\n---\n{phrase}\n",
+            encoding="utf-8",
+        )
+    result = run("recover-resolved-stage", story_id, "--reason", "fixture witness", "--author", "tester")
+    assert "Deployment; audited Resolved recovery complete" in result
+    assert "current_status: Deployment" in run("get", story_id, "--author", "tester")
+    assert ticket_file.read_bytes() != original
+    assert "Resolved stage recovery attempt" in run("comment", "list", story_id, "--author", "tester")
+    assert "requires DEV-STORY-099 Resolved" in run("recover-resolved-stage", story_id, "--reason", "repeat", "--author", "tester", expected=2)

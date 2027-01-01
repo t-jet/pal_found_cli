@@ -226,10 +226,12 @@ def _resolved_recovery_state(ticket_id: str) -> tuple[dict[str, str], list[dict[
     return ticket, children, links, history
 
 
-def _write_resolved_status_atomically(ticket: dict[str, str]) -> None:
+def _write_resolved_status_atomically(ticket: dict[str, str], expected_bytes: bytes) -> None:
     """Change exactly one story status line and preserve all other ticket bytes."""
     path = ticket_file_path(ticket)
     original = path.read_bytes()
+    if original != expected_bytes:
+        raise ValidationError("Resolved recovery ticket bytes changed before replacement")
     parts = original.split(b"---", 2)
     if len(parts) != 3 or parts[0] != b"":
         raise ValidationError("Resolved recovery requires ticket frontmatter")
@@ -265,6 +267,7 @@ def recover_resolved_dev_story_099(ticket_id: str, reason: str, author: str) -> 
     _verify_resolved_recovery_engine()
     with interprocess_lock("recovery"):
         ticket, children, links, history = _resolved_recovery_state(ticket_id)
+        original_bytes = ticket_file_path(ticket).read_bytes()
         create_comment(ticket_id, author, "Resolved stage recovery attempt", f"Attempting DEV-STORY-099 Resolved to Deployment after the stale-engine transition. Reason: {reason.strip()}. Verify result with CLI get before closing QUESTION-256.")
         fresh, fresh_children, fresh_links, fresh_history = _resolved_recovery_state(ticket_id)
         if (
@@ -282,7 +285,7 @@ def recover_resolved_dev_story_099(ticket_id: str, reason: str, author: str) -> 
         next(row for row in changed if row["id"] == ticket_id)["status"] = "Deployment"
         write_index(changed)
         try:
-            _write_resolved_status_atomically(ticket)
+            _write_resolved_status_atomically(ticket, original_bytes)
         except Exception:
             write_index(indexed)
             raise
