@@ -156,6 +156,14 @@ At least one of `--status`, `--assignee`, `--priority`, `--field`, `--descriptio
 
 Always run `workflow transitions <type> <current-status>` before updating status.
 
+### Audited DEV-STORY-099 recovery
+
+```
+python .ept/tools/tracker/tracker_cli.py recover-closed-question-stage DEV-STORY-099 --reason <text> --tech-lead-review-id <comment-id> --qa-review-id <comment-id> --author <role>
+```
+
+This one-use command restores DEV-STORY-099 from the documented second false `Resolved` state to `Deployment`. It requires the exact closed QUESTION-256, closed BUG-SUB-137, in-progress BUG-SUB-139, canceled DEVOPS-056, preserved history, no incoming blocker, and separate Tech Lead and QA comments on BUG-SUB-139. Each review comment must contain `Verdict: PASS` and `Commit: <40-character Git SHA>` on separate lines for the invoked, clean CLI commit. The command checks the tracker engine and reviews again before changing only the story status. Run it from a clean worktree at the exact reviewed merged commit; read back the story and children afterward. A failed or repeated invocation does not authorize a manual status edit.
+
 ### `recover-stage` (BUG-055)
 
 ```bash

@@ -186,6 +186,14 @@ Examples:
     resolved_recovery_p.add_argument("--reason", required=True)
     subparser_refs["recover-resolved-stage"] = resolved_recovery_p
 
+    closed_recovery_p = subparsers.add_parser("recover-closed-question-stage", help="Recover audited DEV-STORY-099 after closed recovery question")
+    _add_author(closed_recovery_p, required=True)
+    closed_recovery_p.add_argument("ticket_id")
+    closed_recovery_p.add_argument("--reason", required=True)
+    closed_recovery_p.add_argument("--tech-lead-review-id", required=True)
+    closed_recovery_p.add_argument("--qa-review-id", required=True)
+    subparser_refs["recover-closed-question-stage"] = closed_recovery_p
+
     # ── link ─────────────────────────────────────────────────────────────
     link_p = subparsers.add_parser("link", help="Manage links")
     link_subs = link_p.add_subparsers(

@@ -109,6 +109,14 @@ def main() -> int:
             recover_resolved_dev_story_099(args.ticket_id, args.reason, args.author)
             print(f"{args.ticket_id}: Deployment; audited Resolved recovery complete")
             return EXIT_OK
+        elif args.command == "recover-closed-question-stage":
+            from .recovery import recover_closed_question_dev_story_099
+
+            recover_closed_question_dev_story_099(
+                args.ticket_id, args.reason, args.author, args.tech_lead_review_id, args.qa_review_id
+            )
+            print(f"{args.ticket_id}: Deployment; audited closed-question recovery complete")
+            return EXIT_OK
         elif args.command == "search":
             handle_search(args)
             return EXIT_OK

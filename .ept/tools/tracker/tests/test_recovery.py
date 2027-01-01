@@ -187,6 +187,134 @@ def test_resolved_recovery_cli_contract():
     )
 
 
+_REVIEW_COMMIT = "a" * 40
+_REVIEW_IDS = ("20270101-220000-@tech-lead", "20270101-220001-@qa-engineer")
+
+
+@pytest.fixture()
+def closed_question_context(resolved_recovery_context, monkeypatch, tmp_path):
+    """Advance the isolated prior fixture to the second incident state."""
+    rows, links, tickets, comments, path, original = resolved_recovery_context
+    for ticket_id, status in (("QUESTION-256", "Closed"), ("BUG-SUB-137", "Closed")):
+        next(row for row in rows if row["id"] == ticket_id)["status"] = status
+        tickets[ticket_id]["status"] = status
+    bug = {"id": "BUG-SUB-139", "type": "bug_subtask", "status": "In Progress", "parent": "DEV-STORY-099"}
+    rows.append(dict(bug))
+    tickets[bug["id"]] = dict(bug)
+    links[0]["link_id"] = "LINK-02887"
+    comments.update({key: {"author": actor, "text": phrase}
+                     for key, (actor, phrase) in recovery._CLOSED_QUESTION_HISTORY.items()})
+    review_paths = {}
+    for comment_id, actor in zip(_REVIEW_IDS, ("tech-lead", "qa-engineer")):
+        text = f"Verdict: PASS\nCommit: {_REVIEW_COMMIT}"
+        comments[comment_id] = {"author": actor, "text": text}
+        review_paths[comment_id] = tmp_path / f"{comment_id}.md"
+        review_paths[comment_id].write_text(text, encoding="utf-8")
+    monkeypatch.setattr(recovery, "_recovery_commit", lambda: _REVIEW_COMMIT)
+    monkeypatch.setattr(recovery, "_comment_file_path", lambda _, comment_id: review_paths[comment_id])
+    return rows, links, tickets, comments, path, original
+
+
+def _recover_closed_question():
+    recovery.recover_closed_question_dev_story_099(
+        "DEV-STORY-099", "reviewed second incident", "python-developer", *_REVIEW_IDS
+    )
+
+
+def test_closed_question_recovery_exact_status_and_repeat_denial(closed_question_context):
+    rows, _, _, _, path, original = closed_question_context
+    _recover_closed_question()
+    assert path.read_bytes() == original.replace(b"status: Resolved\r\n", b"status: Deployment\r\n", 1)
+    assert rows[0]["status"] == "Deployment"
+    with pytest.raises(ValidationError, match="requires DEV-STORY-099 Resolved"):
+        _recover_closed_question()
+
+
+@pytest.mark.parametrize("drift", ["bug", "devops", "inventory", "block", "link", "history", "status"])
+def test_closed_question_recovery_denies_changed_state(closed_question_context, drift):
+    rows, links, tickets, comments, path, original = closed_question_context
+    if drift == "bug":
+        tickets["BUG-SUB-139"]["status"] = "Closed"
+    elif drift == "devops":
+        tickets["DEVOPS-056"]["status"] = "Closed"
+    elif drift == "inventory":
+        rows.append({"id": "BUG-SUB-999", "parent": "DEV-STORY-099", "type": "bug_subtask", "status": "Open"})
+    elif drift == "block":
+        links.append({"link_type": "Blocks", "source_ticket": "BUG-999", "target_ticket": "DEV-STORY-099"})
+    elif drift == "link":
+        links[0]["source_ticket"] = "QUESTION-999"
+    elif drift == "history":
+        comments["20270101-212200-@system"]["text"] = "status=Deployment"
+    else:
+        tickets["DEV-STORY-099"]["status"] = "Deployment"
+    with pytest.raises(ValidationError):
+        _recover_closed_question()
+    assert path.read_bytes() == original
+    assert rows[0]["status"] == "Resolved"
+
+
+def test_closed_question_recovery_rechecks_engine_and_intervening_edit(closed_question_context, monkeypatch):
+    rows, links, _, _, path, original = closed_question_context
+    calls = 0
+
+    def check_engine():
+        nonlocal calls
+        calls += 1
+        if calls == 2:
+            raise ValidationError("engine changed")
+
+    monkeypatch.setattr(recovery, "_verify_resolved_recovery_engine", check_engine)
+    with pytest.raises(ValidationError, match="engine changed"):
+        _recover_closed_question()
+    assert path.read_bytes() == original and rows[0]["status"] == "Resolved"
+
+    monkeypatch.setattr(recovery, "_verify_resolved_recovery_engine", lambda: None)
+    monkeypatch.setattr(recovery, "create_comment", lambda *args: links.append(
+        {"link_type": "Blocks", "source_ticket": "BUG-999", "target_ticket": "DEV-STORY-099"}))
+    with pytest.raises(ValidationError, match="no incoming Blocks"):
+        _recover_closed_question()
+    assert path.read_bytes() == original and rows[0]["status"] == "Resolved"
+
+
+@pytest.mark.parametrize("drift", ["actor", "verdict", "commit", "duplicate", "same_id"])
+def test_closed_question_recovery_denies_bad_review(closed_question_context, drift):
+    rows, _, _, comments, path, original = closed_question_context
+    lead, qa = _REVIEW_IDS
+    if drift == "actor":
+        comments[lead]["author"] = "qa-engineer"
+    elif drift == "verdict":
+        comments[qa]["text"] = f"Verdict: FAIL\nCommit: {_REVIEW_COMMIT}"
+    elif drift == "commit":
+        comments[lead]["text"] = f"Verdict: PASS\nCommit: {'b' * 40}"
+    elif drift == "duplicate":
+        comments[lead]["text"] += "\nVerdict: PASS"
+    with pytest.raises(ValidationError, match="review"):
+        recovery.recover_closed_question_dev_story_099(
+            "DEV-STORY-099", "test", "python-developer", lead, lead if drift == "same_id" else qa
+        )
+    assert path.read_bytes() == original and rows[0]["status"] == "Resolved"
+
+
+def test_closed_question_recovery_denies_review_byte_change(closed_question_context, monkeypatch):
+    rows, _, _, _, path, original = closed_question_context
+    review_path = recovery._comment_file_path("BUG-SUB-139", _REVIEW_IDS[0])
+    monkeypatch.setattr(recovery, "create_comment", lambda *args: review_path.write_bytes(review_path.read_bytes() + b"\nchanged"))
+    with pytest.raises(ValidationError, match="review changed"):
+        _recover_closed_question()
+    assert path.read_bytes() == original and rows[0]["status"] == "Resolved"
+
+
+def test_closed_question_recovery_cli_contract():
+    from tracker.argument_parser import build_argument_parser
+
+    parser, _ = build_argument_parser()
+    parsed = parser.parse_args(["recover-closed-question-stage", "DEV-STORY-099", "--reason", "reviewed", "--author", "python-developer",
+                                "--tech-lead-review-id", _REVIEW_IDS[0], "--qa-review-id", _REVIEW_IDS[1]])
+    assert (parsed.command, parsed.ticket_id, parsed.reason, parsed.author, parsed.tech_lead_review_id, parsed.qa_review_id) == (
+        "recover-closed-question-stage", "DEV-STORY-099", "reviewed", "python-developer", *_REVIEW_IDS
+    )
+
+
 def test_recovery_keeps_blocked_and_rebases_prior_status(recovery_context):
     _, _, links, tickets, path = recovery_context
     _recover()
@@ -685,7 +813,8 @@ def test_recover_stage_real_cli_on_isolated_tracker(auto_tracker_env, prior_vari
     assert "current_status: Canceled" in run("get", devops_id, "--author", "tester")
     assert "current_status: New" in run("get", unrelated_id, "--author", "tester")
 
-def test_recover_resolved_stage_real_cli_on_isolated_tracker(auto_tracker_env):
+@pytest.mark.parametrize("closed_question", [False, True])
+def test_recover_resolved_stage_real_cli_on_isolated_tracker(auto_tracker_env, closed_question):
     """Use actual CLI, isolated persisted tracker, and exact one-off inventory."""
     from copy import deepcopy
 
@@ -733,7 +862,12 @@ def test_recover_resolved_stage_real_cli_on_isolated_tracker(auto_tracker_env):
     story_id = run("create", "dev_story", "Story", "--author", "tester").split("ticket_id: ")[1].splitlines()[0]
     assert story_id == "DEV-STORY-099"
     run("update", story_id, "--status", "Resolved", "--author", "tester")
-    for wanted, (kind, status) in recovery._RESOLVED_RECOVERY_CHILDREN.items():
+    unrelated_id = run("create", "dev_story", "Unrelated story", "--author", "tester").split("ticket_id: ")[1].splitlines()[0]
+    expected_children = recovery._CLOSED_QUESTION_CHILDREN if closed_question else recovery._RESOLVED_RECOVERY_CHILDREN
+    for wanted, (kind, status) in expected_children.items():
+        if wanted == "BUG-SUB-139":
+            gap = run("create", "bug_subtask", "Unrelated gap", "--parent", unrelated_id, "--author", "tester")
+            assert "ticket_id: BUG-SUB-138" in gap
         if kind == "question":
             created = run("create", "question", wanted, "--parent", story_id, "--addressed-to", "pm", "--author", "tester")
         else:
@@ -741,22 +875,41 @@ def test_recover_resolved_stage_real_cli_on_isolated_tracker(auto_tracker_env):
         child_id = created.split("ticket_id: ")[1].splitlines()[0]
         assert child_id == wanted
         if status != "New":
-            if status == "Resolved" and kind == "question":
+            if kind == "question":
                 run("update", child_id, "--status", "Open", "--author", "tester")
+                if status == "Closed":
+                    run("update", child_id, "--status", "Resolved", "--author", "tester")
             run("update", child_id, "--status", status, "--author", "tester")
     run("link", "create", "QUESTION-256", story_id, "Question", "--author", "tester")
     ticket_file = root / story_id / "ticket.md"
     original = ticket_file.read_bytes()
-    for comment_id, (actor, phrase) in recovery._RESOLVED_RECOVERY_HISTORY.items():
+    expected_history = recovery._CLOSED_QUESTION_HISTORY if closed_question else recovery._RESOLVED_RECOVERY_HISTORY
+    for comment_id, (actor, phrase) in expected_history.items():
         comments_dir = root / story_id / "comments"
         comments_dir.mkdir(exist_ok=True)
         (comments_dir / f"{comment_id}.md").write_text(
             f"Subject: Historical status\nCreated: 2026-12-28\nUpdated: 2026-12-28\n---\n{phrase}\n",
             encoding="utf-8",
         )
-    result = run("recover-resolved-stage", story_id, "--reason", "fixture witness", "--author", "tester")
-    assert "Deployment; audited Resolved recovery complete" in result
+    command = "recover-closed-question-stage" if closed_question else "recover-resolved-stage"
+    review_flags = ()
+    if closed_question:
+        commit = subprocess.run(["git", "-C", str(cli.parent), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+        bug_comments_dir = root / story_id / "BUG-SUB-139" / "comments"
+        bug_comments_dir.mkdir(exist_ok=True)
+        for comment_id, actor in zip(_REVIEW_IDS, ("tech-lead", "qa-engineer")):
+            (bug_comments_dir / f"{comment_id}.md").write_text(
+                f"Subject: Recovery approval\nCreated: 2027-01-01\nUpdated: 2027-01-01\n---\nVerdict: PASS\nCommit: {commit}\n",
+                encoding="utf-8",
+            )
+        review_flags = ("--tech-lead-review-id", _REVIEW_IDS[0], "--qa-review-id", _REVIEW_IDS[1])
+    result = run(command, story_id, "--reason", "fixture witness", "--author", "tester", *review_flags)
+    assert "Deployment; audited" in result
     assert "current_status: Deployment" in run("get", story_id, "--author", "tester")
     assert ticket_file.read_bytes() != original
-    assert "Resolved stage recovery attempt" in run("comment", "list", story_id, "--author", "tester")
-    assert "requires DEV-STORY-099 Resolved" in run("recover-resolved-stage", story_id, "--reason", "repeat", "--author", "tester", expected=2)
+    attempt = "Closed-question stage recovery attempt" if closed_question else "Resolved stage recovery attempt"
+    assert attempt in run("comment", "list", story_id, "--author", "tester")
+    assert "requires DEV-STORY-099 Resolved" in run(command, story_id, "--reason", "repeat", "--author", "tester", *review_flags, expected=2)
+    for wanted, (kind, status) in expected_children.items():
+        assert f"current_status: {status}" in run("get", wanted, "--author", "tester")
+    assert "current_status: New" in run("get", unrelated_id, "--author", "tester")
