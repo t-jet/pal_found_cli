@@ -304,6 +304,23 @@ def test_closed_question_recovery_denies_review_byte_change(closed_question_cont
     assert path.read_bytes() == original and rows[0]["status"] == "Resolved"
 
 
+def test_closed_question_recovery_denies_review_change_during_parse(closed_question_context, monkeypatch):
+    rows, _, _, _, path, original = closed_question_context
+    review_path = recovery._comment_file_path("BUG-SUB-139", _REVIEW_IDS[0])
+    get_comment = recovery.get_comment
+
+    def changed_comment(ticket_id, comment_id):
+        value = get_comment(ticket_id, comment_id)
+        if comment_id == _REVIEW_IDS[0]:
+            review_path.write_bytes(review_path.read_bytes() + b"\nchanged")
+        return value
+
+    monkeypatch.setattr(recovery, "get_comment", changed_comment)
+    with pytest.raises(ValidationError, match="review changed"):
+        _recover_closed_question()
+    assert path.read_bytes() == original and rows[0]["status"] == "Resolved"
+
+
 def test_closed_question_recovery_cli_contract():
     from tracker.argument_parser import build_argument_parser
 

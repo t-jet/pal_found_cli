@@ -335,7 +335,11 @@ def _review_bytes(tech_lead_review_id: str, qa_review_id: str, commit: str) -> d
     for comment_id, actor in ((tech_lead_review_id, "tech-lead"), (qa_review_id, "qa-engineer")):
         if not re.fullmatch(rf"\d{{8}}-\d{{6}}-@{actor}(?:~\d{{3,}})?", comment_id):
             raise ValidationError(f"Closed-question recovery requires valid {actor} review ID")
+        path = _comment_file_path("BUG-SUB-139", comment_id)
+        original = path.read_bytes()
         comment = get_comment("BUG-SUB-139", comment_id)
+        if path.read_bytes() != original:
+            raise ValidationError("Closed-question recovery review changed during validation")
         lines = comment["text"].splitlines()
         if (comment["author"] != actor
                 or lines.count("Verdict: PASS") != 1
@@ -343,7 +347,7 @@ def _review_bytes(tech_lead_review_id: str, qa_review_id: str, commit: str) -> d
                 or sum(line.startswith("Verdict:") for line in lines) != 1
                 or sum(line.startswith("Commit:") for line in lines) != 1):
             raise ValidationError(f"Closed-question recovery requires {actor} review PASS for commit {commit}")
-        result[comment_id] = _comment_file_path("BUG-SUB-139", comment_id).read_bytes()
+        result[comment_id] = original
     return result
 
 
